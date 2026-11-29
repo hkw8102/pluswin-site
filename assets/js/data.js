@@ -785,6 +785,7 @@ const PO_HALL = { name: "P.O. Minamiaoyama Hall", addrJa: "東京都港区南青
 const EVENTS = [
   {
     id: "ken",
+    standDays: [{ d: "2026-12-05", v: "PLUSWIN HALL OSAKA" }, { d: "2026-12-06", v: "PLUSWIN HALL OSAKA" }, { d: "2026-12-19", v: "P.O. Minamiaoyama Hall" }, { d: "2026-12-20", v: "P.O. Minamiaoyama Hall" }],
     poster: "assets/img/event-ken.jpg",
     title: "2026 KEN MEET&GREET IN JAPAN",
     city: "both",
@@ -827,6 +828,7 @@ const EVENTS = [
   },
   {
     id: "eru",
+    standDays: [{ d: "2026-12-11", v: "PLUSWIN HALL OSAKA" }, { d: "2026-12-12", v: "PLUSWIN HALL OSAKA" }],
     poster: "assets/img/event-eru.jpg",
     stampPos: "body",
     title: "2026 ERU FAN MEETING [Winter Memories] IN JAPAN",
@@ -926,6 +928,7 @@ const EVENTS = [
   },
   {
     id: "hyuk",
+    standDays: [{ d: "2026-12-26", v: "PLUSWIN HALL OSAKA" }, { d: "2026-12-27", v: "PLUSWIN HALL OSAKA" }],
     poster: "assets/img/event-hyuk.jpg",
     title: "2026 HYUK FANMEETING [LAST HOLIDAY X-MAS]",
     city: "osaka",
@@ -964,6 +967,7 @@ const EVENTS = [
   },
   {
     id: "jinho",
+    standDays: [{ d: "2027-01-10", v: "SONORRA" }, { d: "2027-01-11", v: "SONORRA" }, { d: "2027-01-16", v: "PLUSWIN HALL OSAKA" }, { d: "2027-01-17", v: "PLUSWIN HALL OSAKA" }],
     poster: "assets/img/event-jinho.jpg",
     stampPos: "right",
     title: "2027 JINHO’s NEW YEAR PARTY! [JIN-UARY PARTY]",

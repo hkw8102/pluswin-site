@@ -468,14 +468,14 @@ function guideMarkup() {
       </div>`;
 }
 
-function standHintMarkup() {
+function standHintMarkup(id) {
   return `
       <div class="stand-hint">
         <div>
           <b>${t("stand.hintTitle")}</b>
           <span>${t("stand.hintText")}</span>
         </div>
-        <a class="btn btn-line btn-sm" href="stand.html?lang=${lang}">${t("stand.ctaShort")}</a>
+        <a class="btn btn-line btn-sm" href="stand.html?lang=${lang}&event=${id}">${t("stand.ctaShort")}</a>
       </div>`;
 }
 
@@ -532,7 +532,7 @@ function openDrawer(id) {
       </div>
 
       ${guideMarkup()}
-      ${standHintMarkup()}
+      ${standHintMarkup(e.id)}
 
       <div class="dr-actions">
         <a class="btn btn-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}
@@ -544,6 +544,112 @@ function openDrawer(id) {
     </div>`;
 
   openRoot("#drawerRoot");
+}
+
+/* ---------- stand flowers: pick a show, get its date and venue ----------
+   The days come from `standDays` on the event (or `showDates` for a series, or
+   the single date of a one-day show). Choosing a show fills the show name; the
+   date becomes a list of that show's days, picked automatically when only one
+   is left. The picker itself has no `name`, so what gets sent is unchanged.
+   stand.html?event=<id> opens with that show already chosen. */
+const STAND_TXT = {
+  ja: { show: "公演を選ぶ", none: "選択してください", other: "その他の公演（直接入力）", day: "公演日を選んでください" },
+  ko: { show: "공연 선택", none: "선택해 주세요", other: "그 밖의 공연 (직접 입력)", day: "공연일을 선택해 주세요" },
+  en: { show: "Choose a show", none: "Please select", other: "Another show (type it in)", day: "Please choose the show date" }
+};
+
+function standDaysOf(e) {
+  const list = e.standDays ||
+    (e.showDates ? e.showDates.map((d) => ({ d: d, v: "PLUSWIN HALL OSAKA" }))
+      : e.startDate && e.startDate === e.endDate ? [{ d: e.startDate, v: (e.venues[0] || {}).name }] : []);
+  const today = tokyoToday();
+  return list.filter((x) => x.d >= today);
+}
+
+function standDayLabel(x) {
+  const p = x.d.split("-").map(Number);
+  const w = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+  const day = lang === "ko" ? `${p[0]}년 ${p[1]}월 ${p[2]}일 (${"일월화수목금토"[w]})`
+    : lang === "en" ? `${x.d} (${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][w]})`
+      : `${p[0]}年${p[1]}月${p[2]}日（${"日月火水木金土"[w]}）`;
+  return day + " · " + x.v;
+}
+
+function renderStandPicker() {
+  const form = $("#standForm");
+  if (!form) return;
+  const perf = $("#s-perf"), date = $("#s-date"), venue = $("#s-venue"), venueName = $("#s-venue-name");
+  if (!perf || !date || !venue || !venueName) return;
+  const dateBox = date.closest(".field");
+  let show = $("#s-show"), day = $("#s-day");
+
+  const setValue = (el, value) => {
+    el.value = value;
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  const chosen = () => ACTIVE_EVENTS.find((e) => e.id === show.value);
+  const applyDay = () => {
+    const e = chosen();
+    if (!e) return;
+    const x = standDaysOf(e).find((i) => i.d === day.value);
+    setValue(date, x ? x.d : "");
+    const names = x ? [x.v] : Array.from(new Set(standDaysOf(e).map((i) => i.v)));
+    const name = names.length === 1 ? names[0] : "";
+    venue.value = !name || name === "PLUSWIN HALL OSAKA" ? "hall" : "other";
+    venueName.value = name && name !== "PLUSWIN HALL OSAKA" ? name : "";
+  };
+  const fillDays = (keep) => {
+    const e = chosen();
+    const list = e ? standDaysOf(e) : [];
+    dateBox.classList.toggle("is-show-day", list.length > 0);
+    day.hidden = !list.length;
+    day.disabled = !list.length;
+    day.innerHTML = (list.length > 1 ? `<option value="">${STAND_TXT[lang].day}</option>` : "") +
+      list.map((x) => `<option value="${x.d}">${esc(standDayLabel(x))}</option>`).join("");
+    if (keep && list.some((x) => x.d === keep)) day.value = keep;
+  };
+
+  if (!show) {
+    const style = document.createElement("style");
+    style.textContent = ".field.is-show-day .pwdate,.field.is-show-day input[type=date]{display:none}.field select[hidden]{display:none}";
+    document.head.appendChild(style);
+    const box = document.createElement("div");
+    box.className = "field field-wide";
+    box.innerHTML = '<label for="s-show"></label><select id="s-show"></select>';
+    const perfBox = perf.closest(".field");
+    perfBox.parentNode.insertBefore(box, perfBox);
+    show = box.querySelector("select");
+    day = document.createElement("select");
+    day.id = "s-day";
+    day.required = true;
+    day.hidden = true;
+    day.disabled = true;
+    dateBox.appendChild(day);
+    show.addEventListener("change", () => {
+      const e = chosen();
+      if (e) setValue(perf, e.title);
+      else if (show.dataset.filled) setValue(perf, "");
+      if (!e && show.dataset.filled) { setValue(date, ""); venue.value = "hall"; venueName.value = ""; }
+      show.dataset.filled = e ? "1" : "";
+      fillDays();
+      applyDay();
+    });
+    day.addEventListener("change", applyDay);
+    form.addEventListener("reset", () => window.setTimeout(() => { show.value = ""; show.dataset.filled = ""; fillDays(); }, 0));
+  }
+
+  const first = !show.options.length;
+  const keepShow = first ? new URLSearchParams(window.location.search).get("event") : show.value;
+  const keepDay = day.value;
+  const txt = STAND_TXT[lang];
+  show.parentNode.querySelector("label").textContent = txt.show;
+  day.setAttribute("aria-label", txt.day);
+  show.innerHTML = `<option value="">${txt.none}</option>` +
+    ACTIVE_EVENTS.map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join("") +
+    `<option value="other">${txt.other}</option>`;
+  if (keepShow && Array.from(show.options).some((o) => o.value === keepShow)) show.value = keepShow;
+  if (first && chosen()) show.dispatchEvent(new Event("change"));
+  else fillDays(keepDay);
 }
 
 /* ---------- language ---------- */
@@ -565,6 +671,7 @@ function renderPage() {
   renderPillars();
   renderNextChip();
   renderStandRules();
+  renderStandPicker();
   renderGiftGuide();
   if (typeof renderHallExtras === "function") renderHallExtras();
 }
