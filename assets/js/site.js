@@ -100,8 +100,9 @@ function toArchiveItem(e) {
   });
 })();
 
-/* ---------- recurring runs (e.g. a monthly series) ----------
-   An event with `showDates` stays as ONE card for the whole series. Its date
+/* ---------- runs with several show days ----------
+   An event with `showDates` (e.g. a monthly series) or `standDays` stays as ONE
+   card for the whole run. Its date
    stamp moves to the next show still ahead (Japan time), and `posters` swaps
    the artwork when a new month starts — so nothing is edited by hand between
    months. The card leaves the grid after the last date, like any other show. */
@@ -109,8 +110,9 @@ function toArchiveItem(e) {
   const today = tokyoToday();
   const WD = { ja: "日月火水木金土", ko: "일월화수목금토", en: ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] };
   EVENTS.forEach((e) => {
-    if (!Array.isArray(e.showDates) || !e.showDates.length) return;
-    const list = e.showDates.slice().sort();
+    const days = e.showDates || (e.standDays || []).map((x) => x.d);
+    if (!days.length) return;
+    const list = days.slice().sort();
     const next = list.find((d) => d >= today) || list[list.length - 1];
     const [y, m, d] = next.split("-").map(Number);
     const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
