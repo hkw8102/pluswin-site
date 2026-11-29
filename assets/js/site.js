@@ -654,7 +654,7 @@ function openDrawer(id) {
 }
 
 /* ---------- stand flowers: pick a show, get its date and venue ----------
-   The days come from `standDays` on the event (or `showDates` for a series, or
+   The show name box appears only for "another show". The days come from `standDays` on the event (or `showDates` for a series, or
    the single date of a one-day show). Choosing a show fills the show name; the
    date becomes a list of that show's days, picked automatically when only one
    is left. The picker itself has no `name`, so what gets sent is unchanged.
@@ -704,6 +704,7 @@ function renderStandPicker() {
     const other = venue.querySelector('option[value="other"]');
     if (other) other.textContent = filled ? auto : t("stand.fVenueOther");
     venueName.closest(".field").hidden = venue.value !== "other" || filled;
+    perf.closest(".field").hidden = show.value !== "other";
   };
   /* the time list narrows to that day's start times, earliest already chosen
      (flowers have to be in before the first one); with no show picked it goes
@@ -757,6 +758,7 @@ function renderStandPicker() {
     const perfBox = perf.closest(".field");
     perfBox.parentNode.insertBefore(box, perfBox);
     show = box.querySelector("select");
+    show.required = true;
     day = document.createElement("select");
     day.id = "s-day";
     day.required = true;
@@ -786,7 +788,7 @@ function renderStandPicker() {
   const keepShow = first ? new URLSearchParams(window.location.search).get("event") : show.value;
   const keepDay = day.value;
   const txt = STAND_TXT[lang];
-  show.parentNode.querySelector("label").textContent = txt.show;
+  show.parentNode.querySelector("label").innerHTML = `<span>${txt.show}</span> <i>*</i>`;
   day.setAttribute("aria-label", txt.day);
   show.innerHTML = `<option value="">${txt.none}</option>` +
     ACTIVE_EVENTS.map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join("") +
