@@ -312,6 +312,7 @@ const ARCHIVE_LIST = ARCHIVE.filter((p) => p.archive !== false && p.series !== "
 
 /* K-LOVERS FES has its own page (klovers.html), newest edition first */
 function renderKlovers() {
+  window.setTimeout(markZoomPosters, 0);
   const grid = $("#kloversGrid");
   const list = ARCHIVE.filter((p) => p.series === "klovers")
     .slice().sort((a, b) => (a.sort < b.sort ? 1 : a.sort > b.sort ? -1 : 0));
@@ -385,6 +386,112 @@ function renderArchive() {
     else img.addEventListener("load", set, { once: true });
   });
   counts.forEach((c) => { if (c) c.textContent = String(all.length); });
+  markZoomPosters();
+}
+
+/* ---------- poster viewer (archive + K-LOVERS FES) ----------
+   Pressing a poster opens it large, using the same look as the hall gallery.
+   ‹ › (or the arrow keys, or a swipe) walk through the posters on screen;
+   × , Esc or a press outside the picture closes it. Cards without a poster
+   stay as they are. */
+const ZOOM_TXT = {
+  ja: { open: "拡大して見る", close: "閉じる", prev: "前の写真", next: "次の写真" },
+  ko: { open: "크게 보기", close: "닫기", prev: "이전 사진", next: "다음 사진" },
+  en: { open: "View larger", close: "Close", prev: "Previous photo", next: "Next photo" }
+};
+const ZOOM_SEL = "#pastGrid .arch-poster[data-poster], #kloversGrid .arch-poster[data-poster]";
+
+function markZoomPosters() {
+  $$(ZOOM_SEL).forEach((el) => {
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", el.querySelector("img").alt + " — " + ZOOM_TXT[lang].open);
+  });
+}
+
+function bindPosterZoom() {
+  if (!$("#pastGrid") && !$("#kloversGrid")) return;
+  const style = document.createElement("style");
+  style.textContent = ZOOM_SEL + "{cursor:zoom-in}" +
+    "#pwZoom{z-index:200}#pwZoom .galbox-img{max-height:80vh;height:auto;width:auto;max-width:100%;border:0;background:transparent;box-shadow:none}" +
+    "#pwZoom .galbox-cap b{color:#fff}#pwZoom .galbox-cap i{color:#c4c4cd}";
+  document.head.appendChild(style);
+
+  const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+  const box = document.createElement("div");
+  box.id = "pwZoom";
+  box.className = "galbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.innerHTML = '<span class="galbox-count"></span>' +
+    `<button type="button" class="galbox-btn galbox-close">${arrow("M6 6l12 12M18 6L6 18")}</button>` +
+    `<button type="button" class="galbox-btn galbox-prev">${arrow("M15 5l-7 7 7 7")}</button>` +
+    '<figure class="galbox-fig"><img class="galbox-img" alt=""><figcaption class="galbox-cap"><b></b><i></i></figcaption></figure>' +
+    `<button type="button" class="galbox-btn galbox-next">${arrow("M9 5l7 7-7 7")}</button>`;
+  document.body.appendChild(box);
+
+  const q = (s) => box.querySelector(s);
+  let list = [], at = 0, back = null, touchX = null;
+  const isOpen = () => box.classList.contains("is-open");
+  const text = (card, s) => { const el = card.querySelector(s); return el ? el.textContent.trim() : ""; };
+  const paint = () => {
+    const poster = list[at], card = poster.closest(".arch-card"), img = poster.querySelector("img");
+    q(".galbox-img").src = poster.getAttribute("data-poster");
+    q(".galbox-img").alt = img.alt;
+    q(".galbox-cap b").textContent = [text(card, ".arch-artist"), text(card, ".arch-title")].filter(Boolean).join(" — ");
+    q(".galbox-cap i").textContent = Array.from(card.querySelectorAll(".arch-meta span")).map((s) => s.textContent).join(" · ");
+    q(".galbox-count").textContent = (at + 1) + " / " + list.length;
+    q(".galbox-prev").hidden = q(".galbox-next").hidden = list.length < 2;
+  };
+  const step = (n) => { at = (at + n + list.length) % list.length; paint(); };
+  const open = (poster) => {
+    list = $$(ZOOM_SEL);
+    at = Math.max(0, list.indexOf(poster));
+    back = poster;
+    ["close", "prev", "next"].forEach((k) => q(".galbox-" + k).setAttribute("aria-label", ZOOM_TXT[lang][k]));
+    paint();
+    box.classList.add("is-open");
+    document.body.classList.add("is-locked");
+    window.setTimeout(() => q(".galbox-close").focus(), 60);
+  };
+  const close = () => {
+    box.classList.remove("is-open");
+    document.body.classList.remove("is-locked");
+    if (back) back.focus({ preventScroll: true });
+  };
+
+  document.addEventListener("click", (ev) => {
+    const poster = ev.target.closest(ZOOM_SEL);
+    if (poster) open(poster);
+  });
+  box.addEventListener("click", (ev) => {
+    if (ev.target.closest(".galbox-prev")) step(-1);
+    else if (ev.target.closest(".galbox-next")) step(1);
+    else if (ev.target.closest(".galbox-close") || !ev.target.closest(".galbox-img, .galbox-cap")) close();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (!isOpen()) {
+      const poster = ev.target.closest && ev.target.closest(ZOOM_SEL);
+      if (poster && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); open(poster); }
+      return;
+    }
+    if (ev.key === "Escape") close();
+    else if (ev.key === "ArrowLeft") step(-1);
+    else if (ev.key === "ArrowRight") step(1);
+    else if (ev.key === "Tab") {
+      const btns = Array.from(box.querySelectorAll(".galbox-btn:not([hidden])"));
+      const i = btns.indexOf(document.activeElement);
+      ev.preventDefault();
+      btns[(i + (ev.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+    }
+  });
+  box.addEventListener("touchstart", (ev) => { touchX = ev.touches.length === 1 ? ev.touches[0].clientX : null; }, { passive: true });
+  box.addEventListener("touchend", (ev) => {
+    if (touchX === null) return;
+    const dx = ev.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50 && list.length > 1) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
 }
 
 /* ---------- renderers: stand flowers ---------- */
@@ -966,6 +1073,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPage();
   localizeLinks();
   bind();
+  bindPosterZoom();
   updateUrl();
   document.dispatchEvent(new CustomEvent("pw:lang", { detail: { lang: lang } }));
 });
