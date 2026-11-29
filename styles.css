@@ -362,8 +362,14 @@ section[id]{scroll-margin-top:78px}
 .dr-hero img{position:relative;z-index:1;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:none}
 .dr-hero::after{display:none}
 .dr-body{padding:0 32px}
-.dr-kicker{display:flex;gap:10px;align-items:center;margin:-26px 0 16px;position:relative;z-index:2}
-.dr-kicker .ev-city{background:rgba(8,8,10,.82);border-color:rgba(255,255,255,.28);color:#e6e6ee;backdrop-filter:blur(6px)}
+/* city and sale state sit on the page colour above the title, not over the poster */
+.dr-kicker{display:flex;gap:10px;align-items:center;margin:18px 0 12px;position:relative;z-index:2}
+.dr-kicker .ev-city{color:var(--txt)}
+.dr-kicker .ev-status{font-size:12px;color:#157a35}
+.dr-kicker .ev-status.is-soon{color:#9a5b00}
+.dr-kicker .ev-status::before{box-shadow:none}
+[data-theme="dark"] .dr-kicker .ev-status{color:#8ee0a1}
+[data-theme="dark"] .dr-kicker .ev-status.is-soon{color:#ffc46b}
 .dr-title{font-size:clamp(21px,3vw,27px);line-height:1.24;letter-spacing:-.02em;margin-bottom:10px}
 .dr-sub{font-size:13px;color:var(--dim);line-height:1.8;margin-bottom:24px}
 .dr-section{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
