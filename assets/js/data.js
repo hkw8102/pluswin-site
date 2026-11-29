@@ -801,6 +801,7 @@ const EVENTS = [
     archiveVenue: "PLUSWIN HALL OSAKA / P.O. Minamiaoyama Hall",
     status: "onsale",
     ticket: "https://eplus.jp/ken-japanlive/",
+    ticketGlobal: "https://eplus.tickets/ken-japanlive/",   // e+ page for buyers outside Japan
     venueShort: { ja: "PLUSWIN HALL OSAKA / P.O. Minamiaoyama Hall", ko: "PLUSWIN HALL OSAKA / P.O. Minamiaoyama Hall", en: "PLUSWIN HALL OSAKA / P.O. Minamiaoyama Hall" },
     sub: {
       ja: "VIXXのメインボーカル、KEN。ミュージカル俳優としても活躍する彼と過ごす、冬のひととき。",
@@ -867,7 +868,8 @@ const EVENTS = [
       { ja: "各公演後に特典会を予定しています。", ko: "각 공연 후 특전회를 예정하고 있습니다.", en: "A fan event follows each show." },
       { ja: "整理番号付き自由席・先着販売。お一人様4枚まで。", ko: "정리번호 있는 자유석·선착순 판매. 1인 4매까지.", en: "Free seating (numbered), first come. Up to 4 tickets per person." },
       { ja: "3歳未満は入場不可。", ko: "만 3세 미만 입장 불가.", en: "Children under 3 not admitted." },
-      { ja: "入場時、別途1ドリンク代 ¥600 が必要です。", ko: "입장 시 별도 1드링크비 ¥600이 필요합니다.", en: "Separate ¥600 1-drink fee required at entry" }
+      { ja: "入場時、別途1ドリンク代 ¥600 が必要です。", ko: "입장 시 별도 1드링크비 ¥600이 필요합니다.", en: "Separate ¥600 1-drink fee required at entry" },
+      { ja: "海外の方でチケットのお求めが難しい場合は、メール（contact@pluswin.jp）でご連絡ください。", ko: "해외에서 표를 사기 어려우신 분은 contact@pluswin.jp 로 메일을 보내 주세요.", en: "Overseas fans who have trouble buying tickets: please email contact@pluswin.jp." }
     ],
     ticketNote: { ja: "発売中（LivePocket・先着）", ko: "판매 중 (LivePocket·선착순)", en: "On sale now (LivePocket, first come)" }
   },
@@ -916,8 +918,8 @@ const EVENTS = [
     ],
     sessions: [
       { name: { ja: "12月公演", ko: "12월 공연", en: "December" }, open: "18:30", start: "19:00", price: "¥6,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥7,000", ko: "당일권 ¥7,000", en: "Door ¥7,000" } },
-      { name: { ja: "1月公演", ko: "1월 공연", en: "January" }, open: "開演30分前", start: "18:00 / 19:00", price: "¥6,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥7,000／発売日は近日発表", ko: "당일권 ¥7,000 / 판매일 추후 공지", en: "Door ¥7,000 / release date TBA" } },
-      { name: { ja: "2月公演", ko: "2월 공연", en: "February" }, open: "開演30分前", start: "18:00 / 19:00", price: "¥6,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥7,000／発売日は近日発表", ko: "당일권 ¥7,000 / 판매일 추후 공지", en: "Door ¥7,000 / release date TBA" } }
+      { name: { ja: "1月公演", ko: "1월 공연", en: "January" }, open: "17:30 / 18:30", start: "18:00 / 19:00", price: "¥6,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥7,000／発売日は近日発表", ko: "당일권 ¥7,000 / 판매일 추후 공지", en: "Door ¥7,000 / release date TBA" } },
+      { name: { ja: "2月公演", ko: "2월 공연", en: "February" }, open: "17:30 / 18:30", start: "18:00 / 19:00", price: "¥6,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥7,000／発売日は近日発表", ko: "당일권 ¥7,000 / 판매일 추후 공지", en: "Door ¥7,000 / release date TBA" } }
     ],
     notes: [
       { ja: "整理番号付き自由席・先着販売。お一人様4枚まで。", ko: "정리번호 있는 자유석·선착순 판매. 1인 4매까지.", en: "Free seating (numbered), first come. Up to 4 tickets per person." },
