@@ -880,7 +880,7 @@ const EVENTS = [
     archive: false,   // a running monthly series — kept out of the past archive
     showDates: ["2026-12-07", "2026-12-08", "2026-12-09", "2027-01-08", "2027-01-09", "2027-01-11", "2027-01-14", "2027-01-15", "2027-02-23", "2027-02-25", "2027-02-26", "2027-02-27"],
     stampPos: "body",
-    title: "HANSE JAPAN LIVE - Shine Forever",
+    title: "2027 HANSE IN JAPAN THE LIVE",
     city: "osaka",
     cityLabel: "OSAKA",
     month: 12, day: 7, weekday: { ja: "月", ko: "월", en: "MON" },
