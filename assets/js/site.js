@@ -695,11 +695,30 @@ function renderStandPicker() {
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };
   const chosen = () => ACTIVE_EVENTS.find((e) => e.id === show.value);
+  /* the time list narrows to that day's start times, earliest already chosen
+     (flowers have to be in before the first one); with no show picked it goes
+     back to the full list. Deferred, because on first load fields.js has not
+     turned the time input into a list yet. */
+  const setTime = (times) => window.setTimeout(() => {
+    const time = $("#s-time");
+    if (!time || time.tagName !== "SELECT") return;
+    if (!time.pwAll) time.pwAll = time.innerHTML;
+    if (times && times.length) {
+      time.innerHTML = times.map((v) => `<option value="${v}">${v}</option>`).join("");
+      time.value = times[0];
+      time.pwNarrowed = true;
+    } else if (time.pwNarrowed) {
+      time.innerHTML = time.pwAll;
+      time.value = "";
+      time.pwNarrowed = false;
+    }
+  }, 0);
   const applyDay = () => {
     const e = chosen();
     if (!e) return;
     const x = standDaysOf(e).find((i) => i.d === day.value);
     setValue(date, x ? x.d : "");
+    setTime(x && x.t);
     const names = x ? [x.v] : Array.from(new Set(standDaysOf(e).map((i) => i.v)));
     const name = names.length === 1 ? names[0] : "";
     venue.value = !name || name === "PLUSWIN HALL OSAKA" ? "hall" : "other";
@@ -739,10 +758,11 @@ function renderStandPicker() {
       if (!e && show.dataset.filled) { setValue(date, ""); venue.value = "hall"; venueName.value = ""; }
       show.dataset.filled = e ? "1" : "";
       fillDays();
+      if (!e) setTime(null);
       applyDay();
     });
     day.addEventListener("change", applyDay);
-    form.addEventListener("reset", () => window.setTimeout(() => { show.value = ""; show.dataset.filled = ""; fillDays(); }, 0));
+    form.addEventListener("reset", () => window.setTimeout(() => { show.value = ""; show.dataset.filled = ""; fillDays(); setTime(null); }, 0));
   }
 
   const first = !show.options.length;
