@@ -695,6 +695,16 @@ function renderStandPicker() {
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };
   const chosen = () => ACTIVE_EVENTS.find((e) => e.id === show.value);
+  /* The venue name box is only needed when someone has to type it. If the show
+     filled it in, the venue list itself shows that name and the box stays away
+     (its value is still sent). */
+  const syncVenue = () => {
+    const auto = chosen() ? venue.pwAuto || "" : "";
+    const filled = venue.value === "other" && auto !== "" && venueName.value === auto;
+    const other = venue.querySelector('option[value="other"]');
+    if (other) other.textContent = filled ? auto : t("stand.fVenueOther");
+    venueName.closest(".field").hidden = venue.value !== "other" || filled;
+  };
   /* the time list narrows to that day's start times, earliest already chosen
      (flowers have to be in before the first one); with no show picked it goes
      back to the full list. Deferred, because on first load fields.js has not
@@ -723,6 +733,8 @@ function renderStandPicker() {
     const name = names.length === 1 ? names[0] : "";
     venue.value = !name || name === "PLUSWIN HALL OSAKA" ? "hall" : "other";
     venueName.value = name && name !== "PLUSWIN HALL OSAKA" ? name : "";
+    venue.pwAuto = venueName.value;
+    syncVenue();
   };
   const fillDays = (keep) => {
     const e = chosen();
@@ -737,7 +749,7 @@ function renderStandPicker() {
 
   if (!show) {
     const style = document.createElement("style");
-    style.textContent = ".field.is-show-day .pwdate,.field.is-show-day input[type=date]{display:none}.field select[hidden]{display:none}";
+    style.textContent = ".field.is-show-day .pwdate,.field.is-show-day input[type=date]{display:none}.field select[hidden],.field[hidden]{display:none}";
     document.head.appendChild(style);
     const box = document.createElement("div");
     box.className = "field field-wide";
@@ -758,11 +770,16 @@ function renderStandPicker() {
       if (!e && show.dataset.filled) { setValue(date, ""); venue.value = "hall"; venueName.value = ""; }
       show.dataset.filled = e ? "1" : "";
       fillDays();
-      if (!e) setTime(null);
+      if (!e) { setTime(null); venue.pwAuto = ""; }
       applyDay();
+      syncVenue();
     });
     day.addEventListener("change", applyDay);
-    form.addEventListener("reset", () => window.setTimeout(() => { show.value = ""; show.dataset.filled = ""; fillDays(); setTime(null); }, 0));
+    venue.addEventListener("change", () => {
+      venueName.value = venue.value === "other" && chosen() ? venue.pwAuto || "" : venue.value === "hall" ? "" : venueName.value;
+      syncVenue();
+    });
+    form.addEventListener("reset", () => window.setTimeout(() => { show.value = ""; show.dataset.filled = ""; venue.pwAuto = ""; fillDays(); setTime(null); syncVenue(); }, 0));
   }
 
   const first = !show.options.length;
@@ -777,6 +794,7 @@ function renderStandPicker() {
   if (keepShow && Array.from(show.options).some((o) => o.value === keepShow)) show.value = keepShow;
   if (first && chosen()) show.dispatchEvent(new Event("change"));
   else fillDays(keepDay);
+  syncVenue();
 }
 
 /* ---------- language ---------- */
