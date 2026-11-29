@@ -660,9 +660,9 @@ function openDrawer(id) {
    is left. The picker itself has no `name`, so what gets sent is unchanged.
    stand.html?event=<id> opens with that show already chosen. */
 const STAND_TXT = {
-  ja: { show: "公演を選ぶ", none: "選択してください", other: "その他の公演（直接入力）", day: "公演日を選んでください" },
-  ko: { show: "공연 선택", none: "선택해 주세요", other: "그 밖의 공연 (직접 입력)", day: "공연일을 선택해 주세요" },
-  en: { show: "Choose a show", none: "Please select", other: "Another show (type it in)", day: "Please choose the show date" }
+  ja: { show: "公演を選ぶ", none: "選択してください", other: "その他の公演（直接入力）", day: "公演日を選んでください", venue: "会場を選んでください" },
+  ko: { show: "공연 선택", none: "선택해 주세요", other: "그 밖의 공연 (직접 입력)", day: "공연일을 선택해 주세요", venue: "공연장을 선택해 주세요" },
+  en: { show: "Choose a show", none: "Please select", other: "Another show (type it in)", day: "Please choose the show date", venue: "Please choose the venue" }
 };
 
 function standDaysOf(e) {
@@ -695,15 +695,40 @@ function renderStandPicker() {
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };
   const chosen = () => ACTIVE_EVENTS.find((e) => e.id === show.value);
-  /* The venue name box is only needed when someone has to type it. If the show
-     filled it in, the venue list itself shows that name and the box stays away
-     (its value is still sent). */
-  const syncVenue = () => {
-    const auto = chosen() ? venue.pwAuto || "" : "";
-    const filled = venue.value === "other" && auto !== "" && venueName.value === auto;
-    const other = venue.querySelector('option[value="other"]');
-    if (other) other.textContent = filled ? auto : t("stand.fVenueOther");
-    venueName.closest(".field").hidden = venue.value !== "other" || filled;
+  /* The venue list offers the real venues: those of the chosen show, or, for a
+     show typed by hand, every venue on the schedule plus "another venue". What
+     is sent stays as before ("hall", or "other" with the venue name), so the
+     name box is only needed for "another venue". */
+  const HALL = "PLUSWIN HALL OSAKA";
+  const venuesOf = (events) => Array.from(new Set([].concat(...events.map((e) => standDaysOf(e).map((x) => x.v)))));
+  const pickedVenue = () => {
+    const o = venue.options[venue.selectedIndex];
+    return o ? o.dataset.name || "" : "";
+  };
+  const selectVenue = (name) => {
+    const i = Array.from(venue.options).findIndex((o) => (o.dataset.name || "") === name);
+    venue.selectedIndex = i < 0 ? 0 : i;
+    venueName.value = venue.value === "other" && name ? name : "";
+  };
+  const fillVenues = (keep) => {
+    const e = chosen();
+    let names = e ? venuesOf([e]) : [];
+    const listed = names.length > 0;
+    if (!listed) names = venuesOf(ACTIVE_EVENTS).sort((a, b) => (b === HALL) - (a === HALL));
+    if (!listed && !names.includes(HALL)) names.unshift(HALL);
+    venue.required = listed;
+    venue.innerHTML = (listed && names.length > 1 ? `<option value="">${STAND_TXT[lang].venue}</option>` : "") +
+      names.map((n) => `<option value="${n === HALL ? "hall" : "other"}" data-name="${esc(n)}">${esc(n)}</option>`).join("") +
+      (listed ? "" : `<option value="other">${esc(t("stand.fVenueOther"))}</option>`);
+    const typed = venueName.value;
+    if (keep === undefined) selectVenue(listed && names.length > 1 ? "" : names[0]);
+    else {
+      selectVenue(keep);
+      if (!keep && !listed && typed) venueName.value = typed;
+    }
+  };
+  const syncBoxes = () => {
+    venueName.closest(".field").hidden = !(venue.value === "other" && !pickedVenue());
     perf.closest(".field").hidden = show.value !== "other";
   };
   /* the time list narrows to that day's start times, earliest already chosen
@@ -730,16 +755,15 @@ function renderStandPicker() {
     const x = standDaysOf(e).find((i) => i.d === day.value);
     setValue(date, x ? x.d : "");
     setTime(x && x.t);
-    const names = x ? [x.v] : Array.from(new Set(standDaysOf(e).map((i) => i.v)));
-    const name = names.length === 1 ? names[0] : "";
-    venue.value = !name || name === "PLUSWIN HALL OSAKA" ? "hall" : "other";
-    venueName.value = name && name !== "PLUSWIN HALL OSAKA" ? name : "";
-    venue.pwAuto = venueName.value;
-    syncVenue();
+    if (x) selectVenue(x.v);
+    syncBoxes();
   };
+  /* with a venue chosen, only that venue's days are listed */
   const fillDays = (keep) => {
     const e = chosen();
-    const list = e ? standDaysOf(e) : [];
+    const all = e ? standDaysOf(e) : [];
+    const here = all.filter((x) => x.v === pickedVenue());
+    const list = here.length ? here : all;
     dateBox.classList.toggle("is-show-day", list.length > 0);
     day.hidden = !list.length;
     day.disabled = !list.length;
@@ -769,24 +793,35 @@ function renderStandPicker() {
       const e = chosen();
       if (e) setValue(perf, e.title);
       else if (show.dataset.filled) setValue(perf, "");
-      if (!e && show.dataset.filled) { setValue(date, ""); venue.value = "hall"; venueName.value = ""; }
+      if (!e && show.dataset.filled) setValue(date, "");
       show.dataset.filled = e ? "1" : "";
+      venueName.value = "";
+      fillVenues();
       fillDays();
-      if (!e) { setTime(null); venue.pwAuto = ""; }
+      if (!e) setTime(null);
       applyDay();
-      syncVenue();
+      syncBoxes();
     });
     day.addEventListener("change", applyDay);
     venue.addEventListener("change", () => {
-      venueName.value = venue.value === "other" && chosen() ? venue.pwAuto || "" : venue.value === "hall" ? "" : venueName.value;
-      syncVenue();
+      venueName.value = venue.value === "other" ? pickedVenue() : "";
+      if (chosen()) {
+        fillDays(day.value);
+        applyDay();
+      }
+      syncBoxes();
     });
-    form.addEventListener("reset", () => window.setTimeout(() => { show.value = ""; show.dataset.filled = ""; venue.pwAuto = ""; fillDays(); setTime(null); syncVenue(); }, 0));
+    form.addEventListener("reset", () => window.setTimeout(() => {
+      show.value = ""; show.dataset.filled = "";
+      venueName.value = "";
+      fillVenues(); fillDays(); setTime(null); syncBoxes();
+    }, 0));
   }
 
   const first = !show.options.length;
   const keepShow = first ? new URLSearchParams(window.location.search).get("event") : show.value;
   const keepDay = day.value;
+  const keepVenue = first ? undefined : pickedVenue();
   const txt = STAND_TXT[lang];
   show.parentNode.querySelector("label").innerHTML = `<span>${txt.show}</span> <i>*</i>`;
   day.setAttribute("aria-label", txt.day);
@@ -795,8 +830,11 @@ function renderStandPicker() {
     `<option value="other">${txt.other}</option>`;
   if (keepShow && Array.from(show.options).some((o) => o.value === keepShow)) show.value = keepShow;
   if (first && chosen()) show.dispatchEvent(new Event("change"));
-  else fillDays(keepDay);
-  syncVenue();
+  else {
+    fillVenues(keepVenue);
+    fillDays(keepDay);
+  }
+  syncBoxes();
 }
 
 /* ---------- language ---------- */
