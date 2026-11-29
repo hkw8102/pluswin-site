@@ -1,6 +1,6 @@
 # PLUSWIN — website renewal preview
 
-**Live preview: https://hkw8102.github.io/-/**
+**Live preview: https://hkw8102.github.io/pluswin-site/**
 
 A 3-language (日本語 / 한국어 / English) preview build of the renewed **pluswin.net** site for
 プラスウイン株式会社 (PLUSWIN Entertainment), Osaka — four compact pages that share one
