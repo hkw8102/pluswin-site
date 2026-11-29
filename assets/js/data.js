@@ -1003,7 +1003,7 @@ const EVENTS = [
       { ja: "2部はお一人様4枚まで、特典会入場券は1枚まで。", ko: "2부는 1인 4매까지, 특전회 입장권은 1매까지.", en: "Part 2: up to 4 tickets per person; fan-event entry: 1." },
       { ja: "3歳未満は入場不可。", ko: "만 3세 미만 입장 불가.", en: "Children under 3 not admitted." }
     ],
-    ticketNote: { ja: "11/30 (月) 18:00 販売開始", ko: "11/30 (월) 18:00 판매 시작", en: "On sale 30 Nov (Mon) 18:00" }
+    ticketNote: { ja: "11/30 (月) 販売開始：東京 18:00／大阪 19:00", ko: "11/30 (월) 판매 시작: 도쿄 18:00 / 오사카 19:00", en: "On sale 30 Nov (Mon): Tokyo 18:00 / Osaka 19:00" }
   },
 ];
 
