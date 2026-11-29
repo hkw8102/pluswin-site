@@ -945,18 +945,19 @@ const EVENTS = [
     archiveVenue: "PLUSWIN HALL OSAKA",
     status: "onsale",
     ticket: "https://eplus.jp/hyuk/",
+    ticketGlobal: "https://eplus.tickets/hyuk/",   // e+ page for buyers outside Japan
     venueShort: { ja: "PLUSWIN HALL OSAKA", ko: "PLUSWIN HALL OSAKA", en: "PLUSWIN HALL OSAKA" },
     sub: {
       ja: "VIXXのHYUKが、クリスマスの余韻が残る年末に日本のファンと過ごす特別な2日間。",
       ko: "VIXX 혁(HYUK)이 크리스마스의 여운이 남은 연말, 일본 팬들과 보내는 특별한 이틀.",
       en: "VIXX's HYUK closes the year with two special days for Japanese fans."
     },
-    priceLabel: { ja: "全席指定 ¥5,000〜", ko: "지정석 ¥5,000~", en: "From ¥5,000" },
+    priceLabel: { ja: "¥5,000〜（2部 指定席 ¥12,000）", ko: "¥5,000~ (2부 지정석 ¥12,000)", en: "From ¥5,000 (Part 2 reserved ¥12,000)" },
     priceFrom: "¥5,000",
     venues: [HALL_OSAKA],
     dates: [{ ja: "2026.12.26 (土)・12.27 (日) — PLUSWIN HALL OSAKA", ko: "2026.12.26 (토)·12.27 (일) — PLUSWIN HALL OSAKA", en: "26–27 Dec 2026 (Sat–Sun) — PLUSWIN HALL OSAKA" }],
     sessions: [
-      { name: { ja: "1部：特典会", ko: "1부: 특전회", en: "Part 1 — Fan event" }, open: "13:00", start: "14:00", price: "¥5,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥5,500／チェキ・スマホ撮影・サイン会（歌唱なし）", ko: "당일권 ¥5,500 / 체키·스마트폰 촬영·사인회(노래 없음)", en: "Door ¥5,500 / photo & signing session, no performance" } },
+      { name: { ja: "1部：特典会", ko: "1부: 특전회", en: "Part 1 — Fan event" }, open: "13:00", start: "14:00", price: "¥5,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥5,500／チェキ・スマホ撮影・サイン会・私物サイン会（歌唱なし）", ko: "당일권 ¥5,500 / 체키·스마트폰 촬영·사인회·개인 소지품 사인회(노래 없음)", en: "Door ¥5,500 / cheki, smartphone photos, signing (incl. personal items), no performance" } },
       { name: { ja: "2部：FAN-CON", ko: "2부: FAN-CON", en: "Part 2 — FAN-CON" }, open: "17:00", start: "18:00", price: "¥12,000", seat: { ja: "全席指定", ko: "전석 지정석", en: "Reserved seating" }, note: { ja: "当日券 ¥13,000／入場時ワンドリンク別途", ko: "당일권 ¥13,000 / 입장 시 원드링크 별도", en: "Door ¥13,000 / one drink at entry" } }
     ],
     notes: [
