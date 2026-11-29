@@ -198,7 +198,7 @@ function localizeLinks() {
 function eventCard(e) {
   const soon = e.status === "soon";
   const cancel = e.cancelBadge ? `<span class="evc-cancel">${esc(e.cancelBadge[lang])}</span>` : "";
-  const inBody = e.stampPos === "body";
+  const inBody = true; // every card shows its date below the poster
   const stamp = `<span class="evc-stamp${inBody ? " is-body" : ""}"><b>${monthName(e.month)}</b><i>${String(e.day).padStart(2, "0")}</i><em>${esc(e.weekday[lang])}</em></span>`;
   return `
     <article class="evc" data-id="${e.id}">
