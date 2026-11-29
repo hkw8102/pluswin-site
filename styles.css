@@ -1004,8 +1004,8 @@ section[id]{scroll-margin-top:78px}
 .arch-page .arch-title{font-size:10.2px}
 
 /* --- stand page --- */
-.stand-page{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(24px,3.4vw,52px);align-items:start}
-.stand-page .stand-rules{grid-template-columns:1fr 1fr}
+.stand-page{display:grid;grid-template-columns:1fr;gap:22px}
+.stand-page .stand-rules{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stand-page .stand-actions{margin-top:20px}
 .stand-page .stand-contact{margin-top:18px}
 .stand-form-wrap{max-width:900px;margin:0 auto}
@@ -1031,7 +1031,7 @@ section[id]{scroll-margin-top:78px}
   .venue-mini-media img{height:100%}
   .home-company{grid-template-columns:1fr;gap:28px}
   .hall-top,.hall-floor,.hall-access,.hall-form-grid{grid-template-columns:1fr}
-  .stand-page{grid-template-columns:1fr;gap:22px}
+  .stand-page .stand-rules{grid-template-columns:1fr 1fr}
   .arch-page .arch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:860px){
