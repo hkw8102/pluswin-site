@@ -87,6 +87,19 @@ function toArchiveItem(e) {
   };
 }
 
+/* ---------- sale opening: "soon" turns into "on sale" on its own ----------
+   Give an event `saleStart` (Japan time, with +09:00) and its badge switches
+   by itself at that moment. `onSaleNote` replaces the ticket line from
+   `saleNoteFrom` (or saleStart), e.g. once the later of two sales has opened. */
+(function applySaleStart() {
+  const now = Date.now();
+  EVENTS.forEach((e) => {
+    if (e.status !== "soon" || !e.saleStart || !(now >= Date.parse(e.saleStart))) return;
+    e.status = "onsale";
+    if (e.onSaleNote && now >= Date.parse(e.saleNoteFrom || e.saleStart)) e.ticketNote = e.onSaleNote;
+  });
+})();
+
 /* ---------- recurring runs (e.g. a monthly series) ----------
    An event with `showDates` stays as ONE card for the whole series. Its date
    stamp moves to the next show still ahead (Japan time), and `posters` swaps
