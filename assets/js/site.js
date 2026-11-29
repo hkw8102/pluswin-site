@@ -608,6 +608,8 @@ function standHintMarkup(id) {
       </div>`;
 }
 
+const GLOBAL_TICKET_TXT = { ja: "海外からの購入", ko: "해외에서 예매", en: "Buy from overseas" };
+
 function openDrawer(id) {
   const e = EVENTS.find((x) => x.id === id);
   if (!e) return;
@@ -667,6 +669,7 @@ function openDrawer(id) {
         <a class="btn btn-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}
           <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
         </a>
+        ${e.ticketGlobal ? `<a class="btn btn-line" href="${e.ticketGlobal}" target="_blank" rel="noopener">${GLOBAL_TICKET_TXT[lang]}</a>` : ""}
         <a class="btn btn-line" href="${e.venues[0].map}" target="_blank" rel="noopener">${t("events.access")}</a>
       </div>
       <p class="dr-note">${esc(e.ticketNote[lang])}　—　${esc(e.priceLabel[lang])}</p>

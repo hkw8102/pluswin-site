@@ -985,13 +985,14 @@ const EVENTS = [
     archiveVenue: "SONORRA / PLUSWIN HALL OSAKA",
     status: "soon",
     ticket: "https://eplus.jp/jinho/",
+    ticketGlobal: "https://eplus.tickets/jinho/",   // e+ page for buyers outside Japan
     venueShort: { ja: "SONORRA / PLUSWIN HALL OSAKA", ko: "SONORRA / PLUSWIN HALL OSAKA", en: "SONORRA / PLUSWIN HALL OSAKA" },
     sub: {
       ja: "PENTAGONデビュー10周年を経て、ソロとして新たな1年へ。実力派ボーカリスト JINHO の NEW YEAR PARTY。",
       ko: "펜타곤 데뷔 10주년을 지나 솔로로 새해를 여는, 실력파 보컬리스트 JINHO의 NEW YEAR PARTY.",
       en: "After PENTAGON's 10th anniversary, JINHO opens a new year solo — a New Year party with the vocalist."
     },
-    priceLabel: { ja: "全席指定 ¥5,000〜", ko: "지정석 ¥5,000~", en: "From ¥5,000" },
+    priceLabel: { ja: "¥5,000〜（2部 指定席 ¥12,000）", ko: "¥5,000~ (2부 지정석 ¥12,000)", en: "From ¥5,000 (Part 2 reserved ¥12,000)" },
     priceFrom: "¥5,000",
     venues: [SONORRA, HALL_OSAKA],
     dates: [
@@ -999,7 +1000,7 @@ const EVENTS = [
       { ja: "2027.01.16 (土)・01.17 (日) — PLUSWIN HALL OSAKA", ko: "2027.01.16 (토)·01.17 (일) — PLUSWIN HALL OSAKA", en: "16–17 Jan 2027 (Sat–Sun) — PLUSWIN HALL OSAKA" }
     ],
     sessions: [
-      { name: { ja: "1部：特典会", ko: "1부: 특전회", en: "Part 1 — Fan event" }, open: "12:00", start: "13:00", price: "¥5,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥5,500", ko: "당일권 ¥5,500", en: "Door ¥5,500" } },
+      { name: { ja: "1部：特典会", ko: "1부: 특전회", en: "Part 1 — Fan event" }, open: "12:00", start: "13:00", price: "¥5,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥5,500／チェキ・スマホ撮影・サイン会・私物サイン会", ko: "당일권 ¥5,500 / 체키·스마트폰 촬영·사인회·개인 소지품 사인회", en: "Door ¥5,500 / cheki, smartphone photos, signing (incl. personal items)" } },
       { name: { ja: "2部：JIN-UARY PARTY!", ko: "2부: JIN-UARY PARTY!", en: "Part 2 — JIN-UARY PARTY!" }, open: "16:00", start: "17:00", price: "¥12,000", seat: { ja: "全席指定", ko: "전석 지정석", en: "Reserved seating" }, note: { ja: "入場時ワンドリンク別途", ko: "입장 시 원드링크 별도", en: "One drink at entry" } },
       { name: { ja: "3部：特典会", ko: "3부: 특전회", en: "Part 3 — Fan event" }, open: "19:30", start: "20:00", price: "¥5,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥5,500／チェキ・スマホ撮影・ハイバイ（サイン会なし）", ko: "당일권 ¥5,500 / 체키·스마트폰 촬영·하이바이(사인회 없음)", en: "Door ¥5,500 / photos & hi-bye, no signing" } }
     ],
