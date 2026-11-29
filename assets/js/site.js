@@ -272,21 +272,41 @@ function renderPillars() {
     </article>`).join("");
 }
 
+/* the nearest show day still ahead (Japan time) over all active shows. A run
+   with gaps (12/5–6, then 12/19–20) is judged day by day, so a day that has
+   passed never stays up and another show in the gap comes first. */
+function nextShowDay() {
+  const today = SCHEDULE.today;
+  let best = null;
+  ACTIVE_EVENTS.forEach((e) => {
+    const days = e.standDays ? e.standDays.map((x) => x.d) : e.showDates || [e.startDate || ""];
+    let d = days.slice().sort().find((x) => x >= today);
+    /* no day list: a run already under way counts as today */
+    if (!d && !e.standDays && !e.showDates && (e.endDate || "") >= today) d = today;
+    if (d && (!best || d < best.d)) best = { e: e, d: d };
+  });
+  return best;
+}
+
 function renderNextChip() {
-  const e = ACTIVE_EVENTS[0];
+  const next = nextShowDay();
   const chip = $("#nextChip");
   if (!chip) return;
-  if (!e) {
+  if (!next) {
     chip.style.display = "none";
     chip.innerHTML = "";
     return;
   }
+  const e = next.e;
+  /* a show held in two places names the place of that day */
+  const places = (e.standDays || []).map((x) => x.v);
+  const place = new Set(places).size > 1 ? e.standDays.find((x) => x.d === next.d).v : e.venueShort[lang];
   chip.style.display = "";
   chip.innerHTML = `
     <span class="next-chip-label">${t("hero.next")}</span>
-    <span class="next-chip-date">${e.dateShort}</span>
+    <span class="next-chip-date">${next.d.slice(5).replace("-", ".")}</span>
     <span class="next-chip-title">${esc(e.title)}</span>
-    <span class="next-chip-venue">${esc(e.venueShort[lang])}</span>`;
+    <span class="next-chip-venue">${esc(place)}</span>`;
 }
 
 /* the show count in the hero comes from the archive itself, so it grows
