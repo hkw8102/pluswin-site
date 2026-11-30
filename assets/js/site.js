@@ -382,7 +382,9 @@ function renderArchive() {
   const all = pastFiltered();
   const counts = [document.getElementById("pastCount"), document.getElementById("archiveCount")];
   if (!grid) {
-    counts.forEach((c) => { if (c) c.textContent = String(ARCHIVE_LIST.length); });
+    /* home: the archive link shows every past show, K-LOVERS FES and the monthly
+       series included, so it matches the hero total */
+    counts.forEach((c) => { if (c) c.textContent = String(ARCHIVE.length); });
     return;
   }
   grid.innerHTML = all.map((p) => {
