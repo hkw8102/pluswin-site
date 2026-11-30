@@ -26,7 +26,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 <meta property="og:image" content="https://hkw8102.github.io/pluswin-site/assets/img/hall/stage-full.jpg">
 <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261129a">
+<link rel="stylesheet" href="styles.css?v=20261130a">
 <link rel="stylesheet" href="assets/css/estimate.css?v=20261129a">
 </head>
 <body data-page="hall">
@@ -74,11 +74,18 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 
   
 
-  <section class="page-head">
+  <section class="page-head is-spot" id="hallSpot">
+    <!-- spotlight: a dark stage, one pin spot that wanders (or follows the mouse) -->
+    <div class="spot-bg" aria-hidden="true">
+      <img class="spot-base" src="assets/img/hall/stage-full.jpg" alt="" width="1400" height="1050" fetchpriority="high">
+      <img class="spot-lit" src="assets/img/hall/stage-full.jpg" alt="" width="1400" height="1050">
+      <div class="spot-veil"></div>
+    </div>
     <div class="wrap">
       <a class="back-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 18l-6-6 6-6"/></svg><span data-i18n="page.back">メインへ</span></a>
       <img class="hall-logo" src="assets/img/hall-logo.png" alt="PLUSWIN HALL OSAKA" width="240" height="26" decoding="async">
       <h1 class="page-title" data-i18n="hall.title">ホールのご案内</h1>
+      <p class="spot-copy" data-i18n="hall.spotCopy">次の<span class="hl">スポットライト</span>は、<br>あなたのステージに。</p>
       <p class="page-lead" data-i18n="hall.lead">心斎橋・宗右衛門町、美松ビル B1。着席220名／スタンディング350名のライブホールです。音響・照明・高精細LEDを常設し、レンタルは PLUSWIN HALL OSAKA で承ります。</p>
 
       <div class="page-actions hall-actions">
@@ -1746,11 +1753,12 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 <script src="assets/js/analytics.js?v=20261129a"></script>
 <script src="assets/js/theme.js?v=20261129a"></script>
 <script src="assets/js/data.js?v=20261129a"></script>
-<script src="assets/js/i18n-extra.js?v=20261129a"></script>
+<script src="assets/js/i18n-extra.js?v=20261130a"></script>
 <script src="assets/js/hall-extras.js?v=20261129a"></script>
 <script src="assets/js/gallery.js?v=20261129a"></script>
 <script src="assets/js/fp-zoom.js?v=20261129a"></script>
 <script src="assets/js/site.js?v=20261129a"></script>
 <script src="assets/js/fields.js?v=20261129a"></script>
+<script src="assets/js/spotlight.js?v=20261130a"></script>
 </body>
 </html>

@@ -56,6 +56,7 @@ Object.assign(T.ja, {
 
   "hall.eyebrow": "PLUSWIN HALL OSAKA",
   "hall.title": "ホールのご案内",
+  "hall.spotCopy": "次の<span class=\"hl\">スポットライト</span>は、<br>あなたのステージに。",
   "hall.lead": "心斎橋・宗右衛門町、美松ビル B1。着席220名／スタンディング350名のライブホールです。音響・照明・高精細LEDを常設し、レンタルは PLUSWIN HALL OSAKA で承ります。",
   "hall.jumpSpec": "施設概要",
   "hall.jumpFloor": "平面図",
@@ -142,6 +143,7 @@ Object.assign(T.ko, {
 
   "hall.eyebrow": "PLUSWIN HALL OSAKA",
   "hall.title": "홀 안내",
+  "hall.spotCopy": "다음 <span class=\"hl\">스포트라이트</span>는,<br>당신의 무대 위로.",
   "hall.lead": "신사이바시 소에몬초, 미마츠빌딩 B1. 지정석 220석·스탠딩 350명의 라이브홀입니다. 음향·조명·고정밀 LED를 상설로 갖추고, 대관은 PLUSWIN HALL OSAKA에서 진행합니다.",
   "hall.jumpSpec": "시설 개요",
   "hall.jumpFloor": "평면도",
@@ -228,6 +230,7 @@ Object.assign(T.en, {
 
   "hall.eyebrow": "PLUSWIN HALL OSAKA",
   "hall.title": "The hall",
+  "hall.spotCopy": "The next <span class=\"hl\">spotlight</span><br>is on your stage.",
   "hall.lead": "B1 Mimatsu Building, Soemoncho, Shinsaibashi — a 220-seated / 350-standing live hall with permanent sound, lighting and high-definition LED. Rental is offered for PLUSWIN HALL OSAKA.",
   "hall.jumpSpec": "Specs",
   "hall.jumpFloor": "Floor plan",

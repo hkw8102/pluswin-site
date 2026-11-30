@@ -2037,3 +2037,50 @@ html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
 .est-consent a{text-decoration:underline}
 .est-mailnote{margin:0;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.6;background:rgba(220,60,40,.08);color:#c0392b}
 .est-mailnote.is-ok{background:rgba(40,160,90,.1);color:#1e8a4c}
+
+/* ============================================================
+   HOME HERO — POSTER WALL (2026-11-30)
+   Past show posters drift up/down in five tilted columns on the right;
+   the left stays dark for the copy. ~195 KB of WebP, no video.
+   ============================================================ */
+.hero-wall{overflow:hidden}
+.hero-wall .pw{position:absolute;inset:0;display:flex;gap:14px;justify-content:flex-end;padding-right:2vw;
+  transform:perspective(1400px) rotateY(-14deg) rotateZ(4deg) scale(1.25);transform-origin:80% 50%}
+/* margin (not gap) inside a column so -50% lands exactly on the repeat */
+.pw-col{display:flex;flex-direction:column;width:clamp(110px,12vw,190px);flex:none;animation:pwUp 60s linear infinite;will-change:transform}
+.pw-col:nth-child(even){animation-name:pwDown;animation-duration:70s}
+.pw-col img{display:block;width:100%;height:auto;aspect-ratio:4/5;margin-bottom:14px;border-radius:4px;
+  filter:brightness(.82) saturate(1.05);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+@keyframes pwUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes pwDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.hero-wall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08080a 0%,rgba(8,8,10,.9) 30%,rgba(8,8,10,.1) 60%)}
+.hero-wall + .hero-veil{opacity:.55}
+@media (max-width:600px){
+  .hero-wall::after{background:linear-gradient(180deg,rgba(8,8,10,.5) 0%,rgba(8,8,10,.78) 55%,rgba(8,8,10,.92) 100%)}
+  .hero-wall + .hero-veil{opacity:.35}
+  .hero-wall .pw{transform:perspective(900px) rotateZ(4deg) scale(1.2);justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.pw-col{animation:none!important}}
+
+/* ============================================================
+   HALL PAGE HEAD — SPOTLIGHT (2026-11-30)
+   Dark stage photo + a brighter copy masked to a moving pin spot.
+   Position comes from assets/js/spotlight.js (--sx / --sy / --sr).
+   ============================================================ */
+.page-head.is-spot{background:#08080a;color:#f3f2ef;min-height:min(78svh,700px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  --txt:#f3f2ef;--dim:#c9c9d1;--dim-2:#a9a9b5;--line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.24)}
+.page-head.is-spot > .wrap{position:relative;z-index:2}
+.spot-bg{position:absolute;inset:0;z-index:0}
+.spot-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.spot-base{filter:brightness(.13) saturate(.6)}
+.spot-lit{filter:brightness(1.3) saturate(1.2) sepia(.15);
+  -webkit-mask-image:radial-gradient(circle var(--sr,260px) at var(--sx,68%) var(--sy,58%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);
+          mask-image:radial-gradient(circle var(--sr,260px) at var(--sx,68%) var(--sy,58%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
+.spot-veil{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(8,8,10,.85) 0%,rgba(8,8,10,.45) 38%,transparent 62%),
+  linear-gradient(180deg,rgba(8,8,10,.55) 0%,transparent 28%,transparent 60%,rgba(8,8,10,.85) 100%)}
+.page-head.is-spot .hall-logo{filter:brightness(0) invert(1);opacity:.92}
+.spot-copy{margin-top:18px;font-size:clamp(1.35rem,2.6vw,2.2rem);font-weight:700;line-height:1.35;letter-spacing:-.02em;color:#f3f2ef;text-wrap:balance}
+.spot-copy .hl{color:var(--accent)}
+.page-head.is-spot .page-lead{color:#c9c9d1}
+@media (max-width:600px){.page-head.is-spot{min-height:86svh}}
