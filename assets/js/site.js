@@ -1163,14 +1163,16 @@ function bind() {
   const toTop = $("#toTopBtn");
   const onScroll = () => {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
-    if (toTop) toTop.classList.toggle("is-on", window.scrollY > 400);
+    if (toTop) {
+      toTop.classList.toggle("is-on", window.scrollY > 400);
+      /* the footer has its own "back to top" link: step aside near the bottom of every page */
+      const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 160;
+      toTop.classList.toggle("is-hidden-foot", nearEnd);
+    }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  const footBar = $(".footer-bottom");
-  if (toTop && footBar && "IntersectionObserver" in window) {
-    new IntersectionObserver((es) => toTop.classList.toggle("is-hidden-foot", es[0].isIntersecting)).observe(footBar);
-  }
+
 
   const toggle = $("#menuToggle");
   const nav = $("#mainNav");

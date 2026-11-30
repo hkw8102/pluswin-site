@@ -2187,3 +2187,14 @@ html[lang="ja"] body{line-break:strict}
 .archive-total{font-size:11.5px;color:var(--dim);margin:0;align-self:center}
 /* hall: a little more room under the sticky jump bar */
 body[data-page="hall"] section[id]{scroll-margin-top:150px}
+
+/* floor plan section opens with the same eyebrow + title as the others */
+.fp-head{margin-bottom:18px}
+/* mobile menu: fully opaque, and its links fade out faster than the panel so nothing lingers */
+@media (max-width:1000px){
+  .nav{background:#0d0d10!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav a,.nav .nav-theme{transition:opacity .12s,color .25s}
+  .nav:not(.is-open) a,.nav:not(.is-open) .nav-theme{opacity:0}
+}
+/* keyboard focus is always visible */
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
