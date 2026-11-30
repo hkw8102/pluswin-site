@@ -222,11 +222,14 @@ function localizeLinks() {
 
 /* ---------- renderers: home ---------- */
 /* card: each venue's address under the venue line (name first when a show has two venues) */
+/* address: break only between its parts ("〒542-0084" / "大阪市…2-3" / "美松ビル" / "B1"), never inside "2-3" */
+const addrNw = (a) => String(a).split(/\s+/).map((w) => `<span class="nw">${esc(w)}</span>`).join(" ");
+
 function evcAddr(e) {
   const k = lang === "ko" ? "addrKo" : lang === "en" ? "addrEn" : "addrJa";
   const vs = (e.venues || []).filter((v) => v[k]);
   if (!vs.length) return "";
-  return `<ul class="evc-addr">${vs.map((v) => `<li>${vs.length > 1 ? `<b>${esc(v.name)}</b>` : ""}${esc(v[k])}</li>`).join("")}</ul>`;
+  return `<ul class="evc-addr">${vs.map((v) => `<li>${vs.length > 1 ? `<b>${esc(v.name)}</b>` : ""}${addrNw(v[k])}</li>`).join("")}</ul>`;
 }
 
 function eventCard(e) {
@@ -265,6 +268,10 @@ function renderEvents() {
     return;
   }
   grid.innerHTML = ACTIVE_EVENTS.map(eventCard).join("");
+  /* desktop columns: 3, 4 or 5, whichever leaves the fewest empty slots (ties → 4) */
+  const n = ACTIVE_EVENTS.length;
+  const cols = n <= 5 ? Math.max(n, 3) : [4, 3, 5].reduce((best, c) => ((c - n % c) % c < (best - n % best) % best ? c : best), 4);
+  grid.style.setProperty("--evc-cols", cols);
 }
 
 /* the newest archive posters as one small strip under the events grid, so the
@@ -361,9 +368,9 @@ function renderKlovers() {
   const cnt = document.getElementById("kloversCount");
   if (cnt) cnt.textContent = String(list.length);
   if (!grid) return;
-  grid.innerHTML = list.map((p) => `
+  grid.innerHTML = list.map((p, i) => `
       <article class="arch-card">
-        <div class="arch-poster" data-poster="${vurl(p.poster)}"><img src="${vurl(p.poster)}" alt="K-LOVERS FES ${esc(p.title)}" loading="lazy" decoding="async"></div>
+        <div class="arch-poster" data-poster="${vurl(p.poster)}" style="--poster:url('${vurl(p.poster)}')"><img src="${vurl(p.poster)}" alt="K-LOVERS FES ${esc(p.title)}" loading="${i < 8 ? "eager" : "lazy"}" decoding="async"></div>
         <div class="arch-info">
           <h4 class="arch-artist">${esc(p.title)}</h4>
           <p class="arch-meta"><span>${esc(p.date)}</span><span class="arch-venue">${esc(p.venue)}</span></p>
@@ -401,15 +408,20 @@ function renderArchive() {
   const grid = $("#pastGrid");
   const all = pastFiltered();
   const counts = [document.getElementById("pastCount"), document.getElementById("archiveCount")];
+  const note = document.getElementById("archiveTotalNote");
+  if (note) {
+    const kl = ARCHIVE.filter((p) => p.series === "klovers").length;
+    note.textContent = t("archive.totalNote").replace("{total}", ARCHIVE.length).replace("{kl}", kl);
+  }
   if (!grid) {
     /* home: the archive link shows every past show, K-LOVERS FES and the monthly
        series included, so it matches the hero total */
     counts.forEach((c) => { if (c) c.textContent = String(ARCHIVE.length); });
     return;
   }
-  grid.innerHTML = all.map((p) => {
+  grid.innerHTML = all.map((p, i) => {
     const poster = p.poster
-      ? `<div class="arch-poster" data-poster="${vurl(p.poster)}"><img src="${vurl(p.poster)}" alt="${esc(p.artist)} — ${esc(p.title)}" loading="lazy" decoding="async"></div>`
+      ? `<div class="arch-poster" data-poster="${vurl(p.poster)}" style="--poster:url('${vurl(p.poster)}')"><img src="${vurl(p.poster)}" alt="${esc(p.artist)} — ${esc(p.title)}" loading="${i < 8 ? "eager" : "lazy"}" decoding="async"></div>`
       : `<div class="arch-poster"><span class="arch-typo-inner"><span class="arch-typo-mark" aria-hidden="true"></span><span class="arch-typo-name">${esc(p.artist)}</span><span class="arch-typo-year">${esc(p.year)}</span></span></div>`;
     return `
       <article class="arch-card${p.poster ? "" : " is-typo"}">
@@ -680,7 +692,7 @@ function openDrawer(id) {
       <div class="dr-section">
         <h4>${t("labels.access")}</h4>
         <ul class="dr-list">
-          ${e.venues.map((v) => `<li class="dr-venue"><span><b>${esc(v.name)}</b><span class="dr-addr">${esc(v[addrKey])}</span></span><a class="dr-map" href="${v.map}" target="_blank" rel="noopener">MAP</a></li>`).join("")}
+          ${e.venues.map((v) => `<li class="dr-venue"><span><b>${esc(v.name)}</b><span class="dr-addr">${addrNw(v[addrKey])}</span></span><a class="dr-map" href="${v.map}" target="_blank" rel="noopener">MAP</a></li>`).join("")}
         </ul>
       </div>
 
@@ -1155,6 +1167,10 @@ function bind() {
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+  const footBar = $(".footer-bottom");
+  if (toTop && footBar && "IntersectionObserver" in window) {
+    new IntersectionObserver((es) => toTop.classList.toggle("is-hidden-foot", es[0].isIntersecting)).observe(footBar);
+  }
 
   const toggle = $("#menuToggle");
   const nav = $("#mainNav");
@@ -1200,7 +1216,26 @@ document.addEventListener("DOMContentLoaded", () => {
   bindPosterZoom();
   updateUrl();
   document.dispatchEvent(new CustomEvent("pw:lang", { detail: { lang: lang } }));
+  landOnHash();
 });
+
+/* arriving from another page with #contact / #rental-form: content is rendered
+   by script and images keep loading, so the target is placed again once the
+   layout settles; everything down to the target is shown at once */
+function landOnHash() {
+  const id = decodeURIComponent((location.hash || "").slice(1));
+  if (!id || !/^[\w-]+$/.test(id)) return;
+  const place = () => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    $$(".reveal").forEach((r) => { if (r.getBoundingClientRect().top + window.scrollY < top + window.innerHeight) r.classList.add("is-in"); });
+    el.scrollIntoView({ block: "start" });
+  };
+  place();
+  window.addEventListener("load", () => { place(); window.setTimeout(place, 350); }, { once: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+}
 
 /* drawer: show the strip behind the close button once the content scrolls */
 document.addEventListener("scroll", (ev) => {

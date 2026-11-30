@@ -2175,3 +2175,15 @@ html[lang="ja"] body{line-break:strict}
 /* hall card reel: first photo is visible before the loop starts */
 .venue-mini-media.is-reel img:first-child{animation-name:reelFirst}
 @keyframes reelFirst{0%{opacity:1;transform:scale(1)}16.7%{opacity:1}21%{opacity:0;transform:scale(1.08)}96%{opacity:0;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+
+/* ===== review fixes (2026-12-01) ===== */
+/* upcoming grid: column count set by script so no single card sits alone on the last row */
+@media (min-width:1101px){.evc-grid{grid-template-columns:repeat(var(--evc-cols,4),minmax(0,1fr))}}
+/* floating ↑ steps aside while the footer's own "back to top" link is visible */
+.to-top-btn.is-hidden-foot{opacity:0;visibility:hidden;pointer-events:none}
+/* archive / K-LOVERS: brighter blurred poster behind non-portrait posters, so the bands read as poster colour, not black boxes */
+.arch-poster::before{filter:blur(22px) brightness(.55) saturate(1.15);opacity:1}
+/* archive total note */
+.archive-total{font-size:11.5px;color:var(--dim);margin:0;align-self:center}
+/* hall: a little more room under the sticky jump bar */
+body[data-page="hall"] section[id]{scroll-margin-top:150px}
