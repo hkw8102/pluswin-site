@@ -257,6 +257,7 @@ const T = {
     "footer.addr": "〒542-0084 大阪府大阪市中央区宗右衛門町2-3 美松ビル B1",
     "footer.hours": "受付時間 平日 10:00 – 18:00",
     "footer.copyright": "© 2026 PLUSWIN Co., Ltd. プラスウイン株式会社",
+    "footer.notice": "掲載している写真・ポスター・文章の無断転載・二次利用を禁じます。公演情報は変更になる場合があります。最新の情報は各チケット販売サイトでご確認ください。",
     "footer.toTop": "ページ上部へ",
     labels: { open: "開場", start: "開演", venue: "会場", sessions: "公演スケジュール", notes: "ご案内", tickets: "チケット", access: "アクセス" },
     dateFmt: (y, m, d, w) => `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")} (${w})`
@@ -510,6 +511,7 @@ const T = {
     "footer.addr": "〒542-0084 오사카부 오사카시 주오구 소에몬초 2-3 미마츠 빌딩 B1",
     "footer.hours": "상담 시간 평일 10:00 – 18:00",
     "footer.copyright": "© 2026 PLUSWIN Co., Ltd. 플러스윈 주식회사",
+    "footer.notice": "사이트의 사진·포스터·글은 무단 전재·2차 이용을 금지합니다. 공연 정보는 변경될 수 있으니 최신 정보는 각 티켓 판매처에서 확인해 주세요.",
     "footer.toTop": "맨 위로",
     labels: { open: "입장", start: "공연 시작", venue: "공연장", sessions: "공연 일정", notes: "안내", tickets: "티켓", access: "오시는 길" },
     dateFmt: (y, m, d, w) => `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")} (${w})`
@@ -763,6 +765,7 @@ const T = {
     "footer.addr": "B1 Mimatsu Building, 2-3 Soemoncho, Chuo-ku, Osaka 542-0084",
     "footer.hours": "Office hours: weekdays 10:00 – 18:00",
     "footer.copyright": "© 2026 PLUSWIN Co., Ltd.",
+    "footer.notice": "Photos, posters and text on this site may not be reproduced or reused without permission. Show details may change; please check the ticket seller for the latest information.",
     "footer.toTop": "Back to top",
     labels: { open: "Doors", start: "Show", venue: "Venue", sessions: "Schedule", notes: "Notes", tickets: "Tickets", access: "Access" },
     dateFmt: (y, m, d, w) => `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y} (${w})`
@@ -1110,9 +1113,9 @@ const PAST = [
 
 const GUIDES = [
   {
-    ja: { t: "チケットについて", li: ["ご購入後のキャンセル・払い戻し・公演日の変更はできません。", "ご入場にはチケットが必要です。紛失・破損の場合も再発行はできません。", "3歳未満のお子様はご入場いただけません。", "お一人様4枚までご購入いただけます（公演により異なります）。", "会場の構造上、ステージが見えにくい席となる場合があります。"] },
-    ko: { t: "티켓 안내", li: ["구매 후 취소·환불·공연일 변경은 불가합니다.", "입장에는 티켓이 필요하며, 분실·훼손 시에도 재발급되지 않습니다.", "만 3세 미만은 입장할 수 없습니다.", "1인당 4매까지 구매할 수 있습니다(공연별로 다를 수 있음).", "공연장 구조상 무대가 잘 보이지 않는 좌석이 있을 수 있습니다."] },
-    en: { t: "Tickets", li: ["Cancellations, refunds and date changes are not possible after purchase.", "A ticket is required for entry. Lost or damaged tickets cannot be reissued.", "Children under 3 are not admitted.", "Up to 4 tickets per person (varies by show).", "Some seats may have a restricted view of the stage."] },
+    ja: { t: "チケットについて", li: ["ご購入後のキャンセル・払い戻し・公演日の変更はできません。", "ご入場にはチケットが必要です。紛失・破損の場合も再発行はできません。", "3歳未満のお子様はご入場いただけません。", "お一人様4枚までご購入いただけます（公演により異なります）。", "会場の構造上、ステージが見えにくい席となる場合があります。", "チケットの転売・譲渡はできません。営利目的の転売はチケット不正転売禁止法により禁止されています。"] },
+    ko: { t: "티켓 안내", li: ["구매 후 취소·환불·공연일 변경은 불가합니다.", "입장에는 티켓이 필요하며, 분실·훼손 시에도 재발급되지 않습니다.", "만 3세 미만은 입장할 수 없습니다.", "1인당 4매까지 구매할 수 있습니다(공연별로 다를 수 있음).", "공연장 구조상 무대가 잘 보이지 않는 좌석이 있을 수 있습니다.", "티켓의 전매·양도는 할 수 없습니다. 영리 목적의 전매는 일본 「티켓 부정전매금지법」으로 금지되어 있습니다."] },
+    en: { t: "Tickets", li: ["Cancellations, refunds and date changes are not possible after purchase.", "A ticket is required for entry. Lost or damaged tickets cannot be reissued.", "Children under 3 are not admitted.", "Up to 4 tickets per person (varies by show).", "Some seats may have a restricted view of the stage.", "Tickets may not be resold or transferred. Resale for profit is prohibited under Japan’s Ticket Resale Prohibition Act."] },
   },
   {
     ja: { t: "特典会について", li: ["特典会への参加には、当日配布の参加券と有効な特典券が必要です。", "特典券は有料で、各公演の当日のみ有効です。", "列の往復や、繰り返しの並び直しは禁止です。", "特典券の購入枚数には上限があります。"] },
