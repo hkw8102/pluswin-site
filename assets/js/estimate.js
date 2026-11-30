@@ -699,7 +699,7 @@
       _template: "box",
       _captcha: "false",
       _next: location.origin + base + "assets/sent.html?from=estimate",
-      _autoresponse: "PLUSWIN HALL OSAKA へのお見積りのご依頼ありがとうございます。以下の内容で承りました。担当者より2〜3営業日以内にご連絡いたします。\n\n" + summary + "\n\nプラスウイン株式会社 PLUSWIN HALL OSAKA\nTEL 06-6536-2002（受付 10:00–18:00）／ hallrental@pluswin.jp",
+      _autoresponse: "PLUSWIN HALL OSAKA へのお見積りのご依頼ありがとうございます。以下の内容で承りました。担当者より2〜3営業日以内にご連絡いたします。\n\n" + summary + "\n\nプラスウイン株式会社 PLUSWIN HALL OSAKA\nTEL 06-6536-2002（受付 平日 10:00–18:00）／ hallrental@pluswin.jp",
       "お名前 / Name": person,
       email: email,
       "見積内容 / Quote": summary,
