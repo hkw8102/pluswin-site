@@ -2095,3 +2095,14 @@ html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
   .spot-bg{bottom:auto;height:calc(58vw + 120px)}
   .spot-veil{background:linear-gradient(180deg,rgba(8,8,10,.35) 0%,transparent 30%,transparent 62%,#08080a 100%)}
 }
+
+/* ============================================================
+   HOME — HALL CARD SCENE CHANGE (2026-12-01)
+   Real stage photos cross-fade like a lighting cue: blue/yellow →
+   LED logo → red/white, 4 s each, 12 s loop. First photo stays underneath.
+   ============================================================ */
+.venue-mini-media.is-scenes .scene{position:absolute;inset:0;opacity:0;animation:sceneX 12s ease-in-out infinite}
+.venue-mini-media.is-scenes .scene:nth-of-type(2){animation-delay:4s}
+.venue-mini-media.is-scenes .scene:nth-of-type(3){animation-delay:8s}
+@keyframes sceneX{0%{opacity:0}10%{opacity:1}33%{opacity:1}43%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.venue-mini-media.is-scenes .scene{animation:none;opacity:0}}
