@@ -2118,3 +2118,14 @@ html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
 .rate-note{display:inline-block;margin-left:4px;padding:1px 6px;border:1px solid var(--line-2);border-radius:100px;font-size:.82em;color:var(--dim);line-height:1.4;white-space:nowrap;vertical-align:1px}
 .rate-options li > span{word-break:keep-all}
 .rate-options .rate-note{margin-left:2px}
+
+/* ============================================================
+   TEXT BALANCE (2026-12-01)
+   Headings break evenly; body text avoids one-word last lines;
+   Japanese breaks at phrase boundaries where the browser supports it.
+   ============================================================ */
+h1,h2,h3,.sec-title,.block-title,.page-title,.evc-title{text-wrap:balance}
+p,li,dd,figcaption{text-wrap:pretty}
+html[lang="ja"] body{line-break:strict}
+@supports (word-break:auto-phrase){html[lang="ja"] :is(h1,h2,h3,p,li,dd,dt,figcaption,.gal-cap b){word-break:auto-phrase}}
+.nw{white-space:nowrap}
