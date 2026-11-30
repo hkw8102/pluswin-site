@@ -1,6 +1,8 @@
 # PLUSWIN — website renewal preview
 
-**Live preview: https://hkw8102.github.io/pluswin-site/**
+**Live preview: https://hkw8102.github.io/-/**
+
+> 최신 구조·기능·작업 규칙은 **[SITE_GUIDE.md](SITE_GUIDE.md)** 를 먼저 보세요 (2026-12-01 기준). 아래 README 내용 중 일부는 예전 기준입니다.
 
 A 3-language (日本語 / 한국어 / English) preview build of the renewed **pluswin.net** site for
 プラスウイン株式会社 (PLUSWIN Entertainment), Osaka — four compact pages that share one
