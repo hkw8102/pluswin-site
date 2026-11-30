@@ -2072,13 +2072,14 @@ html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
 .page-head.is-spot > .wrap{position:relative;z-index:2}
 .spot-bg{position:absolute;inset:0;z-index:0}
 .spot-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.spot-base{filter:brightness(.13) saturate(.6)}
+.spot-base{filter:brightness(.2) saturate(.7)}
 .spot-lit{filter:brightness(1.3) saturate(1.2) sepia(.15);
   -webkit-mask-image:radial-gradient(circle var(--sr,260px) at var(--sx,68%) var(--sy,58%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);
           mask-image:radial-gradient(circle var(--sr,260px) at var(--sx,68%) var(--sy,58%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
-/* the back-wall LED (W600×H250) shows the PLUSWIN HALL logo; it is self-lit, so it stays bright outside the spot */
-.spot-led{animation:ledGlow 4.5s ease-in-out infinite}
-@keyframes ledGlow{0%,100%{opacity:.9}50%{opacity:1}}
+/* the back-wall LED (W600×H250) is a separate glow layer (logo + spill on the floor), added with screen so it lights the dark room */
+.spot-bg .spot-led{mix-blend-mode:screen;animation:ledGlow 4.5s ease-in-out infinite}
+@keyframes ledGlow{0%,100%{opacity:.88}50%{opacity:1}}
+.hall-top.is-solo{grid-template-columns:1fr}
 @media (prefers-reduced-motion:reduce){.spot-led{animation:none}}
 .spot-veil{position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(8,8,10,.85) 0%,rgba(8,8,10,.45) 38%,transparent 62%),
