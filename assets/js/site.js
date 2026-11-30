@@ -37,7 +37,7 @@ const esc = (s) =>
 /* escape, then keep times (19:00), dates (11/30, 01.11 (월·공휴일)) and short
    brackets ((사인회 없음)) on one line so they never split across lines */
 const escNw = (s) =>
-  esc(s).replace(/(\d{1,4}[:\/.]\d{1,2}(?:[:\/.]\d{1,2})?(?:\s?[（(][^()（）]{1,10}[)）])?(?:\s?[~〜–-](?:\s?\d{1,2}:\d{2})?)?|[（(][^()（）]{1,14}[)）])/g, '<span class="nw">$1</span>');
+  esc(s).replace(/(\d{1,4}[:\/.]\d{1,2}(?:[:\/.]\d{1,2})?(?:\s?[（(][^()（）]{1,10}[)）])?(?:\s?[~〜–-](?:\s?\d{1,2}:\d{2})?)?|[（(][^()（）]{1,16}[)）])/g, '<span class="nw">$1</span>');
 
 /* "17:30 / 18:30" + "18:00 / 19:00" → one readable pair per show time */
 function sessionTime(s) {
@@ -613,7 +613,7 @@ function guideMarkup() {
           ${GUIDES.map((g, i) => `
             <details class="guide-item">
               <summary><span class="guide-num">${String(i + 1).padStart(2, "0")}</span><b>${esc(g[lang].t)}</b><i aria-hidden="true"></i></summary>
-              <ul>${g[lang].li.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+              <ul>${g[lang].li.map((x) => `<li>${escNw(x)}</li>`).join("")}</ul>
             </details>`).join("")}
         </div>
       </div>`;
@@ -976,8 +976,7 @@ window.PLUSWIN_POST = postToEndpoint;
 
 function sentPageUrl(from) {
   const base = window.location.pathname.replace(/[^/]*$/, "");
-  const lang = new URLSearchParams(location.search).get("lang");
-  return base + "assets/sent.html?from=" + from + (lang ? "&lang=" + lang : "");
+  return base + "assets/sent.html?from=" + from + "&lang=" + lang;
 }
 
 function formPairs(form) {

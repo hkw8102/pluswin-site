@@ -681,7 +681,7 @@
         "見積内容 / Quote": summary,
         "プライバシーポリシー同意 / Privacy consent": "同意"
       }).then(function () {
-        var lang = new URLSearchParams(location.search).get("lang");
+        var lang = document.documentElement.getAttribute("data-lang") || new URLSearchParams(location.search).get("lang");
         location.href = base + "assets/sent.html?from=estimate" + (lang ? "&lang=" + lang : "");
       }).catch(function () {
         if (btn) btn.disabled = false;

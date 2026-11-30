@@ -2169,3 +2169,9 @@ html[lang="ja"] body{line-break:strict}
 .evc-addr b{color:var(--txt);opacity:.78;font-size:11.5px;margin-top:2px}
 .evc-addr li:first-child b{margin-top:0}
 .footer-notice{font-size:10.5px;line-height:1.7;color:var(--dim-2);margin:0 0 14px;max-width:62em;text-wrap:pretty}
+/* light skin: the outline "detail" button was a 40% black fill with dark text (looked disabled) */
+:where(html:not([data-theme="dark"])) .evc-btn:not(.is-solid){background:transparent;border-color:rgba(0,0,0,.22);color:#17171c}
+:where(html:not([data-theme="dark"])) .evc-btn:not(.is-solid):hover{background:#17171c;border-color:#17171c;color:#fff}
+/* hall card reel: first photo is visible before the loop starts */
+.venue-mini-media.is-reel img:first-child{animation-name:reelFirst}
+@keyframes reelFirst{0%{opacity:1;transform:scale(1)}16.7%{opacity:1}21%{opacity:0;transform:scale(1.08)}96%{opacity:0;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
