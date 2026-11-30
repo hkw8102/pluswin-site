@@ -778,8 +778,8 @@ const HALL_OSAKA = {
   addrEn: "B1 Mimatsu Bldg., 2-3 Soemoncho, Chuo-ku, Osaka 542-0084",
   map: HALL_OSAKA_MAP
 };
-const SONORRA = { name: "SONORRA", addrJa: "東京都", addrKo: "도쿄도", addrEn: "Tokyo", map: "https://sonorra.net/access/" };
-const PO_HALL = { name: "P.O. Minamiaoyama Hall", addrJa: "東京都港区南青山", addrKo: "도쿄도 미나토구 미나미아오야마", addrEn: "Minamiaoyama, Minato-ku, Tokyo", map: "https://po-hall.jp/#access" };
+const SONORRA = { name: "SONORRA", addrJa: "〒140-0002 東京都品川区東品川2-1-3", addrKo: "〒140-0002 도쿄도 시나가와구 히가시시나가와 2-1-3", addrEn: "2-1-3 Higashi-Shinagawa, Shinagawa-ku, Tokyo 140-0002", map: "https://sonorra.net/access/" };
+const PO_HALL = { name: "P.O. Minamiaoyama Hall", addrJa: "〒107-0062 東京都港区南青山2-5-17 ポーラ青山ビルディング B1", addrKo: "〒107-0062 도쿄도 미나토구 미나미아오야마 2-5-17 POLA 아오야마 빌딩 B1", addrEn: "B1 POLA Aoyama Bldg., 2-5-17 Minamiaoyama, Minato-ku, Tokyo 107-0062", map: "https://po-hall.jp/#access" };
 
 /* ---------- events ---------- */
 const EVENTS = [
