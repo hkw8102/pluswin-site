@@ -929,7 +929,13 @@ function setLang(next) {
   } catch (err) { /* ignore */ }
   applyStatic();
   renderPage();
-  if (state.openId) openDrawer(state.openId);
+  if (state.openId) {
+    /* re-render the open detail in the new language, keeping the reader's place */
+    const sc = $("#drawerContent");
+    const y = sc ? sc.scrollTop : 0;
+    openDrawer(state.openId);
+    if (sc) sc.scrollTop = y;
+  }
   localizeLinks();
   updateUrl();
   document.dispatchEvent(new CustomEvent("pw:lang", { detail: { lang: lang } }));
