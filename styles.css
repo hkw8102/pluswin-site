@@ -2162,3 +2162,9 @@ html[lang="ja"] body{line-break:strict}
 .drawer.is-scrolled::before{opacity:1}
 .drawer-close{box-shadow:none}
 .venue-addr{font-size:12.5px;color:var(--dim);margin:4px 0 10px;line-height:1.6;word-break:keep-all}
+
+/* event card: venue address(es) */
+.evc-addr{display:grid;gap:3px;margin:-2px 0 8px;font-size:11px;line-height:1.5;color:var(--dim-2);word-break:keep-all}
+.evc-addr b{display:block;font-weight:700;color:var(--dim)}
+.evc-addr b{color:var(--txt);opacity:.78;font-size:11.5px;margin-top:2px}
+.evc-addr li:first-child b{margin-top:0}

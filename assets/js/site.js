@@ -221,6 +221,14 @@ function localizeLinks() {
 }
 
 /* ---------- renderers: home ---------- */
+/* card: each venue's address under the venue line (name first when a show has two venues) */
+function evcAddr(e) {
+  const k = lang === "ko" ? "addrKo" : lang === "en" ? "addrEn" : "addrJa";
+  const vs = (e.venues || []).filter((v) => v[k]);
+  if (!vs.length) return "";
+  return `<ul class="evc-addr">${vs.map((v) => `<li>${vs.length > 1 ? `<b>${esc(v.name)}</b>` : ""}${esc(v[k])}</li>`).join("")}</ul>`;
+}
+
 function eventCard(e) {
   const soon = e.status === "soon";
   const cancel = e.cancelBadge ? `<span class="evc-cancel">${esc(e.cancelBadge[lang])}</span>` : "";
@@ -238,7 +246,8 @@ function eventCard(e) {
         ${inBody ? `<div class="evc-meta">${stamp}</div>` : ""}
         <p class="evc-city">${esc(e.cityLabel)}</p>
         <h3 class="evc-title"><button type="button" data-open="${e.id}">${esc(e.title)}</button></h3>
-        <p class="evc-venue">${esc(e.venueShort[lang])}</p>
+        ${(e.venues || []).length > 1 ? "" : `<p class="evc-venue">${esc(e.venueShort[lang])}</p>`}
+        ${evcAddr(e)}
         <p class="evc-price">${esc(e.priceLabel[lang])}</p>
         <div class="evc-actions">
           <a class="evc-btn is-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}</a>
