@@ -2110,3 +2110,11 @@ html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
 .venue-mini-media.is-reel img:nth-child(6){animation-delay:12.5s}
 @keyframes reelX{0%{opacity:0;transform:scale(1)}4%{opacity:1}16.7%{opacity:1}21%{opacity:0;transform:scale(1.08)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.venue-mini-media.is-reel img{animation:none}.venue-mini-media.is-reel img:first-child{opacity:1}}
+
+/* rate card: tidy line breaks, right-aligned price header, no stray rule under the last group */
+.rate-table thead th.th-price{text-align:right;padding-right:0}
+.rate-table td{word-break:keep-all;overflow-wrap:break-word}
+.rate-table th.is-last{border-bottom:0}
+.rate-note{display:inline-block;margin-left:4px;padding:1px 6px;border:1px solid var(--line-2);border-radius:100px;font-size:.82em;color:var(--dim);line-height:1.4;white-space:nowrap;vertical-align:1px}
+.rate-options li > span{word-break:keep-all}
+.rate-options .rate-note{margin-left:2px}
