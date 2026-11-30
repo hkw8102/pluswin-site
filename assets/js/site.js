@@ -34,6 +34,17 @@ const t = (key) => {
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/* escape, then keep times (19:00), dates (11/30, 01.11 (월·공휴일)) and short
+   brackets ((사인회 없음)) on one line so they never split across lines */
+const escNw = (s) =>
+  esc(s).replace(/(\d{1,4}[:\/.]\d{1,2}(?:[:\/.]\d{1,2})?(?:\s?[（(][^()（）]{1,10}[)）])?(?:\s?[~〜–-](?:\s?\d{1,2}:\d{2})?)?|[（(][^()（）]{1,14}[)）])/g, '<span class="nw">$1</span>');
+
+/* "17:30 / 18:30" + "18:00 / 19:00" → one readable pair per show time */
+function sessionTime(s) {
+  const o = String(s.open).split(/\s*\/\s*/), st = String(s.start).split(/\s*\/\s*/);
+  return st.map((v, i) => `<span class="nw"><b>${esc(v)}</b> ${t("labels.start")}<i>${t("labels.open")} ${esc(o[i] || o[0])}</i></span>`).join("");
+}
+
 /* every poster file carries the build tag, so a browser that kept an older
    copy of a poster (the earlier cropped ones) asks for the new file instead */
 const ASSET_V = "20261129a";
@@ -628,12 +639,12 @@ function openDrawer(id) {
         <span class="ev-status ${e.status === "soon" ? "is-soon" : ""}">${e.status === "soon" ? t("events.soon") : t("events.onsale")}</span>
       </div>
       <h3 class="dr-title" id="drawerTitle">${esc(e.title)}</h3>
-      <p class="dr-sub">${esc(e.sub[lang])}</p>
+      <p class="dr-sub">${escNw(e.sub[lang])}</p>
 
       <div class="dr-section">
         <h4>${t("labels.venue")}</h4>
         <ul class="dr-list">
-          ${e.dates.map((d) => `<li>${esc(d[lang])}</li>`).join("")}
+          ${e.dates.map((d) => `<li>${escNw(d[lang])}</li>`).join("")}
         </ul>
       </div>
 
@@ -646,21 +657,21 @@ function openDrawer(id) {
                 <span class="dr-session-name">${esc(s.name[lang])}</span>
                 <span class="dr-session-price">${esc(s.price)}</span>
               </div>
-              <div class="dr-session-time">${t("labels.open")} ${s.open} / ${t("labels.start")} ${s.start}</div>
-              <div class="dr-session-note">${esc(s.seat[lang])}${s.note ? " — " + esc(s.note[lang]) : ""}</div>
+              <div class="dr-session-time">${sessionTime(s)}</div>
+              <div class="dr-session-note">${escNw(s.seat[lang])}${s.note ? " — " + escNw(s.note[lang]) : ""}</div>
             </div>`).join("")}
         </div>
       </div>
 
       <div class="dr-section">
         <h4>${t("labels.notes")}</h4>
-        <ul class="dr-list">${e.notes.map((n) => `<li>${esc(n[lang])}</li>`).join("")}</ul>
+        <ul class="dr-list">${e.notes.map((n) => `<li>${escNw(n[lang])}</li>`).join("")}</ul>
       </div>
 
       <div class="dr-section">
         <h4>${t("labels.access")}</h4>
         <ul class="dr-list">
-          ${e.venues.map((v) => `<li>${esc(v.name)} — ${esc(v[addrKey])} <a class="link-arrow" style="margin-left:8px" href="${v.map}" target="_blank" rel="noopener">MAP</a></li>`).join("")}
+          ${e.venues.map((v) => `<li class="dr-venue"><span><b>${esc(v.name)}</b><span class="dr-addr">${esc(v[addrKey])}</span></span><a class="dr-map" href="${v.map}" target="_blank" rel="noopener">MAP</a></li>`).join("")}
         </ul>
       </div>
 
@@ -1182,3 +1193,11 @@ document.addEventListener("DOMContentLoaded", () => {
   updateUrl();
   document.dispatchEvent(new CustomEvent("pw:lang", { detail: { lang: lang } }));
 });
+
+/* drawer: show the strip behind the close button once the content scrolls */
+document.addEventListener("scroll", (ev) => {
+  const sc = ev.target;
+  if (!sc.classList || !sc.classList.contains("drawer-scroll")) return;
+  const d = sc.closest(".drawer");
+  if (d) d.classList.toggle("is-scrolled", sc.scrollTop > 30);
+}, true);

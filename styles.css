@@ -2129,3 +2129,35 @@ p,li,dd,figcaption{text-wrap:pretty}
 html[lang="ja"] body{line-break:strict}
 @supports (word-break:auto-phrase){html[lang="ja"] :is(h1,h2,h3,p,li,dd,dt,figcaption,.gal-cap b){word-break:auto-phrase}}
 .nw{white-space:nowrap}
+
+/* ============================================================
+   EVENT DRAWER — readable text (2026-12-01)
+   ============================================================ */
+/* section labels: no wide tracking on Korean/Japanese */
+.dr-section h4{letter-spacing:.06em;font-size:11.5px}
+/* show time: "18:00 공연 시작 (입장 17:30)", one pair per line, normal font */
+.dr-session-time{font-family:inherit;letter-spacing:0;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.dr-session-time b{font-family:var(--mono);font-weight:700;color:var(--txt);letter-spacing:.02em}
+.dr-session-time i{font-style:normal;color:var(--dim-2);margin-left:6px;font-size:11.5px}
+.dr-session-note{font-size:12px;line-height:1.65;word-break:keep-all}
+.dr-session-top{padding-right:0}
+.dr-list li{word-break:keep-all;overflow-wrap:break-word}
+/* venues: name, address underneath, MAP as a small button on the right */
+.dr-list li.dr-venue{align-items:flex-start}
+.dr-venue > span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dr-venue b{font-weight:700;color:var(--txt)}
+.dr-addr{font-size:12px;color:var(--dim)}
+.dr-map{flex:none;align-self:center;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border:1px solid var(--line-2);border-radius:100px;color:var(--dim);transition:all .2s}
+.dr-map:hover{color:var(--txt);border-color:var(--txt)}
+/* close button: solid, so text scrolling under it never shows through */
+.drawer-close{background:#0c0c10;box-shadow:0 0 0 6px rgba(12,12,16,.85)}
+:where(html:not([data-theme="dark"])) .drawer-close{background:#0c0c10}
+/* list rows are plain text blocks (bullets drawn absolutely), so the no-break
+   spans inside stay inline instead of becoming flex columns */
+.dr-list li:not(.dr-venue){display:block;position:relative;padding-left:16px}
+.dr-list li:not(.dr-venue)::before{position:absolute;left:0;top:0}
+/* once the drawer is scrolled, a solid strip sits behind the close button so
+   prices and text pass under it instead of colliding with it */
+.drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:66px;z-index:4;background:linear-gradient(180deg,#0c0c10 78%,rgba(12,12,16,0));opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer.is-scrolled::before{opacity:1}
+.drawer-close{box-shadow:none}
