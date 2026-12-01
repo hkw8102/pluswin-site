@@ -88,6 +88,7 @@
 | `startDate`, `endDate`, `sort` | `YYYY-MM-DD`. **`endDate`가 지나면(일본시간 기준 다음 날) 자동으로 아카이브로 이동** |
 | `showDates` / `standDays` | 공연일 목록 → 카드의 날짜 도장은 "다음 공연일"을 자동 계산 |
 | `status` | `"onsale"` 판매 중 / `"soon"` 곧 발매 |
+| `later` | (선택) 정해진 시각에 내용 자동 교체: `[{ from: "2026-12-14T18:00:00+09:00", set: { ticketNote, dates, sessions } }]` — 이미 판매 중인 공연의 추가 판매분이 열릴 때 사용 (예: HANSE 1·2월분) |
 | `ticket`, `ticketGlobal` | 예매 링크 (e+·라이브포켓), 해외 예매 링크 |
 | `venues[]` | 공연장 객체 (`HALL_OSAKA`, `SONORRA`, `PO_HALL` 상수 재사용 — 주소·지도 링크 포함) |
 | `venueShort`, `sub`, `priceLabel` | 3개 국어 짧은 문구 |

@@ -37,7 +37,7 @@ const esc = (s) =>
 /* escape, then keep times (19:00), dates (11/30, 01.11 (월·공휴일)) and short
    brackets ((사인회 없음)) on one line so they never split across lines */
 const escNw = (s) =>
-  esc(s).replace(/(\d{1,4}[:\/.]\d{1,2}(?:[:\/.]\d{1,2})?(?:\s?[（(][^()（）]{1,10}[)）])?(?:\s?[~〜–-](?:\s?\d{1,2}:\d{2})?)?|[（(][^()（）]{1,16}[)）])/g, '<span class="nw">$1</span>');
+  esc(s).replace(/(\d{1,4}[:\/.]\d{1,2}(?:[:\/.]\d{1,2})?(?:\s?[（(][^()（）]{1,10}[)）])?(?:\s\d{1,2}:\d{2})?(?:\s?[~〜–-](?:\s?\d{1,2}:\d{2})?)?|【[^【】]{1,24}】|[（(][^()（）]{1,16}[)）])/g, '<span class="nw">$1</span>').replace(/([·・])(?=<span class="nw">)/g, "$1<wbr>");
 
 /* "17:30 / 18:30" + "18:00 / 19:00" → one readable pair per show time */
 function sessionTime(s) {
@@ -108,6 +108,12 @@ function toArchiveItem(e) {
     if (e.status !== "soon" || !e.saleStart || !(now >= Date.parse(e.saleStart))) return;
     e.status = "onsale";
     if (e.onSaleNote && now >= Date.parse(e.saleNoteFrom || e.saleStart)) e.ticketNote = e.onSaleNote;
+  });
+  /* `later: [{ from: "2026-12-14T18:00:00+09:00", set: { ticketNote, dates, sessions } }]`
+     swaps those fields in by itself once the time has passed (e.g. a second
+     sale of an event that is already on sale opens). */
+  EVENTS.forEach((e) => {
+    (e.later || []).forEach((u) => { if (now >= Date.parse(u.from)) Object.assign(e, u.set); });
   });
 })();
 
