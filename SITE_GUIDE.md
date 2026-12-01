@@ -1,7 +1,7 @@
 # PLUSWIN 웹사이트 — 구조·기능 설명서 (AI 작업자용)
 
 > 이 문서는 이 사이트를 처음 맡는 AI(또는 개발자)가 **무엇이 어디에 있고, 어떻게 고쳐야 안전한지** 바로 알 수 있도록 정리한 것입니다.
-> 기준일: 2026-12-01 · 저장소: `github.com/hkw8102/-` (브랜치 `main`) · 현재 주소: `https://hkw8102.github.io/-/`
+> 기준일: 2026-12-01 · 저장소: `github.com/hkw8102/pluswin-site` (브랜치 `main`) · 현재 주소: `https://hkw8102.github.io/pluswin-site/`
 
 ---
 
