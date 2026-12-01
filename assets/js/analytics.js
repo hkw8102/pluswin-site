@@ -14,6 +14,7 @@
      estimate_pdf_open    saved PDF opened again
      estimate_pdf_share   saved PDF shared (Web Share)
      estimate_print       estimate sheet printed
+     estimate_open_main   main page hall card → estimate page
      theme_toggle         white <-> black switch
 
    Every call is guarded: with no gtag (blocked, offline, local file)

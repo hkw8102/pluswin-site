@@ -2203,3 +2203,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .dr-lang{position:absolute;top:21px;right:66px;z-index:5;background:#0c0c10;--txt:#f3f2ef;--dim:#c4c4cd;--line-2:rgba(255,255,255,.24)}
 .dr-lang button{color:#c4c4cd}
 .dr-lang button[aria-pressed="true"]{background:#f3f2ef;color:#08080a}
+
+/* main hall card: 3 buttons — on phones the main button takes its own row,
+   the two smaller ones share the next row evenly (no lone button in KO) */
+@media (max-width:600px){
+  .venue-mini .venue-actions .btn-solid{flex:1 1 100%;justify-content:center}
+  .venue-mini .venue-actions .btn-line{flex:1 1 0;justify-content:center;min-width:0}
+}
