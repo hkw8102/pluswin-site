@@ -2241,3 +2241,30 @@ html[data-theme="dark"] .artist-role,html[data-theme="dark"] .artist-works dt{co
   .artist-photo{aspect-ratio:4/5}
   .artist-works div{grid-template-columns:1fr;gap:2px}
 }
+
+/* artist card → detail */
+.artist-photo-btn{display:block;padding:0;border:0;background:none;cursor:pointer;overflow:hidden}
+.artist-photo-btn img{transition:transform .5s var(--ease)}
+.artist-photo-btn:hover img{transform:scale(1.03)}
+.artist-name button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:0;font:inherit;letter-spacing:inherit}
+.artist-name button svg{width:.5em;height:.5em;margin-left:14px;fill:none;stroke:currentColor;stroke-width:2.4;opacity:.35;transition:transform .3s var(--ease),opacity .3s}
+.artist-name button:hover svg,.artist-name button:focus-visible svg{opacity:1;transform:translateX(4px)}
+.artist-name button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.artist-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.artist-actions .btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;margin-left:6px}
+.artist-body .artist-actions .btn{margin-top:0}
+.dr-hero-artist{height:min(58vh,520px)}
+.dr-hero-artist img{object-fit:contain}
+.dr-kicker .artist-role{font-size:11px;letter-spacing:.16em}
+.dr-kana{font-size:.45em;font-weight:600;color:var(--dim);letter-spacing:.08em;margin-left:6px;vertical-align:middle}
+.dr-artist-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.dr-artist-gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--bg-2)}
+.drawer .dr-list li{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:600px){.artist-actions .btn{flex:1 1 100%;justify-content:center;min-width:0}}
+.artist-sns{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--txt);text-decoration:none;opacity:.8}
+.artist-sns:hover,.artist-sns:focus-visible{opacity:1;color:var(--accent-ink)}
+.artist-sns svg,.dr-actions .btn svg rect{fill:none}
+.artist-sns svg,.dr-actions a[aria-label$="Instagram"] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.artist-sns svg .dot,.dr-actions a[aria-label$="Instagram"] svg .dot{fill:currentColor;stroke:none}
+.dr-body > .artist-sns{margin:-6px 0 18px}
+.dr-actions a[aria-label$="Instagram"] svg{margin-right:8px;margin-left:0}

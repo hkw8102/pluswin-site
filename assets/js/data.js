@@ -116,6 +116,7 @@ const T = {
     "business.title": "事業内容",
     "artists.eyebrow": "ARTIST",
     "artists.title": "所属アーティスト",
+    "artists.more": "プロフィールを見る",
     "artists.contact": "出演のご依頼・お問い合わせ",
     "business.desc": "ホールを貸すだけでは終わらない。企画・制作・運営まで、ライブに必要な機能を自社で持っています。",
     "venues.eyebrow": "VENUE",
@@ -374,6 +375,7 @@ const T = {
     "business.title": "사업 내용",
     "artists.eyebrow": "ARTIST",
     "artists.title": "소속 아티스트",
+    "artists.more": "프로필 자세히 보기",
     "artists.contact": "출연 의뢰·문의",
     "business.desc": "홀을 빌려주는 데서 끝나지 않습니다. 기획·제작·운영까지, 공연에 필요한 기능을 자사가 갖추고 있습니다.",
     "venues.eyebrow": "VENUE",
@@ -632,6 +634,7 @@ const T = {
     "business.title": "What we do",
     "artists.eyebrow": "ARTIST",
     "artists.title": "Our artists",
+    "artists.more": "Full profile",
     "artists.contact": "Booking & enquiries",
     "business.desc": "Not just a hall for hire. Planning, production and operation — the capabilities a live show needs, in house.",
     "venues.eyebrow": "VENUE",
@@ -1285,35 +1288,13 @@ const GIFT_GUIDE = [
 /* ---------- artists (main page, under 02 WHAT WE DO) ---------- */
 const ARTISTS = [
   {
-    id: "rick",
-    name: "RICK",
-    kana: { ja: "リック", ko: "릭", en: "" },
-    role: { ja: "シンガー・俳優・ラジオ", ko: "가수·배우·라디오", en: "Singer · Actor · Radio" },
-    photo: "assets/img/artists/rick-main.webp",
-    shots: ["assets/img/artists/rick-1.webp", "assets/img/artists/rick-2.webp", "assets/img/artists/rick-3.webp", "assets/img/artists/rick-4.webp"],
-    lead: {
-      ja: "2021年5月、ボーイズグループ buzz K（バズーカ）としてデビュー。ポニーキャニオンからのメジャーリリース、年間100本以上のライブ、なんばHatchでの公演は14回。舞台・ラジオ・イベントMCでも活躍しています。",
-      ko: "2021년 5월 보이그룹 buzz K(바주카)로 데뷔. 포니캐니언 메이저 발매, 연간 100회 이상의 라이브, 난바 Hatch 공연 14회. 무대·라디오·이벤트 MC로도 활동하고 있습니다.",
-      en: "Debuted in May 2021 with the boy group buzz K. A major release on Pony Canyon, 100+ live shows a year and 14 shows at Namba Hatch — and active on stage, on radio and as an event MC."
-    },
-    facts: [
-      { k: { ja: "生年月日", ko: "생년월일", en: "Born" }, v: { ja: "1995.09.15", ko: "1995.09.15", en: "15 Sep 1995" } },
-      { k: { ja: "出身地", ko: "출신지", en: "From" }, v: { ja: "長野県", ko: "나가노현", en: "Nagano, Japan" } },
-      { k: { ja: "身長", ko: "키", en: "Height" }, v: { ja: "172cm", ko: "172cm", en: "172 cm" } },
-      { k: { ja: "特技", ko: "특기", en: "Skills" }, v: { ja: "歌・ダンス・料理（調理師免許）", ko: "노래·댄스·요리 (조리사 면허)", en: "Singing, dance, cooking (licensed cook)" } }
-    ],
-    works: [
-      { k: { ja: "音楽", ko: "음악", en: "Music" }, v: { ja: "buzz K として6作品をリリース（5th「ALWAYS」ポニーキャニオン）", ko: "buzz K로 6개 작품 발매 (5th 「ALWAYS」 포니캐니언)", en: "Six releases with buzz K (5th “ALWAYS” on Pony Canyon)" } },
-      { k: { ja: "舞台", ko: "무대", en: "Stage" }, v: { ja: "「クォン家食堂-ALWAYS-」主演、「フルコンタクト」ほか", ko: "「권가식당 -ALWAYS-」 주연, 「풀콘택트」 외", en: "Lead in “Kwon’s Kitchen -ALWAYS-”, “Full Contact” and more" } },
-      { k: { ja: "ラジオ", ko: "라디오", en: "Radio" }, v: { ja: "ラジオ大阪「namiがナミなみ！K-POP」アシスタント、「buzz K Go Go キッチンカー」メインパーソナリティーほか", ko: "라디오오사카 「nami가 나미나미! K-POP」 어시스턴트, 「buzz K Go Go 키친카」 메인 퍼스낼리티 외", en: "Radio Osaka “nami ga Naminami! K-POP” (assistant), “buzz K Go Go Kitchen Car” (host) and more" } },
-      { k: { ja: "映像", ko: "영상", en: "Screen" }, v: { ja: "映画「めぐる」「囲む食卓」、TBS「レンタルの恋」、大塚製薬「ポカリスエット」WEB CM", ko: "영화 「메구루」 「둘러앉은 식탁」, TBS 「렌탈의 사랑」, 오츠카제약 「포카리스웨트」 WEB CM", en: "Films “Meguru” and “Kakomu Shokutaku”, TBS “Rental no Koi”, Pocari Sweat web ad (Otsuka)" } }
-    ]
-  },
-  {
+    detail: [{"h": {"ja": "プロフィール", "ko": "프로필", "en": "Profile"}, "li": {"ja": ["生年月日：1990年10月30日", "出身地：兵庫県", "甲南女子大学 文学部 日本語日本文化学科 出身", "大学在学中、現役アナウンサーに師事し、19歳で神戸のラジオ局のアシスタントDJとしてデビュー", "K-POPの番組の大学生DJコンテストでファイナリストに選ばれ、関東・東海のラジオ局でも幅広く活動"], "ko": ["생년월일: 1990년 10월 30일", "출신지: 효고현", "고난여자대학교 문학부 일본어일본문화학과 출신", "대학 재학 중 현직 아나운서에게 사사, 19세에 고베 라디오 방송국 어시스턴트 DJ로 데뷔", "K-POP 프로그램 대학생 DJ 콘테스트 파이널리스트, 간토·도카이 지역 라디오 방송국에서도 폭넓게 활동"], "en": ["Born 30 October 1990", "From Hyogo, Japan", "Studied Japanese language and culture at Konan Women’s University", "Trained under a working announcer and debuted at 19 as an assistant DJ on a Kobe radio station", "Finalist in a university-student DJ contest on a K-POP show; has since worked with stations across Kanto and Tokai"]}}, {"h": {"ja": "ラジオ", "ko": "라디오", "en": "Radio"}, "li": {"ja": ["ラジオ大阪「namiがナミなみ！K-POP」メインパーソナリティー", "文化放送「namiがナミなみ！K-POP」", "interfm（89.7MHz TOKYO）「namiノリ★K-POP」レギュラーMC（2022.12–2023.3）", "MBSラジオ「namiと夜遊びK-POP」毎週日曜 深夜1:10–1:40（2021.4–2022.3）"], "ko": ["라디오오사카 「nami가 나미나미! K-POP」 메인 퍼스낼리티", "분카방송 「nami가 나미나미! K-POP」", "interfm (89.7MHz TOKYO) 「nami 노리★K-POP」 레귤러 MC (2022.12–2023.3)", "MBS 라디오 「nami와 밤샘 K-POP」 매주 일요일 심야 1:10–1:40 (2021.4–2022.3)"], "en": ["Radio Osaka “nami ga Naminami! K-POP” — main host", "Bunka Hoso “nami ga Naminami! K-POP”", "interfm (89.7 MHz Tokyo) “nami Nori★K-POP” — regular MC (Dec 2022–Mar 2023)", "MBS Radio “nami to Yoasobi K-POP” — Sundays 1:10–1:40 am (Apr 2021–Mar 2022)"]}}, {"h": {"ja": "出演局", "ko": "출연 방송국", "en": "Stations"}, "li": {"ja": ["RNC 2012 ファイナリスト", "FM aiai／FM MOOV／HONEY FM／FMうらやす／ZIP-FM／Kiss FM KOBE／MBSラジオ／ラジオ大阪／文化放送／interfm"], "ko": ["RNC 2012 파이널리스트", "FM aiai / FM MOOV / HONEY FM / FM 우라야스 / ZIP-FM / Kiss FM KOBE / MBS 라디오 / 라디오오사카 / 분카방송 / interfm"], "en": ["RNC 2012 finalist", "FM aiai / FM MOOV / HONEY FM / FM Urayasu / ZIP-FM / Kiss FM KOBE / MBS Radio / Radio Osaka / Bunka Hoso / interfm"]}}, {"h": {"ja": "テレビ・メディア", "ko": "TV·미디어", "en": "TV & media"}, "li": {"ja": ["フジテレビ「ポップUP!」専門家ランキング — 韓流DJ&MC namiが選ぶ ネクストブレイク「韓国スター」ランキングに出演", "テレビ朝日 K-POP番組 ゲスト出演"], "ko": ["후지TV 「Pop UP!」 전문가 랭킹 — 한류 DJ&MC nami가 선정한 넥스트 브레이크 '한국 스타' 랭킹 출연", "TV 아사히 K-POP 프로그램 게스트 출연"], "en": ["Fuji TV “Pop UP!” expert ranking — nami’s pick of the next breakout Korean stars", "Guest on a TV Asahi K-POP programme"]}}, {"h": {"ja": "MC・インタビュー", "ko": "MC·인터뷰", "en": "MC & interviews"}, "li": {"ja": ["AB6IX／WOOSEOK（PENTAGON）／CRAVITY／PURPLE KISS／NOH MIN WOO／FTISLAND／PARK BOM（2NE1）／A.C.E／JUNGGIGO／KIM DONG HAN（WEi）／JIYOON（4minute）／KIM JIN WOO（俳優）／Sunny Hill／LIM YOUNG MIN／HANSE（VICTON）／KEN（VIXX）／SUNGYOON（Golden Child）／SUNGJONG（INFINITE）／JUNG DAEHYUN（B.A.P）／UNICODE／TFN／MUST B ほか", "リリースイベント、ライブ、ファンミーティングのMC、番組インタビューを多数担当"], "ko": ["AB6IX / 우석(PENTAGON) / CRAVITY / PURPLE KISS / 노민우 / FTISLAND / 박봄(2NE1) / A.C.E / 정기고 / 김동한(WEi) / 지윤(4minute) / 김진우(배우) / Sunny Hill / 임영민 / HANSE(VICTON) / KEN(VIXX) / 성윤(Golden Child) / 성종(INFINITE) / 정대현(B.A.P) / UNICODE / TFN / MUST B 외", "릴리스 이벤트, 라이브, 팬미팅 MC, 방송 인터뷰 다수 진행"], "en": ["AB6IX / WOOSEOK (PENTAGON) / CRAVITY / PURPLE KISS / Noh Min-woo / FTISLAND / Park Bom (2NE1) / A.C.E / Junggigo / Kim Dong-han (WEi) / Jiyoon (4minute) / Kim Jin-woo (actor) / Sunny Hill / Lim Young-min / HANSE (VICTON) / KEN (VIXX) / Sungyoon (Golden Child) / Sungjong (INFINITE) / Jung Dae-hyun (B.A.P) / UNICODE / TFN / MUST B and more", "Many release events, live shows, fan meetings and broadcast interviews"]}}, {"h": {"ja": "イベント", "ko": "이벤트", "en": "Events"}, "li": {"ja": ["なんばHatchで定期開催の「K-LOVERS FES」メインMC", "リリースイベント、ファンミーティング、ファッションショー、韓国コスメ・ビューティーイベントのMC", "G.U アリオ八尾 オープニング記念イベントMC"], "ko": ["난바 Hatch에서 정기 개최되는 「K-LOVERS FES」 메인 MC", "릴리스 이벤트, 팬미팅, 패션쇼, 한국 화장품·뷰티 이벤트 MC", "G.U 아리오 야오 오프닝 기념 이벤트 MC"], "en": ["Main MC of K-LOVERS FES, held regularly at Namba Hatch", "MC for release events, fan meetings, fashion shows and Korean beauty events", "MC for the opening event of G.U Ario Yao"]}}, {"h": {"ja": "講師・連載", "ko": "강사·연재", "en": "Lectures & column"}, "li": {"ja": ["韓流サイト KOARI「DJ&MC namiの韓流NOW」コラム連載中", "甲南女子大学 文学部 日本語日本文化学科 特別講師", "帝塚山学院大学 リベラルアーツ学部 特別講師"], "ko": ["한류 사이트 KOARI 「DJ&MC nami의 한류 NOW」 칼럼 연재 중", "고난여자대학교 문학부 일본어일본문화학과 특별 강사", "데즈카야마학원대학교 리버럴아츠학부 특별 강사"], "en": ["Column “DJ&MC nami’s Hallyu NOW” on the Korean-culture site KOARI", "Guest lecturer, Japanese Language and Culture, Konan Women’s University", "Guest lecturer, Faculty of Liberal Arts, Tezukayama Gakuin University"]}}],
+    gallery: ["assets/img/artists/nami-main.webp"],
     id: "nami",
     name: "nami",
     kana: { ja: "ナミ", ko: "나미", en: "" },
     role: { ja: "ラジオDJ・MC・K-POPナビゲーター", ko: "라디오 DJ·MC·K-POP 내비게이터", en: "Radio DJ · MC · K-POP navigator" },
+    instagram: "https://www.instagram.com/1ove1dj/",
     photo: "assets/img/artists/nami-main.webp",
     shots: [],
     lead: {
@@ -1332,6 +1313,34 @@ const ARTISTS = [
       { k: { ja: "MC", ko: "MC", en: "MC" }, v: { ja: "AB6IX、CRAVITY、FTISLAND、PURPLE KISS、A.C.E、KEN（VIXX）、HANSE（ex-VICTON）ほか、リリースイベント・ファンミーティング・インタビュー多数", ko: "AB6IX, CRAVITY, FTISLAND, PURPLE KISS, A.C.E, KEN(VIXX), HANSE(전 VICTON) 외 릴리스 이벤트·팬미팅·인터뷰 다수", en: "AB6IX, CRAVITY, FTISLAND, PURPLE KISS, A.C.E, KEN (VIXX), HANSE (ex-VICTON) and many more — release events, fan meetings, interviews" } },
       { k: { ja: "TV", ko: "TV", en: "TV" }, v: { ja: "フジテレビ「ポップUP!」専門家ランキング出演ほか", ko: "후지TV 「Pop UP!」 전문가 랭킹 출연 외", en: "Fuji TV “Pop UP!” expert ranking and more" } },
       { k: { ja: "講師", ko: "강사", en: "Lectures" }, v: { ja: "甲南女子大学・帝塚山学院大学 特別講師", ko: "고난여자대학교·데즈카야마학원대학교 특별 강사", en: "Guest lecturer at Konan Women’s University and Tezukayama Gakuin University" } }
+    ]
+  },
+  {
+    detail: [{"h": {"ja": "プロフィール", "ko": "프로필", "en": "Profile"}, "li": {"ja": ["生年月日：1995年9月15日", "出身地：長野県", "身長：172cm", "趣味：韓流ドラマ・映画鑑賞、旅行", "特技：歌、ダンス（GIRLS HIPHOP）、料理", "資格：調理師免許"], "ko": ["생년월일: 1995년 9월 15일", "출신지: 나가노현", "키: 172cm", "취미: 한국 드라마·영화 감상, 여행", "특기: 노래, 댄스(GIRLS HIPHOP), 요리", "자격: 조리사 면허"], "en": ["Born 15 September 1995", "From Nagano, Japan", "Height 172 cm", "Likes Korean dramas, films and travel", "Skills: singing, dance (girls hip-hop), cooking", "Licensed cook"]}}, {"h": {"ja": "音楽", "ko": "음악", "en": "Music"}, "li": {"ja": ["2021年5月、ボーイズグループ buzz K（バズーカ）としてデビュー", "1st「Please comeback」2021年5月 大阪 なんばHatch", "2nd「POISON」2021年8月 大阪 BIGCAT", "3rd「明日へ」2021年12月 東京 豊洲PIT", "4th「DO THAT」2022年7月 大阪 なんばHatch", "5th「ALWAYS」2023年1月 メジャーレーベル ポニーキャニオンからリリース", "6th 2024年7月 大阪 なんばHatch", "年間100本以上のライブを披露。なんばHatchではデビューの2021年から14回公演", "2026年1月11日 なんばHatchのイベントでMCを担当"], "ko": ["2021년 5월 보이그룹 buzz K(바주카)로 데뷔", "1st 「Please comeback」 2021년 5월 오사카 난바 Hatch", "2nd 「POISON」 2021년 8월 오사카 BIGCAT", "3rd 「明日へ(내일로)」 2021년 12월 도쿄 도요스 PIT", "4th 「DO THAT」 2022년 7월 오사카 난바 Hatch", "5th 「ALWAYS」 2023년 1월 메이저 레이블 포니캐니언 발매", "6th 2024년 7월 오사카 난바 Hatch", "연간 100회 이상 라이브. 난바 Hatch에서는 데뷔한 2021년부터 14회 공연", "2026년 1월 11일 난바 Hatch 이벤트 MC"], "en": ["Debuted in May 2021 with the boy group buzz K", "1st “Please comeback” — May 2021, Namba Hatch, Osaka", "2nd “POISON” — Aug 2021, BIGCAT, Osaka", "3rd “Ashita e” — Dec 2021, Toyosu PIT, Tokyo", "4th “DO THAT” — Jul 2022, Namba Hatch, Osaka", "5th “ALWAYS” — Jan 2023, major release on Pony Canyon", "6th — Jul 2024, Namba Hatch, Osaka", "100+ live shows a year; 14 shows at Namba Hatch since 2021", "MC at the Namba Hatch event on 11 Jan 2026"]}}, {"h": {"ja": "舞台", "ko": "무대", "en": "Stage"}, "li": {"ja": ["「クォン家食堂-ALWAYS-」主演", "「クォン家食堂-ダークスーツとサイバーゲーム-」", "「クォン家食堂-失われた思い出と不思議な人形-」", "「フルコンタクト」", "「夢王国と眠れる100人の王子様」"], "ko": ["「권가식당 -ALWAYS-」 주연", "「권가식당 -다크 슈트와 사이버 게임-」", "「권가식당 -잃어버린 추억과 신기한 인형-」", "「풀콘택트」", "「꿈의 왕국과 잠자는 100명의 왕자님」"], "en": ["“Kwon’s Kitchen -ALWAYS-” (lead)", "“Kwon’s Kitchen -Dark Suit and Cyber Game-”", "“Kwon’s Kitchen -Lost Memories and a Mysterious Doll-”", "“Full Contact”", "“Yume Oukoku to Nemureru 100-nin no Ouji-sama”"]}}, {"h": {"ja": "ラジオ", "ko": "라디오", "en": "Radio"}, "li": {"ja": ["ラジオ大阪「namiがナミなみ！K-POP」アシスタント（2022.4–2024.3、2024.10–2026.3）", "文化放送「namiがナミなみ！K-POP」アシスタント（2024.4–2024.9）", "ラジオ大阪「buzz K Go Go キッチンカー」メインパーソナリティー（2024.1–2024.12）", "interfm「namiノリ★K-POP」アシスタント（2022.12–2023.3）", "MBSラジオ「namiと夜遊びK-POP」アシスタント（2021.4–2022.3）"], "ko": ["라디오오사카 「nami가 나미나미! K-POP」 어시스턴트 (2022.4–2024.3, 2024.10–2026.3)", "분카방송 「nami가 나미나미! K-POP」 어시스턴트 (2024.4–2024.9)", "라디오오사카 「buzz K Go Go 키친카」 메인 퍼스낼리티 (2024.1–2024.12)", "interfm 「nami 노리★K-POP」 어시스턴트 (2022.12–2023.3)", "MBS 라디오 「nami와 밤샘 K-POP」 어시스턴트 (2021.4–2022.3)"], "en": ["Radio Osaka “nami ga Naminami! K-POP” — assistant (Apr 2022–Mar 2024, Oct 2024–Mar 2026)", "Bunka Hoso “nami ga Naminami! K-POP” — assistant (Apr–Sep 2024)", "Radio Osaka “buzz K Go Go Kitchen Car” — main host (Jan–Dec 2024)", "interfm “nami Nori★K-POP” — assistant (Dec 2022–Mar 2023)", "MBS Radio “nami to Yoasobi K-POP” — assistant (Apr 2021–Mar 2022)"]}}, {"h": {"ja": "映画・TV・CM", "ko": "영화·TV·CM", "en": "Film, TV & ads"}, "li": {"ja": ["映画「めぐる」", "映画「囲む食卓」", "TBS「レンタルの恋」", "大塚製薬「ポカリスエット」WEB CM", "株式会社関通 社内用再現ドラマ（出向銀行員役）"], "ko": ["영화 「메구루」", "영화 「둘러앉은 식탁」", "TBS 「렌탈의 사랑」", "오츠카제약 「포카리스웨트」 WEB CM", "주식회사 간쓰 사내용 재현 드라마 (파견 은행원 역)"], "en": ["Film “Meguru”", "Film “Kakomu Shokutaku”", "TBS “Rental no Koi”", "Otsuka “Pocari Sweat” web ad", "Kantsu Co., Ltd. in-house drama (seconded banker)"]}}],
+    gallery: ["assets/img/artists/rick-g1.webp", "assets/img/artists/rick-g2.webp", "assets/img/artists/rick-g3.webp", "assets/img/artists/rick-g4.webp", "assets/img/artists/rick-g5.webp", "assets/img/artists/rick-g6.webp", "assets/img/artists/rick-g7.webp"],
+    id: "rick",
+    name: "RICK",
+    kana: { ja: "リック", ko: "릭", en: "" },
+    role: { ja: "シンガー・俳優・ラジオ", ko: "가수·배우·라디오", en: "Singer · Actor · Radio" },
+    instagram: "https://www.instagram.com/rick_buzzk/",
+    photo: "assets/img/artists/rick-main.webp",
+    shots: ["assets/img/artists/rick-1.webp", "assets/img/artists/rick-2.webp", "assets/img/artists/rick-3.webp", "assets/img/artists/rick-4.webp"],
+    lead: {
+      ja: "2021年5月、ボーイズグループ buzz K（バズーカ）としてデビュー。ポニーキャニオンからのメジャーリリース、年間100本以上のライブ、なんばHatchでの公演は14回。舞台・ラジオ・イベントMCでも活躍しています。",
+      ko: "2021년 5월 보이그룹 buzz K(바주카)로 데뷔. 포니캐니언 메이저 발매, 연간 100회 이상의 라이브, 난바 Hatch 공연 14회. 무대·라디오·이벤트 MC로도 활동하고 있습니다.",
+      en: "Debuted in May 2021 with the boy group buzz K. A major release on Pony Canyon, 100+ live shows a year and 14 shows at Namba Hatch — and active on stage, on radio and as an event MC."
+    },
+    facts: [
+      { k: { ja: "生年月日", ko: "생년월일", en: "Born" }, v: { ja: "1995.09.15", ko: "1995.09.15", en: "15 Sep 1995" } },
+      { k: { ja: "出身地", ko: "출신지", en: "From" }, v: { ja: "長野県", ko: "나가노현", en: "Nagano, Japan" } },
+      { k: { ja: "身長", ko: "키", en: "Height" }, v: { ja: "172cm", ko: "172cm", en: "172 cm" } },
+      { k: { ja: "特技", ko: "특기", en: "Skills" }, v: { ja: "歌・ダンス・料理（調理師免許）", ko: "노래·댄스·요리 (조리사 면허)", en: "Singing, dance, cooking (licensed cook)" } }
+    ],
+    works: [
+      { k: { ja: "音楽", ko: "음악", en: "Music" }, v: { ja: "buzz K として6作品をリリース（5th「ALWAYS」ポニーキャニオン）", ko: "buzz K로 6개 작품 발매 (5th 「ALWAYS」 포니캐니언)", en: "Six releases with buzz K (5th “ALWAYS” on Pony Canyon)" } },
+      { k: { ja: "舞台", ko: "무대", en: "Stage" }, v: { ja: "「クォン家食堂-ALWAYS-」主演、「フルコンタクト」ほか", ko: "「권가식당 -ALWAYS-」 주연, 「풀콘택트」 외", en: "Lead in “Kwon’s Kitchen -ALWAYS-”, “Full Contact” and more" } },
+      { k: { ja: "ラジオ", ko: "라디오", en: "Radio" }, v: { ja: "ラジオ大阪「namiがナミなみ！K-POP」アシスタント、「buzz K Go Go キッチンカー」メインパーソナリティーほか", ko: "라디오오사카 「nami가 나미나미! K-POP」 어시스턴트, 「buzz K Go Go 키친카」 메인 퍼스낼리티 외", en: "Radio Osaka “nami ga Naminami! K-POP” (assistant), “buzz K Go Go Kitchen Car” (host) and more" } },
+      { k: { ja: "映像", ko: "영상", en: "Screen" }, v: { ja: "映画「めぐる」「囲む食卓」、TBS「レンタルの恋」、大塚製薬「ポカリスエット」WEB CM", ko: "영화 「메구루」 「둘러앉은 식탁」, TBS 「렌탈의 사랑」, 오츠카제약 「포카리스웨트」 WEB CM", en: "Films “Meguru” and “Kakomu Shokutaku”, TBS “Rental no Koi”, Pocari Sweat web ad (Otsuka)" } }
     ]
   }
 ];

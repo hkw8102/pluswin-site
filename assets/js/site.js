@@ -308,6 +308,9 @@ function renderPillars() {
 }
 
 /* ---------- artists (under the pillars) ---------- */
+const IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg>';
+const igLink = (a, cls) => a.instagram ? `<a class="${cls}" href="${esc(a.instagram)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} Instagram">${IG_SVG}<span>Instagram</span></a>` : "";
+
 function renderArtists() {
   const kp = (h) => h.replace(/K-POP|K-LOVERS FES|buzz K/g, (m) => `<span class="nw">${m}</span>`);
   const wrap = document.getElementById("artistList");
@@ -315,16 +318,20 @@ function renderArtists() {
   wrap.innerHTML = ARTISTS.map((a) => `
     <article class="artist reveal is-in" id="artist-${esc(a.id)}">
       <div class="artist-media">
-        <img class="artist-photo" src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy" decoding="async" width="582" height="727">
+        <button class="artist-photo-btn" type="button" data-artist="${esc(a.id)}" aria-label="${esc(a.name)} — ${esc(t("artists.more"))}"><img class="artist-photo" src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy" decoding="async" width="582" height="727"></button>
         ${a.shots.length ? `<div class="artist-shots">${a.shots.map((s) => `<img src="${esc(s)}" alt="" loading="lazy" decoding="async" width="480" height="480">`).join("")}</div>` : ""}
       </div>
       <div class="artist-body">
         <p class="artist-role">${esc(a.role[lang])}</p>
-        <h4 class="artist-name">${esc(a.name)}${a.kana[lang] ? `<span>${esc(a.kana[lang])}</span>` : ""}</h4>
+        <h4 class="artist-name"><button type="button" data-artist="${esc(a.id)}">${esc(a.name)}${a.kana[lang] ? `<span>${esc(a.kana[lang])}</span>` : ""}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></h4>
         <p class="artist-lead">${kp(esc(a.lead[lang]))}</p>
         <dl class="artist-facts">${a.facts.map((f) => `<div><dt>${esc(f.k[lang])}</dt><dd>${escNw(f.v[lang])}</dd></div>`).join("")}</dl>
         <dl class="artist-works">${a.works.map((w) => `<div><dt>${esc(w.k[lang])}</dt><dd>${kp(esc(w.v[lang]))}</dd></div>`).join("")}</dl>
-        <a class="btn btn-line btn-sm" href="#contact" data-ga="artist_contact">${esc(t("artists.contact"))}</a>
+        <div class="artist-actions">
+          <button class="btn btn-solid btn-sm" type="button" data-artist="${esc(a.id)}">${esc(t("artists.more"))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+          <a class="btn btn-line btn-sm" href="#contact" data-ga="artist_contact">${esc(t("artists.contact"))}</a>
+        </div>
+        ${igLink(a, "artist-sns")}
       </div>
     </article>`).join("");
 }
@@ -740,6 +747,42 @@ function openDrawer(id) {
   openRoot("#drawerRoot");
 }
 
+/* ---------- artist detail (same drawer as the events) ---------- */
+function openArtist(id) {
+  const a = (typeof ARTISTS !== "undefined" ? ARTISTS : []).find((x) => x.id === id);
+  const content = $("#drawerContent");
+  if (!a || !content) return;
+  state.openId = "artist:" + id;
+  const kp = (h) => h.replace(/K-POP|K-LOVERS FES|buzz K/g, (m) => `<span class="nw">${m}</span>`);
+  const pics = a.gallery || [a.photo];
+  content.innerHTML = `
+    <div class="dr-hero dr-hero-artist" style="--poster:url('${vurl(pics[0])}')"><figure class="dr-hero-frame"><img src="${vurl(pics[0])}" alt="${esc(a.name)}"></figure></div>
+    <div class="dr-body">
+      <div class="dr-kicker"><span class="ev-city">ARTIST</span><span class="artist-role">${esc(a.role[lang])}</span></div>
+      <h3 class="dr-title" id="drawerTitle">${esc(a.name)}${a.kana[lang] ? ` <small class="dr-kana">${esc(a.kana[lang])}</small>` : ""}</h3>
+      <p class="dr-sub">${kp(esc(a.lead[lang]))}</p>
+      ${igLink(a, "artist-sns")}
+      ${a.detail.map((d) => `
+      <div class="dr-section">
+        <h4>${esc(d.h[lang])}</h4>
+        <ul class="dr-list">${d.li[lang].map((x) => `<li>${kp(escNw(x))}</li>`).join("")}</ul>
+      </div>`).join("")}
+      ${pics.length > 1 ? `
+      <div class="dr-section">
+        <h4>PHOTO</h4>
+        <div class="dr-artist-gallery">${pics.slice(1).map((src) => `<img src="${vurl(src)}" alt="${esc(a.name)}" loading="lazy" decoding="async">`).join("")}</div>
+      </div>` : ""}
+      <div class="dr-actions">
+        ${igLink(a, "btn btn-line")}
+        <a class="btn btn-solid" href="#contact" data-drawer-close data-ga="artist_contact">${esc(t("artists.contact"))}
+          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>`;
+  openRoot("#drawerRoot");
+  if (window.gtag) try { gtag("event", "artist_open", { artist: id }); } catch (e) { /* ignore */ }
+}
+
 /* ---------- stand flowers: pick a show, get its date and venue ----------
    The show name box appears only for "another show". The days come from `standDays` on the event (or `showDates` for a series, or
    the single date of a one-day show). Choosing a show fills the show name; the
@@ -962,7 +1005,8 @@ function setLang(next) {
     /* re-render the open detail in the new language, keeping the reader's place */
     const sc = $("#drawerContent");
     const y = sc ? sc.scrollTop : 0;
-    openDrawer(state.openId);
+    if (state.openId.startsWith("artist:")) openArtist(state.openId.slice(7));
+    else openDrawer(state.openId);
     if (sc) sc.scrollTop = y;
   }
   localizeLinks();
@@ -1171,6 +1215,8 @@ function bind() {
     }
     const opener = ev.target.closest("[data-open]");
     if (opener) { ev.preventDefault(); openDrawer(opener.getAttribute("data-open")); return; }
+    const artistBtn = ev.target.closest("[data-artist]");
+    if (artistBtn) { ev.preventDefault(); openArtist(artistBtn.getAttribute("data-artist")); return; }
     if (ev.target.closest("[data-drawer-close]")) { closeDrawer(); return; }
   });
 
