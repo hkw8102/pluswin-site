@@ -307,6 +307,28 @@ function renderPillars() {
     </article>`).join("");
 }
 
+/* ---------- artists (under the pillars) ---------- */
+function renderArtists() {
+  const kp = (h) => h.replace(/K-POP|K-LOVERS FES|buzz K/g, (m) => `<span class="nw">${m}</span>`);
+  const wrap = document.getElementById("artistList");
+  if (!wrap || typeof ARTISTS === "undefined") return;
+  wrap.innerHTML = ARTISTS.map((a) => `
+    <article class="artist reveal is-in" id="artist-${esc(a.id)}">
+      <div class="artist-media">
+        <img class="artist-photo" src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy" decoding="async" width="582" height="727">
+        ${a.shots.length ? `<div class="artist-shots">${a.shots.map((s) => `<img src="${esc(s)}" alt="" loading="lazy" decoding="async" width="480" height="480">`).join("")}</div>` : ""}
+      </div>
+      <div class="artist-body">
+        <p class="artist-role">${esc(a.role[lang])}</p>
+        <h4 class="artist-name">${esc(a.name)}${a.kana[lang] ? `<span>${esc(a.kana[lang])}</span>` : ""}</h4>
+        <p class="artist-lead">${kp(esc(a.lead[lang]))}</p>
+        <dl class="artist-facts">${a.facts.map((f) => `<div><dt>${esc(f.k[lang])}</dt><dd>${escNw(f.v[lang])}</dd></div>`).join("")}</dl>
+        <dl class="artist-works">${a.works.map((w) => `<div><dt>${esc(w.k[lang])}</dt><dd>${kp(esc(w.v[lang]))}</dd></div>`).join("")}</dl>
+        <a class="btn btn-line btn-sm" href="#contact" data-ga="artist_contact">${esc(t("artists.contact"))}</a>
+      </div>
+    </article>`).join("");
+}
+
 /* the nearest show day still ahead (Japan time) over all active shows. A run
    with gaps (12/5–6, then 12/19–20) is judged day by day, so a day that has
    passed never stays up and another show in the gap comes first. */
@@ -919,6 +941,7 @@ function renderPage() {
   renderArchiveStrip();
   renderShowCount();
   renderPillars();
+  renderArtists();
   renderNextChip();
   renderStandRules();
   renderStandPicker();

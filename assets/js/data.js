@@ -114,6 +114,9 @@ const T = {
     "sns.lineLink": "LINE公式アカウント",
     "business.eyebrow": "WHAT WE DO",
     "business.title": "事業内容",
+    "artists.eyebrow": "ARTIST",
+    "artists.title": "所属アーティスト",
+    "artists.contact": "出演のご依頼・お問い合わせ",
     "business.desc": "ホールを貸すだけでは終わらない。企画・制作・運営まで、ライブに必要な機能を自社で持っています。",
     "venues.eyebrow": "VENUE",
     "venues.title": "ホール",
@@ -369,6 +372,9 @@ const T = {
     "sns.lineLink": "LINE 공식 계정",
     "business.eyebrow": "WHAT WE DO",
     "business.title": "사업 내용",
+    "artists.eyebrow": "ARTIST",
+    "artists.title": "소속 아티스트",
+    "artists.contact": "출연 의뢰·문의",
     "business.desc": "홀을 빌려주는 데서 끝나지 않습니다. 기획·제작·운영까지, 공연에 필요한 기능을 자사가 갖추고 있습니다.",
     "venues.eyebrow": "VENUE",
     "venues.title": "홀",
@@ -624,6 +630,9 @@ const T = {
     "sns.lineLink": "LINE Official Account",
     "business.eyebrow": "WHAT WE DO",
     "business.title": "What we do",
+    "artists.eyebrow": "ARTIST",
+    "artists.title": "Our artists",
+    "artists.contact": "Booking & enquiries",
     "business.desc": "Not just a hall for hire. Planning, production and operation — the capabilities a live show needs, in house.",
     "venues.eyebrow": "VENUE",
     "venues.title": "The hall",
@@ -1270,6 +1279,60 @@ const GIFT_GUIDE = [
         "Waste and leftovers must be taken away by the vendor or the applicant."
       ]
     }
+  }
+];
+
+/* ---------- artists (main page, under 02 WHAT WE DO) ---------- */
+const ARTISTS = [
+  {
+    id: "rick",
+    name: "RICK",
+    kana: { ja: "リック", ko: "릭", en: "" },
+    role: { ja: "シンガー・俳優・ラジオ", ko: "가수·배우·라디오", en: "Singer · Actor · Radio" },
+    photo: "assets/img/artists/rick-main.webp",
+    shots: ["assets/img/artists/rick-1.webp", "assets/img/artists/rick-2.webp", "assets/img/artists/rick-3.webp", "assets/img/artists/rick-4.webp"],
+    lead: {
+      ja: "2021年5月、ボーイズグループ buzz K（バズーカ）としてデビュー。ポニーキャニオンからのメジャーリリース、年間100本以上のライブ、なんばHatchでの公演は14回。舞台・ラジオ・イベントMCでも活躍しています。",
+      ko: "2021년 5월 보이그룹 buzz K(바주카)로 데뷔. 포니캐니언 메이저 발매, 연간 100회 이상의 라이브, 난바 Hatch 공연 14회. 무대·라디오·이벤트 MC로도 활동하고 있습니다.",
+      en: "Debuted in May 2021 with the boy group buzz K. A major release on Pony Canyon, 100+ live shows a year and 14 shows at Namba Hatch — and active on stage, on radio and as an event MC."
+    },
+    facts: [
+      { k: { ja: "生年月日", ko: "생년월일", en: "Born" }, v: { ja: "1995.09.15", ko: "1995.09.15", en: "15 Sep 1995" } },
+      { k: { ja: "出身地", ko: "출신지", en: "From" }, v: { ja: "長野県", ko: "나가노현", en: "Nagano, Japan" } },
+      { k: { ja: "身長", ko: "키", en: "Height" }, v: { ja: "172cm", ko: "172cm", en: "172 cm" } },
+      { k: { ja: "特技", ko: "특기", en: "Skills" }, v: { ja: "歌・ダンス・料理（調理師免許）", ko: "노래·댄스·요리 (조리사 면허)", en: "Singing, dance, cooking (licensed cook)" } }
+    ],
+    works: [
+      { k: { ja: "音楽", ko: "음악", en: "Music" }, v: { ja: "buzz K として6作品をリリース（5th「ALWAYS」ポニーキャニオン）", ko: "buzz K로 6개 작품 발매 (5th 「ALWAYS」 포니캐니언)", en: "Six releases with buzz K (5th “ALWAYS” on Pony Canyon)" } },
+      { k: { ja: "舞台", ko: "무대", en: "Stage" }, v: { ja: "「クォン家食堂-ALWAYS-」主演、「フルコンタクト」ほか", ko: "「권가식당 -ALWAYS-」 주연, 「풀콘택트」 외", en: "Lead in “Kwon’s Kitchen -ALWAYS-”, “Full Contact” and more" } },
+      { k: { ja: "ラジオ", ko: "라디오", en: "Radio" }, v: { ja: "ラジオ大阪「namiがナミなみ！K-POP」アシスタント、「buzz K Go Go キッチンカー」メインパーソナリティーほか", ko: "라디오오사카 「nami가 나미나미! K-POP」 어시스턴트, 「buzz K Go Go 키친카」 메인 퍼스낼리티 외", en: "Radio Osaka “nami ga Naminami! K-POP” (assistant), “buzz K Go Go Kitchen Car” (host) and more" } },
+      { k: { ja: "映像", ko: "영상", en: "Screen" }, v: { ja: "映画「めぐる」「囲む食卓」、TBS「レンタルの恋」、大塚製薬「ポカリスエット」WEB CM", ko: "영화 「메구루」 「둘러앉은 식탁」, TBS 「렌탈의 사랑」, 오츠카제약 「포카리스웨트」 WEB CM", en: "Films “Meguru” and “Kakomu Shokutaku”, TBS “Rental no Koi”, Pocari Sweat web ad (Otsuka)" } }
+    ]
+  },
+  {
+    id: "nami",
+    name: "nami",
+    kana: { ja: "ナミ", ko: "나미", en: "" },
+    role: { ja: "ラジオDJ・MC・K-POPナビゲーター", ko: "라디오 DJ·MC·K-POP 내비게이터", en: "Radio DJ · MC · K-POP navigator" },
+    photo: "assets/img/artists/nami-main.webp",
+    shots: [],
+    lead: {
+      ja: "大学在学中、19歳で神戸のラジオ局のアシスタントDJとしてデビュー。ラジオ大阪「namiがナミなみ！K-POP」のメインパーソナリティーを務め、なんばHatchの「K-LOVERS FES」メインMCをはじめ、K-POPのリリースイベント・ファンミーティングのMCやインタビューを数多く担当しています。",
+      ko: "대학 재학 중 19세에 고베의 라디오 방송국 어시스턴트 DJ로 데뷔. 라디오오사카 「nami가 나미나미! K-POP」 메인 퍼스낼리티를 맡고 있으며, 난바 Hatch 「K-LOVERS FES」 메인 MC를 비롯해 K-POP 릴리스 이벤트·팬미팅 MC와 인터뷰를 다수 진행하고 있습니다.",
+      en: "Made her debut at 19 as an assistant DJ on a Kobe radio station while still at university. Main host of Radio Osaka’s “nami ga Naminami! K-POP”, main MC of K-LOVERS FES at Namba Hatch, and MC or interviewer at many K-POP release events and fan meetings."
+    },
+    facts: [
+      { k: { ja: "生年月日", ko: "생년월일", en: "Born" }, v: { ja: "1990.10.30", ko: "1990.10.30", en: "30 Oct 1990" } },
+      { k: { ja: "出身地", ko: "출신지", en: "From" }, v: { ja: "兵庫県", ko: "효고현", en: "Hyogo, Japan" } },
+      { k: { ja: "出身校", ko: "출신 학교", en: "Studied at" }, v: { ja: "甲南女子大学 文学部", ko: "고난여자대학교 문학부", en: "Konan Women’s University" } },
+      { k: { ja: "連載", ko: "연재", en: "Column" }, v: { ja: "KOARI「DJ&MC namiの韓流NOW」", ko: "KOARI 「DJ&MC nami의 한류 NOW」", en: "KOARI “DJ&MC nami’s Hallyu NOW”" } }
+    ],
+    works: [
+      { k: { ja: "ラジオ", ko: "라디오", en: "Radio" }, v: { ja: "ラジオ大阪・文化放送「namiがナミなみ！K-POP」メインパーソナリティー、interfm「namiノリ★K-POP」、MBSラジオ「namiと夜遊びK-POP」ほか", ko: "라디오오사카·분카방송 「nami가 나미나미! K-POP」 메인 퍼스낼리티, interfm 「nami 노리★K-POP」, MBS 라디오 「nami와 밤샘 K-POP」 외", en: "Main host of “nami ga Naminami! K-POP” (Radio Osaka, Bunka Hoso); “nami Nori★K-POP” (interfm); “nami to Yoasobi K-POP” (MBS Radio) and more" } },
+      { k: { ja: "MC", ko: "MC", en: "MC" }, v: { ja: "AB6IX、CRAVITY、FTISLAND、PURPLE KISS、A.C.E、KEN（VIXX）、HANSE（ex-VICTON）ほか、リリースイベント・ファンミーティング・インタビュー多数", ko: "AB6IX, CRAVITY, FTISLAND, PURPLE KISS, A.C.E, KEN(VIXX), HANSE(전 VICTON) 외 릴리스 이벤트·팬미팅·인터뷰 다수", en: "AB6IX, CRAVITY, FTISLAND, PURPLE KISS, A.C.E, KEN (VIXX), HANSE (ex-VICTON) and many more — release events, fan meetings, interviews" } },
+      { k: { ja: "TV", ko: "TV", en: "TV" }, v: { ja: "フジテレビ「ポップUP!」専門家ランキング出演ほか", ko: "후지TV 「Pop UP!」 전문가 랭킹 출연 외", en: "Fuji TV “Pop UP!” expert ranking and more" } },
+      { k: { ja: "講師", ko: "강사", en: "Lectures" }, v: { ja: "甲南女子大学・帝塚山学院大学 特別講師", ko: "고난여자대학교·데즈카야마학원대학교 특별 강사", en: "Guest lecturer at Konan Women’s University and Tezukayama Gakuin University" } }
+    ]
   }
 ];
 
