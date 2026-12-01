@@ -316,23 +316,14 @@ function renderArtists() {
   const wrap = document.getElementById("artistList");
   if (!wrap || typeof ARTISTS === "undefined") return;
   wrap.innerHTML = ARTISTS.map((a) => `
-    <article class="artist reveal is-in" id="artist-${esc(a.id)}">
-      <div class="artist-media">
-        <button class="artist-photo-btn" type="button" data-artist="${esc(a.id)}" aria-label="${esc(a.name)} — ${esc(t("artists.more"))}"><img class="artist-photo" src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy" decoding="async" width="582" height="727"></button>
-        ${a.shots.length ? `<div class="artist-shots">${a.shots.map((s) => `<img src="${esc(s)}" alt="" loading="lazy" decoding="async" width="480" height="480">`).join("")}</div>` : ""}
-      </div>
-      <div class="artist-body">
-        <p class="artist-role">${esc(a.role[lang])}</p>
-        <h4 class="artist-name"><button type="button" data-artist="${esc(a.id)}">${esc(a.name)}${a.kana[lang] ? `<span>${esc(a.kana[lang])}</span>` : ""}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></h4>
-        <p class="artist-lead">${kp(esc(a.lead[lang]))}</p>
-        <dl class="artist-facts">${a.facts.map((f) => `<div><dt>${esc(f.k[lang])}</dt><dd>${escNw(f.v[lang])}</dd></div>`).join("")}</dl>
-        <dl class="artist-works">${a.works.map((w) => `<div><dt>${esc(w.k[lang])}</dt><dd>${kp(esc(w.v[lang]))}</dd></div>`).join("")}</dl>
-        <div class="artist-actions">
-          <button class="btn btn-solid btn-sm" type="button" data-artist="${esc(a.id)}">${esc(t("artists.more"))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-          <a class="btn btn-line btn-sm" href="#contact" data-ga="artist_contact">${esc(t("artists.contact"))}</a>
-        </div>
-        ${igLink(a, "artist-sns")}
-      </div>
+    <article class="artist-mini reveal is-in" id="artist-${esc(a.id)}">
+      <button class="am-open" type="button" data-artist="${esc(a.id)}" aria-label="${esc(a.name)} — ${esc(t("artists.more"))}">
+        <span class="am-photo"><img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy" decoding="async" width="582" height="727"></span>
+        <span class="am-name">${esc(a.name)}${a.kana[lang] ? `<small>${esc(a.kana[lang])}</small>` : ""}</span>
+        <span class="am-role">${esc(a.role[lang])}</span>
+        <span class="am-more">${esc(t("artists.more"))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </button>
+      ${a.instagram ? `<a class="am-ig" href="${esc(a.instagram)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} Instagram">${IG_SVG}</a>` : ""}
     </article>`).join("");
 }
 
