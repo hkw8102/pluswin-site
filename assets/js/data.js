@@ -1049,6 +1049,56 @@ const EVENTS = [
     onSaleNote: { ja: "発売中（イープラス）", ko: "판매 중 (이플러스)", en: "On sale now (e+)" },
     ticketNote: { ja: "11/30 (月) 販売開始：東京 18:00／大阪 19:00", ko: "11/30 (월) 판매 시작: 도쿄 18:00 / 오사카 19:00", en: "On sale 30 Nov (Mon): Tokyo 18:00 / Osaka 19:00" }
   },
+  {
+    id: "ftx",
+    standDays: [{ d: "2026-12-20", v: "PLUSWIN HALL OSAKA", t: ["13:00"] }, { d: "2026-12-22", v: "PLUSWIN HALL OSAKA", t: ["19:00"] }, { d: "2026-12-23", v: "PLUSWIN HALL OSAKA", t: ["19:00"] }, { d: "2026-12-24", v: "PLUSWIN HALL OSAKA", t: ["19:00"] }, { d: "2026-12-29", v: "PLUSWIN HALL OSAKA", t: ["18:00"] }, { d: "2026-12-30", v: "PLUSWIN HALL OSAKA", t: ["13:00", "18:00"] }],
+    poster: "assets/img/event-ftx.jpg",
+    title: "FRAME THE X JAPAN WINTER LIVE TOUR 「FIRST : SNOWFALL」",
+    city: "osaka",
+    cityLabel: "OSAKA",
+    month: 12, day: 20, weekday: { ja: "日", ko: "일", en: "SUN" },
+    dateShort: "12.20",
+    year: 2026,
+    artist: "FRAME THE X",
+    startDate: "2026-12-20",
+    endDate: "2026-12-30",
+    sort: "2026-12-30",
+    archiveDate: "2026.12.20 - 12.30",
+    archiveVenue: "PLUSWIN HALL OSAKA",
+    status: "onsale",
+    ticket: "https://livepocket.jp/t/ftx-japan",
+    venueShort: { ja: "PLUSWIN HALL OSAKA", ko: "PLUSWIN HALL OSAKA", en: "PLUSWIN HALL OSAKA" },
+    sub: {
+      ja: "2026年5月にデビューした6人組、FRAME THE X の冬のJAPAN LIVE TOUR。クリスマスイブ、VVAN DAY、そして12月30日の大阪ラストライブまで、12月の大阪公演7回。",
+      ko: "2026년 5월에 데뷔한 6인조 FRAME THE X의 겨울 JAPAN LIVE TOUR. 크리스마스 이브, VVAN DAY, 12월 30일 오사카 라스트 라이브까지 12월 오사카 공연 7회.",
+      en: "FRAME THE X, the six-member group that debuted in May 2026, bring their winter JAPAN LIVE TOUR to Osaka — seven shows, from Christmas Eve and VVAN DAY to the last live on 30 December."
+    },
+    priceLabel: { ja: "全席指定 ¥4,000", ko: "전석 지정석 ¥4,000", en: "Reserved ¥4,000" },
+    priceFrom: "¥4,000",
+    venues: [HALL_OSAKA],
+    dates: [
+      { ja: "2026.12.20 (日) 13:00・12.22 (火) 19:00・12.23 (水) 19:00 — PLUSWIN HALL OSAKA", ko: "2026.12.20 (일) 13:00·12.22 (화) 19:00·12.23 (수) 19:00 — PLUSWIN HALL OSAKA", en: "20 Dec (Sun) 13:00, 22 Dec (Tue) 19:00, 23 Dec (Wed) 19:00 — PLUSWIN HALL OSAKA" },
+      { ja: "2026.12.24 (木) 19:00 Christmas Eve Live・12.29 (火) 18:00 VVAN DAY — PLUSWIN HALL OSAKA", ko: "2026.12.24 (목) 19:00 크리스마스 이브 라이브·12.29 (화) 18:00 VVAN DAY — PLUSWIN HALL OSAKA", en: "24 Dec (Thu) 19:00 Christmas Eve Live, 29 Dec (Tue) 18:00 VVAN DAY — PLUSWIN HALL OSAKA" },
+      { ja: "2026.12.30 (水) 1部 13:00／2部 18:00 2026年大阪ラストライブ — PLUSWIN HALL OSAKA", ko: "2026.12.30 (수) 1부 13:00 / 2부 18:00 2026년 오사카 라스트 라이브 — PLUSWIN HALL OSAKA", en: "30 Dec (Wed) Part 1 13:00 / Part 2 18:00, 2026 Osaka last live — PLUSWIN HALL OSAKA" }
+    ],
+    sessions: [
+      { name: { ja: "12.20 (日)", ko: "12.20 (일)", en: "20 Dec (Sun)" }, open: "12:30", start: "13:00", price: "¥4,000", seat: { ja: "全席指定", ko: "전석 지정석", en: "Reserved seating" } },
+      { name: { ja: "12.22 (火)", ko: "12.22 (화)", en: "22 Dec (Tue)" }, open: "18:30", start: "19:00", price: "¥4,000", seat: { ja: "全席指定", ko: "전석 지정석", en: "Reserved seating" } },
+      { name: { ja: "12.23 (水)", ko: "12.23 (수)", en: "23 Dec (Wed)" }, open: "18:30", start: "19:00", price: "¥4,000", seat: { ja: "全席指定", ko: "전석 지정석", en: "Reserved seating" } },
+      { name: { ja: "12.24 (木) Christmas Eve", ko: "12.24 (목) 크리스마스 이브", en: "24 Dec (Thu) Christmas Eve" }, open: "18:30", start: "19:00", price: "¥4,000", seat: { ja: "全席指定", ko: "전석 지정석", en: "Reserved seating" } },
+      { name: { ja: "12.29 (火) VVAN DAY", ko: "12.29 (화) VVAN DAY", en: "29 Dec (Tue) VVAN DAY" }, open: "17:30", start: "18:00", price: "¥4,000", seat: { ja: "全席指定", ko: "전석 지정석", en: "Reserved seating" } },
+      { name: { ja: "12.30 (水) 1部・2部", ko: "12.30 (수) 1부·2부", en: "30 Dec (Wed) Part 1 & 2" }, open: "12:30 / 17:30", start: "13:00 / 18:00", price: "¥4,000", seat: { ja: "全席指定", ko: "전석 지정석", en: "Reserved seating" } }
+    ],
+    notes: [
+      { ja: "入場時、別途1ドリンク代 ¥600 が必要です。", ko: "입장 시 별도 1드링크비 ¥600이 필요합니다.", en: "Separate ¥600 1-drink fee required at entry" },
+      { ja: "全席指定。3歳未満は入場不可、小学生以下のお子様は18歳以上の保護者同伴が必要です。入場にはお一人様につき1枚のチケットが必要です。", ko: "전석 지정석. 만 3세 미만 입장 불가, 초등학생 이하는 만 18세 이상 보호자 동반이 필요합니다. 입장하려면 1인당 1장의 티켓이 필요합니다.", en: "Reserved seating. Children under 3 not admitted; primary-school children must be accompanied by a guardian aged 18 or over. One ticket per person." },
+      { ja: "12.20・22・23は iRANG が学業のため不参加です。RIAN は学業、I-ON は治療のため、全日程不参加となります。", ko: "12.20·22·23은 iRANG이 학업 때문에 불참합니다. RIAN은 학업, I-ON은 치료 때문에 전 일정 불참입니다.", en: "iRANG is absent on 20, 22 and 23 December for school; RIAN (school) and I-ON (treatment) are absent from the whole run." },
+      { ja: "FRAME THE X JAPAN のライブが初めての方は、公式LINEの友だち登録で入場無料になります（ドリンク代 ¥600 は別途）。終演後のハイタッチ会にも参加できます。", ko: "FRAME THE X JAPAN 라이브가 처음인 분은 공식 LINE 친구 등록으로 입장이 무료입니다(드링크비 ¥600은 별도). 종연 후 하이터치회에도 참가할 수 있습니다.", en: "First-time visitors to a FRAME THE X JAPAN live get in free by adding the official LINE account (¥600 drink fee still applies) and can join the high-touch event after the show." },
+      { ja: "終演後に特典会（ハイタッチ会・サイン会）を予定しています。内容は公演ごとに異なります。", ko: "종연 후 특전회(하이터치회·사인회)를 예정하고 있습니다. 내용은 공연마다 다릅니다.", en: "A fan event (high touch, signing) follows each show; what it includes differs by date." },
+      { ja: "前売は各公演前日の23:59まで（LivePocket・先着）。", ko: "예매는 각 공연 전날 23:59까지(LivePocket·선착순).", en: "Advance sales close at 23:59 the day before each show (LivePocket, first come)." }
+    ],
+    ticketNote: { ja: "発売中（LivePocket・先着）", ko: "판매 중 (LivePocket·선착순)", en: "On sale now (LivePocket, first come)" }
+  },
 ];
 
 const PAST = [
