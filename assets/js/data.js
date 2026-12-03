@@ -872,15 +872,14 @@ const EVENTS = [
     },
     priceLabel: { ja: "自由席 ¥11,000", ko: "자유석 ¥11,000", en: "Unreserved ¥11,000" },
     priceFrom: "¥11,000",
-    cancelBadge: { ja: "12/12 13:00 中止", ko: "12/12 13:00 취소", en: "12/12 13:00 CANCELED" },
     venues: [HALL_OSAKA],
     dates: [
       { ja: "2026.12.11 (金) 19:00 開演", ko: "2026.12.11 (금) 19:00 시작", en: "11 Dec 2026 (Fri) — show 19:00" },
-      { ja: "2026.12.12 (土) 18:00 開演（13:00の部は中止）", ko: "2026.12.12 (토) 18:00 시작 (13:00 공연은 취소)", en: "12 Dec 2026 (Sat) — show 18:00 (13:00 performance cancelled)" }
+      { ja: "2026.12.12 (土) 18:00 開演", ko: "2026.12.12 (토) 18:00 시작", en: "12 Dec 2026 (Sat) — show 18:00" }
     ],
     sessions: [
       { name: { ja: "12/11 (金)", ko: "12/11 (금)", en: "11 Dec (Fri)" }, open: "18:30", start: "19:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥12,000", ko: "당일권 ¥12,000", en: "Door ¥12,000" } },
-      { name: { ja: "12/12 (土)", ko: "12/12 (토)", en: "12 Dec (Sat)" }, open: "17:30", start: "18:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥12,000／13:00の部は中止", ko: "당일권 ¥12,000 / 13:00 공연은 취소", en: "Door ¥12,000 / 13:00 performance cancelled" } }
+      { name: { ja: "12/12 (土)", ko: "12/12 (토)", en: "12 Dec (Sat)" }, open: "17:30", start: "18:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "当日券 ¥12,000", ko: "당일권 ¥12,000", en: "Door ¥12,000" } }
     ],
     notes: [
       { ja: "各公演後に特典会を予定しています。", ko: "각 공연 후 특전회를 예정하고 있습니다.", en: "A fan event follows each show." },
