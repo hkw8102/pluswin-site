@@ -803,6 +803,7 @@ const PO_HALL = { name: "P.O. Minamiaoyama Hall", addrJa: "〒107-0062 東京都
 const EVENTS = [
   {
     id: "ken",
+    dmjk: true,   // DMJK-produced show: common guide accordion + flower/gift support box are shown
     standDays: [{ d: "2026-12-05", v: "PLUSWIN HALL OSAKA", t: ["13:00", "18:00"] }, { d: "2026-12-06", v: "PLUSWIN HALL OSAKA", t: ["13:00", "18:00"] }, { d: "2026-12-19", v: "P.O. Minamiaoyama Hall", t: ["13:00", "18:00"] }, { d: "2026-12-20", v: "P.O. Minamiaoyama Hall", t: ["13:00", "18:00"] }],
     poster: "assets/img/event-ken.jpg",
     title: "2026 KEN MEET&GREET IN JAPAN",
@@ -847,6 +848,7 @@ const EVENTS = [
   },
   {
     id: "eru",
+    dmjk: true,
     standDays: [{ d: "2026-12-11", v: "PLUSWIN HALL OSAKA", t: ["19:00"] }, { d: "2026-12-12", v: "PLUSWIN HALL OSAKA", t: ["18:00"] }],
     poster: "assets/img/event-eru.jpg",
     stampPos: "body",
@@ -962,6 +964,7 @@ const EVENTS = [
   },
   {
     id: "hyuk",
+    dmjk: true,
     standDays: [{ d: "2026-12-26", v: "PLUSWIN HALL OSAKA", t: ["14:00", "18:00"] }, { d: "2026-12-27", v: "PLUSWIN HALL OSAKA", t: ["14:00", "18:00"] }],
     poster: "assets/img/event-hyuk.jpg",
     title: "2026 HYUK FANMEETING [LAST HOLIDAY X-MAS]",
@@ -1002,6 +1005,7 @@ const EVENTS = [
   },
   {
     id: "jinho",
+    dmjk: true,
     standDays: [{ d: "2027-01-10", v: "SONORRA", t: ["13:00", "17:00", "20:00"] }, { d: "2027-01-11", v: "SONORRA", t: ["13:00", "17:00", "20:00"] }, { d: "2027-01-16", v: "PLUSWIN HALL OSAKA", t: ["13:00", "17:00", "20:00"] }, { d: "2027-01-17", v: "PLUSWIN HALL OSAKA", t: ["13:00", "17:00", "20:00"] }],
     poster: "assets/img/event-jinho.jpg",
     stampPos: "right",

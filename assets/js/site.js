@@ -158,6 +158,10 @@ const SCHEDULE = (() => {
 
 const ACTIVE_EVENTS = SCHEDULE.active;
 
+/* shows run by DMJK (디엠제이케이): only these carry the common guide accordion
+   and the flower/gift support box, and only these appear in the flower form */
+const DMJK_EVENTS = ACTIVE_EVENTS.filter((e) => e.dmjk);
+
 /* past archive = the hand-kept list, plus every show whose last date has passed */
 const ARCHIVE = PAST.concat(
   SCHEDULE.finished
@@ -722,8 +726,8 @@ function openDrawer(id) {
         </ul>
       </div>
 
-      ${guideMarkup()}
-      ${standHintMarkup(e.id)}
+      ${e.dmjk ? guideMarkup() : ""}
+      ${e.dmjk ? standHintMarkup(e.id) : ""}
 
       <div class="dr-actions">
         <a class="btn btn-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}
@@ -815,7 +819,7 @@ function renderStandPicker() {
     el.value = value;
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };
-  const chosen = () => ACTIVE_EVENTS.find((e) => e.id === show.value);
+  const chosen = () => DMJK_EVENTS.find((e) => e.id === show.value);
   /* The venue list offers the real venues: those of the chosen show, or, for a
      show typed by hand, every venue on the schedule plus "another venue". What
      is sent stays as before ("hall", or "other" with the venue name), so the
@@ -835,7 +839,7 @@ function renderStandPicker() {
     const e = chosen();
     let names = e ? venuesOf([e]) : [];
     const listed = names.length > 0;
-    if (!listed) names = venuesOf(ACTIVE_EVENTS).sort((a, b) => (b === HALL) - (a === HALL));
+    if (!listed) names = venuesOf(DMJK_EVENTS).sort((a, b) => (b === HALL) - (a === HALL));
     if (!listed && !names.includes(HALL)) names.unshift(HALL);
     venue.required = listed;
     venue.innerHTML = (listed && names.length > 1 ? `<option value="">${STAND_TXT[lang].venue}</option>` : "") +
@@ -947,7 +951,7 @@ function renderStandPicker() {
   show.parentNode.querySelector("label").innerHTML = `<span>${txt.show}</span> <i>*</i>`;
   day.setAttribute("aria-label", txt.day);
   show.innerHTML = `<option value="">${txt.none}</option>` +
-    ACTIVE_EVENTS.map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join("") +
+    DMJK_EVENTS.map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join("") +
     `<option value="other">${txt.other}</option>`;
   if (keepShow && Array.from(show.options).some((o) => o.value === keepShow)) show.value = keepShow;
   if (first && chosen()) show.dispatchEvent(new Event("change"));
