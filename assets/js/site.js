@@ -247,16 +247,21 @@ function eventCard(e) {
   const cancel = e.cancelBadge ? `<span class="evc-cancel">${esc(e.cancelBadge[lang])}</span>` : "";
   const inBody = true; // every card shows its date below the poster
   const stamp = `<span class="evc-stamp${inBody ? " is-body" : ""}"><b>${monthName(e.month)}</b><i>${String(e.day).padStart(2, "0")}</i><em>${esc(e.weekday[lang])}</em></span>`;
+  /* the sale badge sits in the card's text row, not on the poster: on some
+     posters (JINHO's departure board) it covered the artwork's own lettering,
+     and over a bright poster it could all but disappear. In the body it is
+     always in the same place and always readable. */
+  const status = `<span class="evc-status${inBody ? " is-inline" : ""}${soon ? " is-soon" : ""}">${soon ? t("events.soon") : t("events.onsale")}</span>`;
   return `
     <article class="evc" data-id="${e.id}">
       <button class="evc-media${e.stampPos && !inBody ? " is-stamp-" + e.stampPos : ""}" type="button" data-open="${e.id}" style="--poster:url('${vurl(e.poster)}');aspect-ratio:4/5" aria-label="${esc(e.title)} — ${t("events.detail")}">
         <img src="${vurl(e.poster)}" alt="${esc(e.title)}" loading="lazy" decoding="async" style="object-fit:contain">
-        <span class="evc-status${soon ? " is-soon" : ""}">${soon ? t("events.soon") : t("events.onsale")}</span>
+        ${inBody ? "" : status}
         ${cancel}
         ${inBody ? "" : stamp}
       </button>
       <div class="evc-body">
-        ${inBody ? `<div class="evc-meta">${stamp}</div>` : ""}
+        ${inBody ? `<div class="evc-meta">${stamp}${status}</div>` : ""}
         <p class="evc-city">${esc(e.cityLabel)}</p>
         <h3 class="evc-title"><button type="button" data-open="${e.id}">${esc(e.title)}</button></h3>
         ${(e.venues || []).length > 1 ? "" : `<p class="evc-venue">${esc(e.venueShort[lang])}</p>`}
@@ -389,6 +394,25 @@ function archiveYears() {
    still count toward the show total in the hero, but are not listed in the archive */
 const ARCHIVE_LIST = ARCHIVE.filter((p) => p.archive !== false && p.series !== "klovers");
 
+/* a poster box takes the poster's own shape: portrait posters stay 3:4, a wide
+   (landscape) poster gets its ratio instead of two blurred grey bands above and
+   below it. The blurred backdrop is painted once the file has loaded, so the
+   box never shows as an empty black rectangle in the meantime. */
+function setPosterBackdrop(img) {
+  const box = img.parentNode;
+  const paint = () => {
+    if (!box || !box.getAttribute || !box.getAttribute("data-poster")) return;
+    box.style.setProperty("--poster", "url('" + box.getAttribute("data-poster") + "')");
+    const w = img.naturalWidth, h = img.naturalHeight;
+    if (w && h && w / h > 1.08) {
+      box.style.setProperty("--arch-ratio", w + " / " + h);
+      box.classList.add("is-wide");
+    }
+  };
+  if (img.complete && img.naturalWidth) paint();
+  else img.addEventListener("load", paint, { once: true });
+}
+
 /* K-LOVERS FES has its own page (klovers.html), newest edition first */
 function renderKlovers() {
   window.setTimeout(markZoomPosters, 0);
@@ -406,12 +430,7 @@ function renderKlovers() {
           <p class="arch-meta"><span>${esc(p.date)}</span><span class="arch-venue">${esc(p.venue)}</span></p>
         </div>
       </article>`).join("");
-  grid.querySelectorAll(".arch-poster[data-poster] img").forEach((img) => {
-    const box = img.parentNode;
-    const set = () => box.style.setProperty("--poster", "url('" + box.getAttribute("data-poster") + "')");
-    if (img.complete && img.naturalWidth) set();
-    else img.addEventListener("load", set, { once: true });
-  });
+  grid.querySelectorAll(".arch-poster[data-poster] img").forEach(setPosterBackdrop);
 }
 
 function pastFiltered() {
@@ -465,12 +484,7 @@ function renderArchive() {
   }).join("");
   /* the blurred backdrop reuses the poster only after the lazy <img> has loaded,
      so posters further down the page are not all downloaded on first open */
-  grid.querySelectorAll(".arch-poster[data-poster] img").forEach((img) => {
-    const box = img.parentNode;
-    const set = () => box.style.setProperty("--poster", "url('" + box.getAttribute("data-poster") + "')");
-    if (img.complete && img.naturalWidth) set();
-    else img.addEventListener("load", set, { once: true });
-  });
+  grid.querySelectorAll(".arch-poster[data-poster] img").forEach(setPosterBackdrop);
   counts.forEach((c) => { if (c) c.textContent = String(all.length); });
   markZoomPosters();
 }
@@ -693,14 +707,14 @@ function openDrawer(id) {
       <p class="dr-sub">${escNw(e.sub[lang])}</p>
 
       <div class="dr-section">
-        <h4>${t("labels.venue")}</h4>
+        <h4>${t("labels.sessions")}</h4>
         <ul class="dr-list">
           ${e.dates.map((d) => `<li>${escNw(d[lang])}</li>`).join("")}
         </ul>
       </div>
 
       <div class="dr-section">
-        <h4>${t("labels.sessions")}</h4>
+        <h4>${t("labels.tickets")}</h4>
         <div class="dr-sessions">
           ${e.sessions.map((s) => `
             <div class="dr-session">

@@ -57,13 +57,14 @@
       optMgmtNote: "主催者様でPA・照明オペを手配されたとき（音響10,000＋照明10,000）",
       optMic: "ワイヤレスマイク（1本）", optExt: "延長（1時間）", optDrum: "ドラムセット一式",
       optTrash: "ごみ処理費", optTrashNote: "ホールがごみ処理を行う場合の金額です。お持ち帰りの場合はかかりません。",
-      optLed: "LED使用料", optPiano: "電子ピアノ（YAMAHA C4）", othersHead: "その他（自由入力）",
+      optLed: "LED使用料", optPiano: "グランドピアノ（YAMAHA C4）", othersHead: "その他（自由入力）",
       sumItems: "合計金額（税別）", sumTax: "消費税（10%）", sumGrand: "ご契約金額計",
       g4k: "APPLICANT", g4: "お申込み者",
       company: "御社名", person: "ご担当者名", addr: "ご住所", tel: "TEL／FAX",
       mobile: "ご担当携帯電話", email: "e-mail", pay: "ご精算方法",
       pay1: "1. 事前お振込み（請求書をお出しします）", pay2: "2. 当日現金精算", issued: "申込日",
       previewHint: "A4・1枚（印刷プレビュー）", paperLabel: "PLUSWINHALL 大阪 ご利用申込書",
+      zoomOn: "拡大して見る", zoomOff: "全体を表示",
       resetConfirm: "入力内容をすべて消去します。よろしいですか？",
       printTitle: "PLUSWINHALL大阪_ご利用申込書"
     },
@@ -101,13 +102,14 @@
       optMgmtNote: "주최 측이 PA·조명 오퍼레이터를 직접 준비한 경우 (음향 10,000 + 조명 10,000)",
       optMic: "무선 마이크 (1개)", optExt: "연장 (1시간)", optDrum: "드럼 세트",
       optTrash: "쓰레기 처리비", optTrashNote: "홀이 쓰레기를 처리하는 경우의 금액입니다. 직접 가져가시면 발생하지 않습니다.",
-      optLed: "LED 사용료", optPiano: "전자 피아노 (YAMAHA C4)", othersHead: "그 외 (자유 입력)",
+      optLed: "LED 사용료", optPiano: "그랜드 피아노 (YAMAHA C4)", othersHead: "그 외 (자유 입력)",
       sumItems: "합계 금액 (세금 별도)", sumTax: "소비세 (10%)", sumGrand: "계약 금액 합계",
       g4k: "APPLICANT", g4: "신청자 정보",
       company: "회사명", person: "담당자명", addr: "주소", tel: "TEL／FAX",
       mobile: "담당자 휴대전화", email: "e-mail", pay: "결제 방법",
       pay1: "1. 사전 송금 (청구서를 발행합니다)", pay2: "2. 당일 현금 정산", issued: "신청일",
       previewHint: "A4 1장 (인쇄 미리보기)", paperLabel: "PLUSWINHALL 오사카 이용신청서 (일본어 양식)",
+      zoomOn: "크게 보기", zoomOff: "전체 보기",
       resetConfirm: "입력한 내용을 모두 지웁니다. 계속할까요?",
       printTitle: "PLUSWINHALL오사카_이용신청서"
     },
@@ -145,13 +147,14 @@
       optMgmtNote: "When the organiser brings their own PA & lighting operator (sound 10,000 + lighting 10,000)",
       optMic: "Wireless microphone (each)", optExt: "Extension (per hour)", optDrum: "Drum kit",
       optTrash: "Waste disposal", optTrashNote: "Charged when the hall disposes of your waste. Free if you take it away.",
-      optLed: "LED screen use", optPiano: "Digital piano (YAMAHA C4)", othersHead: "Other items",
+      optLed: "LED screen use", optPiano: "Grand piano (YAMAHA C4)", othersHead: "Other items",
       sumItems: "Subtotal (tax excl.)", sumTax: "Consumption tax (10%)", sumGrand: "Contract total",
       g4k: "APPLICANT", g4: "Applicant",
       company: "Company", person: "Contact name", addr: "Address", tel: "TEL／FAX",
       mobile: "Mobile", email: "e-mail", pay: "Payment",
       pay1: "1. Bank transfer in advance (we issue an invoice)", pay2: "2. Cash on the day", issued: "Date issued",
       previewHint: "One A4 page (print preview)", paperLabel: "PLUSWINHALL Osaka application (Japanese form)",
+      zoomOn: "View larger", zoomOff: "Fit to screen",
       resetConfirm: "Clear everything you entered?",
       printTitle: "PLUSWINHALL_Osaka_application"
     }
@@ -179,6 +182,8 @@
       var k = el.getAttribute("data-q");
       if (d[k] !== undefined) el.textContent = d[k];
     });
+    var zbtn = $("estZoom");
+    if (zbtn) zbtn.textContent = d[isZoomed ? "zoomOff" : "zoomOn"] || zbtn.textContent;
     Array.prototype.forEach.call(document.querySelectorAll("[data-q-ph]"), function (el) {
       var k = el.getAttribute("data-q-ph");
       if (d[k] !== undefined) el.setAttribute("placeholder", d[k]);
@@ -253,6 +258,10 @@
     set("s-end1", esc(val("f-end1")));
     set("s-start2", esc(val("f-start2")));
     set("s-end2", esc(val("f-end2")));
+    /* an empty ② leaves no stray mark on the printed sheet */
+    var s2open = $("s-sess2-open"), s2show = $("s-sess2-show");
+    if (s2open) s2open.style.display = val("f-open2") ? "" : "none";
+    if (s2show) s2show.style.display = (val("f-start2") || val("f-end2")) ? "" : "none";
     set("s-in", esc(val("f-in")));
     set("s-out", esc(val("f-out")));
     set("s-title", esc(val("f-title")));
@@ -374,6 +383,10 @@
   }
 
   /* ---------- fit the A4 sheet into its column ---------- */
+  /* enlarged mode: the sheet takes the full row under the form and is scaled by
+     width only, so the type is closer to the printed size (the sticky column on
+     a laptop is capped by the window height, which is what made it small) */
+  var isZoomed = false;
   function fit() {
     var holder = $("paperHolder"), paper = $("paper");
     if (!holder || !paper) return;
@@ -383,12 +396,27 @@
     var ph = paper.offsetHeight || 1123;
     var s = Math.min(1, w / pw);
     /* on the wide layout the sheet is pinned under the header, so also fit its height */
-    if (window.matchMedia("(min-width:1081px)").matches) {
+    if (!isZoomed && window.matchMedia("(min-width:1081px)").matches) {
       var avail = window.innerHeight - 92 - 34;
       s = Math.min(s, Math.max(0.42, avail / ph));
     }
     paper.style.transform = "translateX(-50%) scale(" + s + ")";
     holder.style.height = Math.round(ph * s) + "px";
+  }
+
+  function setZoom(on) {
+    isZoomed = !!on;
+    var wrap = document.querySelector(".est-preview");
+    if (wrap) wrap.classList.toggle("is-zoomed", isZoomed);
+    var btn = $("estZoom");
+    if (btn) {
+      btn.setAttribute("aria-pressed", isZoomed ? "true" : "false");
+      btn.textContent = Q[currentLang()][isZoomed ? "zoomOff" : "zoomOn"];
+    }
+    fit();
+    if (isZoomed && wrap) {
+      try { wrap.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { wrap.scrollIntoView(); }
+    }
   }
 
   /* ============================================================
@@ -741,6 +769,9 @@
 
     var btnPrint = $("btnPrint");
     if (btnPrint) btnPrint.addEventListener("click", printSheet);
+
+    var btnZoom = $("estZoom");
+    if (btnZoom) btnZoom.addEventListener("click", function () { setZoom(!isZoomed); });
 
     var btnReset = $("btnReset");
     if (btnReset) {
