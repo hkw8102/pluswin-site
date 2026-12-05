@@ -1692,9 +1692,9 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 .galbox,.fpzoom{--txt:#f3f2ef;--dim:#c4c4cd;--dim-2:#a9a9b5;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.2)}
 :where(html:not([data-theme="dark"])) .drawer-close{color:#f3f2ef;background:rgba(8,8,10,.62)}
 :where(html:not([data-theme="dark"])) .drawer-close:hover{background:#f3f2ef;color:#17171c}
-/* ==== LIGHT THEME — header stays solid so ivory text never shows through ==== */
-:where(html:not([data-theme="dark"])) .site-header, :where(html:not([data-theme="dark"])) .site-header.is-scrolled{background:#0d0d10;
-  backdrop-filter:none;-webkit-backdrop-filter:none;}
+/* ==== LIGHT THEME — the header follows the ivory page (2026-12-06): its own
+   colours are set with the other light-skin rules above, so nothing here may
+   force the stage-black bar back on. ==== */
 /* ==== SHARED — equipment: sound / lighting / video ==== */
 .eq-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(14px,2.6vw,40px);align-items:end;margin-bottom:clamp(18px,2.2vw,26px)}
 .eq-lead{font-size:13px;color:var(--dim);line-height:1.85;text-wrap:pretty}
