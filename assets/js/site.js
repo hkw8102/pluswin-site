@@ -295,7 +295,7 @@ function renderArchiveStrip() {
     .sort((a, b) => (a.sort < b.sort ? 1 : a.sort > b.sort ? -1 : 0))
     .slice(0, 5);
   wrap.innerHTML = newest
-    .map((p) => `<img src="${vurl(p.poster)}" alt="" title="${esc(p.artist)} — ${esc(p.title)}" loading="lazy" decoding="async">`)
+    .map((p) => `<img src="${vurl(p.poster)}" alt="${esc(p.artist)} — ${esc(p.title)}" title="${esc(p.artist)} — ${esc(p.title)}" loading="lazy" decoding="async">`)
     .join("");
 }
 
@@ -369,7 +369,7 @@ function renderNextChip() {
 }
 
 /* the show count in the hero comes from the archive itself, so it grows
-   on its own as soon as a show has finished (55 → 56 → …) */
+   on its own as soon as a show has finished (86 → 87 → …) */
 function renderShowCount() {
   const el = $("#heroShows");
   if (el) el.textContent = ARCHIVE.length + "+";
