@@ -2315,3 +2315,21 @@ html[data-theme="dark"] .am-role{color:var(--accent)}
 }
 .am-role{margin-top:2px}
 .am-more{margin-top:auto;padding-top:6px}
+
+/* ============================================================
+   2026-12 audit fixes
+   ============================================================ */
+/* mobile menu: the header "rental" button is hidden below 1180px,
+   so the menu carries its own link (shown only when the menu is the overlay) */
+.nav .nav-rental{display:none}
+@media (max-width:860px){
+  .nav .nav-rental{display:inline-flex;align-items:center;margin-top:10px;padding:12px 22px;font-size:17px;
+    border:1px solid var(--accent);border-radius:999px;color:var(--accent)}
+}
+/* dark theme: the header is opaque from the top too (as in light theme),
+   so the menu text never sits on the poster wall */
+html[data-theme="dark"] .site-header{background:#0d0d10;border-bottom-color:var(--line)}
+/* phones: a little more shade behind the hero title on the poster wall */
+@media (max-width:600px){
+  .hero-wall::after{background:linear-gradient(180deg,rgba(8,8,10,.72) 0%,rgba(8,8,10,.84) 55%,rgba(8,8,10,.94) 100%)}
+}
