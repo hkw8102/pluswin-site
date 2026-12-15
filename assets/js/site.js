@@ -188,6 +188,15 @@ function applyStatic() {
     const val = dictLookup(dict, el.getAttribute("data-i18n-aria"));
     if (val !== undefined) el.setAttribute("aria-label", val);
   });
+  $$("[data-i18n-alt]").forEach((el) => {
+    const val = dictLookup(dict, el.getAttribute("data-i18n-alt"));
+    if (val !== undefined) el.setAttribute("alt", val);
+  });
+  // poster wall: "<artist> 公演ポスター" keeps the artist name, the word follows the page language
+  $$(".pw-col img").forEach((el) => {
+    if (!el.dataset.artist) el.dataset.artist = el.getAttribute("alt").replace(/\s*公演ポスター$/, "");
+    el.setAttribute("alt", el.dataset.artist + " " + t("a11y.posterSuffix"));
+  });
   $$("[data-i18n-title]").forEach((el) => {
     const val = dictLookup(dict, el.getAttribute("data-i18n-title"));
     if (val !== undefined) el.setAttribute("title", val);

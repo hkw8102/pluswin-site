@@ -30,7 +30,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="stylesheet" href="styles.css?v=20261206c">
-<link rel="stylesheet" href="assets/css/estimate.css?v=20261206a">
+<link rel="stylesheet" href="assets/css/estimate.css?v=20261216a">
 </head>
 <body data-page="estimate">
 <div class="grain" aria-hidden="true"></div>
@@ -41,7 +41,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
       <img class="brand-logo" src="assets/img/pluswin-logo.png" alt="PLUSWIN ENTERTAINMENT" width="297" height="68">
     </a>
 
-    <nav class="nav" id="mainNav" aria-label="Main">
+    <nav class="nav" id="mainNav" aria-label="Main" data-i18n-aria="a11y.main">
       <a href="index.html#events" data-i18n="nav.events">公演情報</a>
       <a href="hall.html" data-i18n="nav.hall">ホール</a>
       <a href="archive.html" data-i18n="nav.archive">アーカイブ</a>
@@ -56,7 +56,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
     </nav>
 
     <div class="header-right">
-      <div class="lang" role="group" aria-label="Language / 言語">
+      <div class="lang" role="group" aria-label="Language / 言語" data-i18n-aria="a11y.lang">
         <button type="button" data-lang-btn="ja" aria-pressed="true">JP</button>
         <button type="button" data-lang-btn="ko" aria-pressed="false">KR</button>
         <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
@@ -66,7 +66,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
         <button type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Dark" data-i18n-aria="theme.dark" title="Dark" data-i18n-title="theme.dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A8.7 8.7 0 0 1 9.7 3.4a8.7 8.7 0 1 0 10.9 10.9Z"/></svg></button>
       </div>
       <a class="btn btn-line header-cta" href="hall.html#rental-form" data-i18n="nav.rentalCta">レンタル相談</a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu" data-i18n-aria="a11y.menu">
         <span></span><span></span>
       </button>
     </div>
@@ -92,7 +92,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
     <div class="wrap est-layout">
 
       <!-- ================= INPUT PANEL ================= -->
-      <aside class="est-panel no-print" aria-label="Estimate builder">
+      <aside class="est-panel no-print" aria-label="Estimate builder" data-i18n-aria="a11y.estPanel">
 
         <div class="est-tools est-tools-main">
           <button class="btn btn-solid" id="btnSavePdf" type="button">
@@ -202,7 +202,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
                 </select>
               </label>
             </div>
-            <label class="est-field"><span data-q="optMgmt">オペレーター乗込み時管理費</span>
+            <label class="est-field"><span data-q="optMgmt">持込みオペレーター管理費</span>
               <select id="f-mgmt">
                 <option value="0" data-q="optMgmtNone">なし</option>
                 <option value="both" data-q="optMgmtBoth">音響と照明（¥20,000）</option>
@@ -213,11 +213,11 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
             <p class="est-hint" data-q="optMgmtNote" style="margin-top:4px">主催者様でPA・照明オペを手配されたとき（音響10,000＋照明10,000）</p>
             <div class="est-rowcheck">
               <label class="est-check"><input type="checkbox" id="f-mic"><b data-q="optMic">ワイヤレスマイク（1本）</b><em>¥2,700</em></label>
-              <input class="est-qty" id="f-micq" type="number" min="1" step="1" value="1" aria-label="mic qty">
+              <input class="est-qty" id="f-micq" type="number" min="1" step="1" value="1" aria-label="mic qty" data-q-aria="ariaMicQ">
             </div>
             <div class="est-rowcheck">
               <label class="est-check"><input type="checkbox" id="f-ext"><b data-q="optExt">延長（1時間）</b><em>¥25,000</em></label>
-              <input class="est-qty" id="f-extq" type="number" min="1" step="1" value="1" aria-label="extension hours">
+              <input class="est-qty" id="f-extq" type="number" min="1" step="1" value="1" aria-label="extension hours" data-q-aria="ariaExtQ">
             </div>
             <div class="est-rowcheck">
               <label class="est-check"><input type="checkbox" id="f-drum"><b data-q="optDrum">ドラムセット一式</b><em>¥5,000</em></label>
@@ -236,16 +236,16 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
           <p class="est-hint" style="margin-top:14px" data-q="othersHead">その他（自由入力）</p>
           <div class="est-grid" style="margin-top:6px">
             <div class="est-grid g3" style="gap:6px">
-              <input id="f-o1n" type="text" placeholder="" aria-label="other 1">
-              <input id="f-o1a" type="number" min="0" step="1" placeholder="0" aria-label="other 1 amount">
+              <input id="f-o1n" type="text" placeholder="" aria-label="other 1" data-q-aria="ariaO1n">
+              <input id="f-o1a" type="number" min="0" step="1" placeholder="0" aria-label="other 1 amount" data-q-aria="ariaO1a">
             </div>
             <div class="est-grid g3" style="gap:6px">
-              <input id="f-o2n" type="text" aria-label="other 2">
-              <input id="f-o2a" type="number" min="0" step="1" placeholder="0" aria-label="other 2 amount">
+              <input id="f-o2n" type="text" aria-label="other 2" data-q-aria="ariaO2n">
+              <input id="f-o2a" type="number" min="0" step="1" placeholder="0" aria-label="other 2 amount" data-q-aria="ariaO2a">
             </div>
             <div class="est-grid g3" style="gap:6px">
-              <input id="f-o3n" type="text" aria-label="other 3">
-              <input id="f-o3a" type="number" min="0" step="1" placeholder="0" aria-label="other 3 amount">
+              <input id="f-o3n" type="text" aria-label="other 3" data-q-aria="ariaO3n">
+              <input id="f-o3a" type="number" min="0" step="1" placeholder="0" aria-label="other 3 amount" data-q-aria="ariaO3a">
             </div>
           </div>
 
@@ -408,7 +408,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
                   <td class="dim"><span style="font-size:6.4pt">2公演の場合or本番が3hを超える場合×<br>1.5となります</span></td>
                 </tr>
                 <tr>
-                  <td colspan="2" id="s-n-mgmt">オペレーター乗込み時管理費</td>
+                  <td colspan="2" id="s-n-mgmt">持込みオペレーター管理費</td>
                   <td class="r mono" id="s-u-mgmt">20,000</td>
                   <td class="c" id="s-q-mgmt"></td>
                   <td class="r mono" id="s-a-mgmt"></td>
@@ -546,7 +546,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
           <a class="sns-icon" href="https://www.instagram.com/kloversxpluswin/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @kloversxpluswin"><svg class="sns-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.05" fill="currentColor" stroke="none"/></svg></a>
           <a class="sns-icon" href="https://page.line.me/skz6050p" target="_blank" rel="noopener noreferrer" aria-label="LINE — K-LOVERS"><svg class="sns-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.6 7.1l-.4 2.7 3.6-2.8c4.2-.6 7.2-3.5 7.2-7 0-4-4-7.2-9-7.2z"/><path d="M8 9.2v3.4h1.8M11.4 9.2v3.4M13.4 12.6V9.2l2.3 3.4V9.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <div class="lang lang-footer" role="group" aria-label="Language">
+        <div class="lang lang-footer" role="group" aria-label="Language" data-i18n-aria="a11y.lang">
           <button type="button" data-lang-btn="ja" aria-pressed="true">JP</button>
           <button type="button" data-lang-btn="ko" aria-pressed="false">KR</button>
           <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
@@ -600,10 +600,10 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 
 <script src="assets/js/analytics.js?v=20261201a"></script>
 <script src="assets/js/theme.js?v=20261206a"></script>
-<script src="assets/js/data.js?v=20261206d"></script>
-<script src="assets/js/i18n-extra.js?v=20261206d"></script>
-<script src="assets/js/site.js?v=20261206a"></script>
-<script src="assets/js/estimate.js?v=20261206d"></script>
-<script src="assets/js/fields.js?v=20261129a"></script>
+<script src="assets/js/data.js?v=20261216a"></script>
+<script src="assets/js/i18n-extra.js?v=20261216a"></script>
+<script src="assets/js/site.js?v=20261216a"></script>
+<script src="assets/js/estimate.js?v=20261216a"></script>
+<script src="assets/js/fields.js?v=20261216a"></script>
 </body>
 </html>

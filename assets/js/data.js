@@ -807,16 +807,17 @@ const EVENTS = [
   {
     id: "ken",
     dmjk: true,   // DMJK-produced show: common guide accordion + flower/gift support box are shown
-    standDays: [{ d: "2026-12-05", v: "PLUSWIN HALL OSAKA", t: ["13:00", "18:00"] }, { d: "2026-12-06", v: "PLUSWIN HALL OSAKA", t: ["13:00", "18:00"] }, { d: "2026-12-19", v: "P.O. Minamiaoyama Hall", t: ["13:00", "18:00"] }, { d: "2026-12-20", v: "P.O. Minamiaoyama Hall", t: ["13:00", "18:00"] }],
+    // Osaka (12/05–06) is over: the card shows the Tokyo run only. The archive line below keeps both cities.
+    standDays: [{ d: "2026-12-19", v: "P.O. Minamiaoyama Hall", t: ["13:00", "18:00"] }, { d: "2026-12-20", v: "P.O. Minamiaoyama Hall", t: ["13:00", "18:00"] }],
     poster: "assets/img/event-ken.jpg",
     title: "2026 KEN MEET&GREET IN JAPAN",
-    city: "both",
-    cityLabel: "OSAKA / TOKYO",
-    month: 12, day: 5, weekday: { ja: "土", ko: "토", en: "SAT" },
-    dateShort: "12.05",
+    city: "tokyo",
+    cityLabel: "TOKYO",
+    month: 12, day: 19, weekday: { ja: "土", ko: "토", en: "SAT" },
+    dateShort: "12.19",
     year: 2026,
     artist: "KEN",
-    startDate: "2026-12-05",
+    startDate: "2026-12-19",
     endDate: "2026-12-20",
     sort: "2026-12-20",
     archiveDate: "2026.12.05 - 12.20",
@@ -824,7 +825,7 @@ const EVENTS = [
     status: "onsale",
     ticket: "https://eplus.jp/ken-japanlive/",
     ticketGlobal: "https://eplus.tickets/ken-japanlive/",   // e+ page for buyers outside Japan
-    venueShort: { ja: "PLUSWIN HALL OSAKA / P.O. Minamiaoyama Hall", ko: "PLUSWIN HALL OSAKA / P.O. Minamiaoyama Hall", en: "PLUSWIN HALL OSAKA / P.O. Minamiaoyama Hall" },
+    venueShort: { ja: "P.O. Minamiaoyama Hall", ko: "P.O. Minamiaoyama Hall", en: "P.O. Minamiaoyama Hall" },
     sub: {
       ja: "VIXXのメインボーカル、KEN。ミュージカル俳優としても活躍する彼と過ごす、冬のひととき。",
       ko: "VIXX 메인보컬 KEN. 뮤지컬 배우로도 활약하는 그와 함께하는 겨울의 시간.",
@@ -832,9 +833,8 @@ const EVENTS = [
     },
     priceLabel: { ja: "全席指定 ¥12,000", ko: "전석 지정석 ¥12,000", en: "Reserved ¥12,000" },
     priceFrom: "¥12,000",
-    venues: [HALL_OSAKA, PO_HALL],
+    venues: [PO_HALL],
     dates: [
-      { ja: "2026.12.05 (土)・12.06 (日) — PLUSWIN HALL OSAKA", ko: "2026.12.05 (토)·12.06 (일) — PLUSWIN HALL OSAKA", en: "05–06 Dec 2026 (Sat–Sun) — PLUSWIN HALL OSAKA" },
       { ja: "2026.12.19 (土)・12.20 (日) — P.O. Minamiaoyama Hall", ko: "2026.12.19 (토)·12.20 (일) — P.O. Minamiaoyama Hall", en: "19–20 Dec 2026 (Sat–Sun) — P.O. Minamiaoyama Hall" }
     ],
     sessions: [

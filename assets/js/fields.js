@@ -16,6 +16,18 @@
 (function () {
   "use strict";
 
+  /* Japanese national holidays (incl. substitute and citizens' holidays), Cabinet Office list.
+     Shared with estimate.js for the weekend / holiday rate. Add the next year each
+     February when the equinox dates are announced (and add it to HOLIDAY_YEARS there). */
+  window.PW_JP_HOLIDAYS = window.PW_JP_HOLIDAYS || {
+    "2026-01-01":1,"2026-01-12":1,"2026-02-11":1,"2026-02-23":1,"2026-03-20":1,"2026-04-29":1,
+    "2026-05-03":1,"2026-05-04":1,"2026-05-05":1,"2026-05-06":1,"2026-07-20":1,"2026-08-11":1,
+    "2026-09-21":1,"2026-09-22":1,"2026-09-23":1,"2026-10-12":1,"2026-11-03":1,"2026-11-23":1,
+    "2027-01-01":1,"2027-01-11":1,"2027-02-11":1,"2027-02-23":1,"2027-03-21":1,"2027-03-22":1,
+    "2027-04-29":1,"2027-05-03":1,"2027-05-04":1,"2027-05-05":1,"2027-07-19":1,"2027-08-11":1,
+    "2027-09-20":1,"2027-09-23":1,"2027-10-11":1,"2027-11-03":1,"2027-11-23":1
+  };
+
   var WEEK = {
     ja: ["日", "月", "火", "水", "木", "金", "土"],
     ko: ["일", "월", "화", "수", "목", "금", "토"],
@@ -134,7 +146,7 @@
       if (dayIso === sel) cls += " is-on";
       if (dayIso === t) cls += " is-today";
       var dow = new Date(popMonth.y, popMonth.m - 1, d).getDay();
-      if (dow === 0) cls += " is-sun";
+      if (dow === 0 || window.PW_JP_HOLIDAYS[dayIso]) cls += " is-sun";
       if (dow === 6) cls += " is-sat";
       html += '<button class="' + cls + '" type="button" data-iso="' + dayIso + '">' + d + "</button>";
     }

@@ -52,12 +52,12 @@
       optOp: "音響・照明オペレーター", optOpNone: "なし",
       optOpBoth: "音響と照明（¥60,000）", optOpSound: "音響のみ（¥30,000）", optOpLight: "照明のみ（¥30,000）",
       optMul: "オペレーター倍率", optMul1: "1", optMul15: "1.5（2公演・本番3時間超）",
-      optMgmt: "オペレーター乗込み時管理費", optMgmtNone: "なし",
+      optMgmt: "持込みオペレーター管理費", optMgmtNone: "なし",
       optMgmtBoth: "音響と照明（¥20,000）", optMgmtSound: "音響のみ（¥10,000）", optMgmtLight: "照明のみ（¥10,000）",
       optMgmtNote: "主催者様でPA・照明オペを手配されたとき（音響10,000＋照明10,000）",
       optMic: "ワイヤレスマイク（1本）", optExt: "延長（1時間）", optDrum: "ドラムセット一式",
       optTrash: "ごみ処理費", optTrashNote: "ホールがごみ処理を行う場合の金額です。お持ち帰りの場合はかかりません。",
-      optLed: "LED使用料", optPiano: "ステージピアノ（YAMAHA CP4 STAGE）", othersHead: "その他（自由入力）",
+      optLed: "LED使用料", optPiano: "ステージピアノ（YAMAHA CP4 STAGE）", othersHead: "その他（自由入力）", ariaMicQ: "ワイヤレスマイクの本数", ariaExtQ: "延長の時間数", ariaO1n: "その他 1 の項目名", ariaO1a: "その他 1 の金額", ariaO2n: "その他 2 の項目名", ariaO2a: "その他 2 の金額", ariaO3n: "その他 3 の項目名", ariaO3a: "その他 3 の金額",
       sumItems: "合計金額（税別）", sumTax: "消費税（10%）", sumGrand: "ご契約金額計",
       g4k: "APPLICANT", g4: "お申込み者",
       company: "御社名", person: "ご担当者名", addr: "ご住所", tel: "TEL／FAX",
@@ -97,12 +97,12 @@
       optOp: "음향·조명 오퍼레이터", optOpNone: "없음",
       optOpBoth: "음향+조명 (¥60,000)", optOpSound: "음향만 (¥30,000)", optOpLight: "조명만 (¥30,000)",
       optMul: "오퍼레이터 배율", optMul1: "1", optMul15: "1.5 (2회 공연·본공연 3시간 초과)",
-      optMgmt: "오퍼레이터 상주 시 관리비", optMgmtNone: "없음",
+      optMgmt: "외부 오퍼레이터 관리비", optMgmtNone: "없음",
       optMgmtBoth: "음향+조명 (¥20,000)", optMgmtSound: "음향만 (¥10,000)", optMgmtLight: "조명만 (¥10,000)",
       optMgmtNote: "주최 측이 PA·조명 오퍼레이터를 직접 준비한 경우 (음향 10,000 + 조명 10,000)",
       optMic: "무선 마이크 (1개)", optExt: "연장 (1시간)", optDrum: "드럼 세트",
       optTrash: "쓰레기 처리비", optTrashNote: "홀이 쓰레기를 처리하는 경우의 금액입니다. 직접 가져가시면 발생하지 않습니다.",
-      optLed: "LED 사용료", optPiano: "스테이지 피아노 (YAMAHA CP4 STAGE)", othersHead: "그 외 (자유 입력)",
+      optLed: "LED 사용료", optPiano: "스테이지 피아노 (YAMAHA CP4 STAGE)", othersHead: "그 외 (자유 입력)", ariaMicQ: "무선 마이크 개수", ariaExtQ: "연장 시간 수", ariaO1n: "그 외 1 항목 이름", ariaO1a: "그 외 1 금액", ariaO2n: "그 외 2 항목 이름", ariaO2a: "그 외 2 금액", ariaO3n: "그 외 3 항목 이름", ariaO3a: "그 외 3 금액",
       sumItems: "합계 금액 (세금 별도)", sumTax: "소비세 (10%)", sumGrand: "계약 금액 합계",
       g4k: "APPLICANT", g4: "신청자 정보",
       company: "회사명", person: "담당자명", addr: "주소", tel: "TEL／FAX",
@@ -142,12 +142,12 @@
       optOp: "Sound & lighting operator", optOpNone: "None",
       optOpBoth: "Sound + lighting (¥60,000)", optOpSound: "Sound only (¥30,000)", optOpLight: "Lighting only (¥30,000)",
       optMul: "Operator multiplier", optMul1: "1", optMul15: "1.5 (two shows / show over 3 h)",
-      optMgmt: "Operator attendance fee", optMgmtNone: "None",
+      optMgmt: "Own-operator fee", optMgmtNone: "None",
       optMgmtBoth: "Sound + lighting (¥20,000)", optMgmtSound: "Sound only (¥10,000)", optMgmtLight: "Lighting only (¥10,000)",
       optMgmtNote: "When the organiser brings their own PA & lighting operator (sound 10,000 + lighting 10,000)",
       optMic: "Wireless microphone (each)", optExt: "Extension (per hour)", optDrum: "Drum kit",
       optTrash: "Waste disposal", optTrashNote: "Charged when the hall disposes of your waste. Free if you take it away.",
-      optLed: "LED screen use", optPiano: "Stage piano (YAMAHA CP4 STAGE)", othersHead: "Other items",
+      optLed: "LED screen use", optPiano: "Stage piano (YAMAHA CP4 STAGE)", othersHead: "Other items", ariaMicQ: "Number of wireless microphones", ariaExtQ: "Extension hours", ariaO1n: "Other item 1 name", ariaO1a: "Other item 1 amount", ariaO2n: "Other item 2 name", ariaO2a: "Other item 2 amount", ariaO3n: "Other item 3 name", ariaO3a: "Other item 3 amount",
       sumItems: "Subtotal (tax excl.)", sumTax: "Consumption tax (10%)", sumGrand: "Contract total",
       g4k: "APPLICANT", g4: "Applicant",
       company: "Company", person: "Contact name", addr: "Address", tel: "TEL／FAX",
@@ -162,7 +162,8 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var val = function (id) { var el = $(id); return el ? String(el.value || "").trim() : ""; };
-  var num = function (id) { var n = parseInt(val(id), 10); return isNaN(n) ? 0 : n; };
+  /* amounts and quantities can never be below zero: a minus sign typed into a box is ignored */
+  var num = function (id) { var n = parseInt(val(id), 10); return isNaN(n) || n < 0 ? 0 : n; };
   var checked = function (id) { var el = $(id); return !!(el && el.checked); };
   var yen = function (n) { return "¥" + Math.round(n).toLocaleString("en-US"); };
   function set(id, html) {
@@ -184,6 +185,10 @@
     });
     var zbtn = $("estZoom");
     if (zbtn) zbtn.textContent = d[isZoomed ? "zoomOff" : "zoomOn"] || zbtn.textContent;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-q-aria]"), function (el) {
+      var k = el.getAttribute("data-q-aria");
+      if (d[k] !== undefined) el.setAttribute("aria-label", d[k]);
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-q-ph]"), function (el) {
       var k = el.getAttribute("data-q-ph");
       if (d[k] !== undefined) el.setAttribute("placeholder", d[k]);
@@ -213,12 +218,18 @@
     return jpDate(dt);
   }
 
+  /* the holiday table lives in fields.js (window.PW_JP_HOLIDAYS) so the date picker
+     and the rate use the same list */
+  var HOLIDAY_YEARS = { 2026: 1, 2027: 1 };
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isHoliday(dt) { var h = window.PW_JP_HOLIDAYS || {}; return !!h[dt.y + "-" + pad2(dt.m) + "-" + pad2(dt.d)]; }
+
   function rateMode() {
     var forced = val("f-rate");
     if (forced === "weekday" || forced === "holiday") return forced;
     var dt = parseDate(val("f-date"));
     if (!dt) return "weekday";
-    return dt.dow === 0 || dt.dow === 6 ? "holiday" : "weekday";
+    return dt.dow === 0 || dt.dow === 6 || isHoliday(dt) ? "holiday" : "weekday";
   }
 
   /* ---------- render ---------- */
@@ -236,7 +247,7 @@
       else {
         var tpl = mode === "holiday" ? d.hintHoliday : d.hintWeekday;
         var txt = tpl.replace("{d}", uiDate(dt));
-        if (val("f-rate") === "auto" && mode === "weekday") txt = d.hintHolidayManual.replace("{d}", uiDate(dt));
+        if (val("f-rate") === "auto" && mode === "weekday" && !HOLIDAY_YEARS[dt.y]) txt = d.hintHolidayManual.replace("{d}", uiDate(dt));
         hint.textContent = txt;
       }
     }
@@ -307,8 +318,8 @@
     var mgmtSel = val("f-mgmt") || "0";
     var mgmt = MGMT_FEE[mgmtSel] || 0;
     set("s-n-mgmt", mgmt
-      ? 'オペレーター乗込み時管理費<span class="sub">' + esc(MGMT_NAME[mgmtSel]) + "</span>"
-      : "オペレーター乗込み時管理費");
+      ? '持込みオペレーター管理費<span class="sub">' + esc(MGMT_NAME[mgmtSel]) + "</span>"
+      : "持込みオペレーター管理費");
     set("s-u-mgmt", (mgmt || 20000).toLocaleString("en-US"));
     set("s-q-mgmt", mgmt ? "1" : "");
     set("s-a-mgmt", mgmt ? mgmt.toLocaleString("en-US") : "");
@@ -756,6 +767,11 @@
     if (panel) {
       panel.addEventListener("input", render);
       panel.addEventListener("change", render);
+      /* clear a minus amount from the box itself once the visitor leaves it */
+      panel.addEventListener("change", function (e) {
+        var t = e.target;
+        if (t && t.type === "number" && t.value !== "" && +t.value < 0) { t.value = ""; render(); }
+      });
     }
 
     var btnSave = $("btnSavePdf");
