@@ -1137,21 +1137,11 @@ function bindMailForm(form, opts) {
         if (k.charAt(0) === "_" && k !== "_honey") return;
         data[k] = String(v);
       });
-      // the mail server replies to the visitor only when it gets a plain
-      // "email" key and an "_autoresponse" text (the estimate form sends both)
-      const visitor = (data["メールアドレス / Email"] || "").trim();
-      if (visitor) {
-        data.email = visitor;
-        if (opts.autoReply) {
-          const lines = [];
-          Object.keys(data).forEach((k) => {
-            if (k.charAt(0) === "_" || k === "email" || /同意|consent/i.test(k)) return;
-            let val = (data[k] || "").trim();
-            if (k === "会場 / Venue") val = val === "hall" ? "PLUSWIN HALL OSAKA" : "";  // "other" → the venue-name line says it
-            if (val) lines.push(`■ ${k}\n${val}`);
-          });
-          data._autoresponse = opts.autoReply + "\n\n" + lines.join("\n\n") + "\n\n" + opts.autoReplyFooter;
-        }
+      // the desk mail should read the venue in words, not the select's code
+      // ("hall" / "other"); "other" shows the venue name the visitor typed
+      if (data["会場 / Venue"] === "hall") data["会場 / Venue"] = "PLUSWIN HALL OSAKA";
+      else if (data["会場 / Venue"] === "other") {
+        data["会場 / Venue"] = (data["会場名 / Venue name"] || "").trim() || "その他 / Other";
       }
       if (btn) { btn.disabled = true; btn.classList.add("is-loading"); btn.classList.remove("is-done"); }
       if (label) label.textContent = t("form.sending");
@@ -1197,9 +1187,7 @@ function bindRentalForm() {
     submitKey: "form.submit",
     mail: MAIL_RENTAL,
     subjectField: "お名前 / Name",
-    subject: (name) => `[PLUSWIN HALL OSAKA] レンタル相談 — ${name || "(no name)"}`,
-    autoReply: "PLUSWIN HALL OSAKA へのレンタルのご相談ありがとうございます。以下の内容で承りました。担当者より2〜3営業日以内にご連絡いたします。",
-    autoReplyFooter: "プラスウイン株式会社 PLUSWIN HALL OSAKA\nTEL 06-6536-2002（受付 平日 10:00–18:00）／ hallrental@pluswin.jp"
+    subject: (name) => `[PLUSWIN HALL OSAKA] レンタル相談 — ${name || "(no name)"}`
   });
 }
 
@@ -1210,9 +1198,7 @@ function bindStandForm() {
     submitKey: "stand.submit",
     mail: MAIL_CONTACT,
     subjectField: "公演名・出演者名 / Show",
-    subject: (perf) => `[PLUSWIN] 祝花・差し入れ申請 — ${perf || "(no title)"}`,
-    autoReply: "祝花・差し入れのお申し込みありがとうございます。以下の内容で承りました。内容を確認のうえ、必要な場合は担当者よりご連絡いたします。",
-    autoReplyFooter: "プラスウイン株式会社\nTEL 06-6536-2002（受付 平日 10:00–18:00）／ contact@pluswin.jp"
+    subject: (perf) => `[PLUSWIN] 祝花・差し入れ申請 — ${perf || "(no title)"}`
   });
 }
 

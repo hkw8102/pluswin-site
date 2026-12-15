@@ -2333,3 +2333,28 @@ html[data-theme="dark"] .site-header{background:#0d0d10;border-bottom-color:var(
 @media (max-width:600px){
   .hero-wall::after{background:linear-gradient(180deg,rgba(8,8,10,.72) 0%,rgba(8,8,10,.84) 55%,rgba(8,8,10,.94) 100%)}
 }
+/* 2026-12 audit, third list */
+/* hero: darker behind the whole title on PC too, plus a soft shadow under the words */
+@media (min-width:601px){
+  .hero-wall::after{background:linear-gradient(90deg,#08080a 0%,rgba(8,8,10,.94) 36%,rgba(8,8,10,.62) 58%,rgba(8,8,10,.18) 82%)}
+}
+.hero-compact .hero-title,.hero-compact .hero-sub,.hero-compact .hero-eyebrow{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+/* artists: with only a few people the row fills the width (photo left, name right) */
+@media (min-width:601px){
+  .artists.artists{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .artist-mini{width:auto}
+  .artist-mini .am-open{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px;align-items:start}
+  .artist-mini .am-photo{grid-row:1/4;margin-bottom:0}
+  .artist-mini .am-name{padding-top:6px}
+  .artist-mini .am-more{align-self:end}
+  .artist-mini .am-ig{left:112px;right:auto}
+}
+/* anchors: land just under the header, not 1px under it (PC) or 80px below it (phone hall) */
+section[id]{scroll-margin-top:80px}
+@media (max-width:860px){
+  body[data-page="hall"] section[id]{scroll-margin-top:72px}
+}
+/* language buttons: switch the dark pill at once. With "transition:all" the old
+   button kept fading for 0.22s, so right after a page opened in Korean (the HTML
+   starts with JP pressed) both JP and KR looked pressed for a moment */
+.lang button,.dr-lang button{transition:color .2s var(--ease)}
