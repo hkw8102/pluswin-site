@@ -219,10 +219,23 @@ function applyStatic() {
   renderArchiveFilters();
 }
 
-/* ---------- internal links keep the selected language ---------- */
+/* ---------- internal links keep the selected language ----------
+   The chosen language is kept in localStorage, so links and the address bar
+   stay clean (no ?lang=). Only when the browser cannot store anything (some
+   private modes) do links carry ?lang= so the next page opens in the same
+   language. Old links with ?lang= still open in that language (initialLang). */
+const LANG_STORE_OK = (() => {
+  try { localStorage.setItem("pluswin.t", "1"); localStorage.removeItem("pluswin.t"); return true; }
+  catch (e) { return false; }
+})();
+
 function langHref(href) {
   if (!href || /^(mailto:|tel:|https?:|javascript:|#)/i.test(href)) return null;
   if (!/^[a-z0-9_-]+\.html([?#]|$)/i.test(href) && !/^\.?\/?(index\.html)?([?#]|$)/i.test(href)) return null;
+  if (LANG_STORE_OK) {
+    if (!/[?&]lang=/.test(href)) return null;
+    return href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1");
+  }
   if (/[?&]lang=/.test(href)) return href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang);
   const hashAt = href.indexOf("#");
   const hash = hashAt === -1 ? "" : href.slice(hashAt);
@@ -691,7 +704,7 @@ function standHintMarkup(id) {
           <b>${t("stand.hintTitle")}</b>
           <span>${t("stand.hintText")}</span>
         </div>
-        <a class="btn btn-line btn-sm" href="stand.html?lang=${lang}&event=${id}">${t("stand.ctaShort")}</a>
+        <a class="btn btn-line btn-sm" href="${LANG_STORE_OK ? "stand.html?event=" + id : "stand.html?lang=" + lang + "&event=" + id}">${t("stand.ctaShort")}</a>
       </div>`;
 }
 
@@ -990,8 +1003,15 @@ function updateUrl() {
   if (window.location.protocol === "file:") return;
   try {
     const url = new URL(window.location.href);
-    url.searchParams.set("lang", lang);
-    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    if (LANG_STORE_OK) {
+      /* the language lives in localStorage: keep the address clean */
+      url.searchParams.delete("lang");
+      url.searchParams.delete("theme");
+    } else {
+      url.searchParams.set("lang", lang);
+    }
+    const q = url.searchParams.toString();
+    history.replaceState(history.state, "", url.pathname + (q ? "?" + q : "") + url.hash);
   } catch (err) { /* ignore */ }
 }
 
@@ -1034,7 +1054,14 @@ function setLang(next) {
 
 function initialLang() {
   const q = new URLSearchParams(window.location.search).get("lang");
-  if (q && LANGS.includes(q.toLowerCase())) return q.toLowerCase();
+  if (q && LANGS.includes(q.toLowerCase())) {
+    const v = q.toLowerCase();
+    try {
+      localStorage.setItem(LANG_KEY, v);
+      localStorage.setItem(LANG_KEY + ".chosen", "1");
+    } catch (e) { /* private mode */ }
+    return v;
+  }
   /* Japanese is the site's main language: a visitor who has not pressed a
      language button sees Japanese, whatever language the phone or browser is
      set to (a Korean phone used to open the whole site in Korean). Once a

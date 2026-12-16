@@ -39,9 +39,10 @@
     if (opts && opts.url) {
       try {
         var url = new URL(location.href);
-        if (t === "light") url.searchParams.delete("theme");
-        else url.searchParams.set("theme", t);
-        history.replaceState(null, "", url.pathname + url.search + url.hash);
+        /* the theme is kept in localStorage: keep the address clean */
+        url.searchParams.delete("theme");
+        var q = url.searchParams.toString();
+        history.replaceState(history.state, "", url.pathname + (q ? "?" + q : "") + url.hash);
       } catch (e) { /* ignore */ }
     }
     document.dispatchEvent(new CustomEvent("pw:theme", { detail: { theme: t } }));
