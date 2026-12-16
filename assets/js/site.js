@@ -1093,10 +1093,11 @@ function initialLang() {
    mail flows after each link has been opened once. ------------------------ */
 const FORM_ACTION = "https://formsubmit.co/" + MAIL_RENTAL;
 
-/* Google Apps Script web app (run by pluswin.production@gmail.com) that mails
-   the desk, sends the copy, replies to the visitor and logs to a sheet.
+/* Google Apps Script web app (run by info@pluswin.jp) that mails the desk as
+   hallrental@pluswin.jp / contact@pluswin.jp, replies to the visitor from the
+   same address and logs every enquiry to a Google sheet.
    While this is empty the forms keep using FormSubmit as before. */
-const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbya0eQfUGCx9kQ5NvQzNyp9zVkQsC-cnFafWlY6XPkeAkYJFV0zVVRtn0oafrwn2k0/exec";
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyMo3iymX4kmf8_NSc44t8HKnFEEO60MFJCpA0qTf2I9lH2WmE3HGLT-1kgi8t5mFFa/exec";
 window.PLUSWIN_FORM_ENDPOINT = FORM_ENDPOINT;
 
 /* POST as application/x-www-form-urlencoded (a "simple" request: no CORS
