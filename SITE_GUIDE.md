@@ -165,7 +165,7 @@
 | 주소 | 역할 |
 |---|---|
 | `pluswin.net` | **메인 사이트** (이 저장소를 직접 연결, GitHub Pages 커스텀 도메인) |
-| `pluswin-hall.com` | 예전 Wix 홀 사이트 도메인 → **`pluswin.net/hall.html`로 자동 이동(리다이렉트)만** |
+| `pluswin-hall.com` | 예전 Wix 홀 사이트 도메인 → 2026-12-16부터 **주소창은 `www.pluswin-hall.com` 그대로, 내용은 `hall.html`을 그대로 불러와 보여 줌** (pluswin-hall 저장소 `index.html`이 `https://www.pluswin.net/hall.html`을 가져와 `<base href>`와 `assets/js/mirror.js`를 붙여 그림). 홀 내용은 **`hall.html` 하나만 고치면 두 주소 다 바뀜**(최대 10분 캐시). 대표 주소(canonical)는 계속 `pluswin.net/hall.html` |
 
 오픈 날 할 일:
 1. `pluswin.net` 연결 (CNAME), HTTPS 확인
