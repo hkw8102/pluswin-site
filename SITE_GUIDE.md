@@ -14,7 +14,7 @@
 | 형태 | **정적 사이트** (빌드 도구 없음, HTML + CSS + 순수 JS). GitHub Pages가 `main` 브랜치를 그대로 배포 |
 | 언어 | 일본어(기본) · 한국어 · 영어 — 한 페이지 안에서 JS로 전환 |
 | 테마 | 라이트(기본) / 다크 — 버튼으로 전환, `localStorage` 저장 |
-| 상태 | 리뉴얼 막바지, **검색 차단(noindex) 중**. 정식 오픈 시 도메인 연결 예정 (아래 9장) |
+| 상태 | **2026-12-16 오픈**: www.pluswin.net(HTTPS) 연결, 검색 허용(estimate.html만 noindex). 아래 9장 |
 
 ---
 
@@ -160,7 +160,7 @@
 
 ---
 
-## 9. 오픈(도메인) 계획 — 아직 미실행
+## 9. 오픈(도메인) — 2026-12-16 실행
 
 | 주소 | 역할 |
 |---|---|
@@ -173,6 +173,8 @@
 3. 모든 HTML의 `og:image` 주소, `canonical`, `og:url`을 **pluswin.net 기준**으로 (pluswin-hall.com을 대표 주소로 쓰지 말 것 — 중복 페이지로 판단됨)
 4. `<meta name="robots" content="noindex">` 제거, `robots.txt`·`sitemap.xml` 생성, Google Search Console 등록
 5. 홀 자료 PDF 안의 사이트 주소 확인
+
+2026-12-16 실행 결과: 대표 주소는 `https://www.pluswin.net/`(apex는 www로 넘어감). canonical·og:url·og:image 모두 www 기준. `robots.txt`·`sitemap.xml`(6쪽) 추가. 옛 Wix 주소 넘김 페이지: `about`·`cd`·`go-to-artist`·`koreankitchen-klovers` → `/`, `osaka`·`studio` → `/hall.html`, `contact` → `/#contact` (각 noindex). 그 밖의 없는 주소는 `404.html`이 첫 화면으로 보냄. 넘김 페이지는 sitemap에 넣지 말 것. Search Console 등록은 아직(사용자 몫).
 
 ---
 
