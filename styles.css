@@ -1201,6 +1201,8 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 .faq-item summary i::after{left:4.75px;top:0;width:1.5px;height:11px}
 .faq-item[open] summary i::after{transform:rotate(90deg);opacity:0}
 .faq-a{font-size:12.5px;line-height:1.8;color:#bfbfca;padding:0 17px 17px 46px}
+.faq-link{display:inline-block;margin-top:6px;color:var(--txt);border-bottom:1px solid var(--accent);padding-bottom:1px;white-space:nowrap}
+.faq-link:hover{color:var(--accent)}
 .faq-side{position:sticky;top:100px;display:grid;gap:14px;align-content:start}
 .faq-lead{font-size:12px;color:var(--dim);line-height:1.8}
 .faq-contact{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:3px;background:var(--card)}

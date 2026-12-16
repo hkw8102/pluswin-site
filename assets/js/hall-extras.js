@@ -57,6 +57,7 @@ const FAQ_ITEMS = [
   },
   {
     q: { ja: "スタンド花・バルーンは送れますか？", ko: "스탠드 화환·벌룬을 보낼 수 있나요?", en: "Can I send a flower or balloon stand?" },
+    link: { href: "stand.html", ja: "祝花・差し入れのご案内・申請", ko: "축하 화환·선물 안내·신청", en: "Flowers & gifts guide and application" },
     a: {
       ja: "プラスウイン主催公演のみ、事前申請制で受け付けます（開催1か月前から）。搬入・撤去の時間は申請後にお知らせします。お花屋様への引き取り手配もあわせてお願いします。他会場のレンタルイベントは対象外です。主催者様へお問い合わせください。",
       ko: "플러스윈 주최 공연만 사전 신청제로 접수합니다(공연 1개월 전부터). 반입·철수 시간은 신청 후에 안내드립니다. 꽃집에 수거 준비도 함께 부탁해 주세요. 다른 공연장의 대관 이벤트는 대상이 아닙니다. 주최자 측으로 문의해 주세요.",
@@ -113,6 +114,12 @@ function faqToggleLabel() {
   return t(key).replace("{n}", String(FAQ_ITEMS.length));
 }
 
+/* keeps the visitor's language when this browser can't store it */
+function faqLinkHref(href) {
+  if (typeof LANG_STORE_OK !== "undefined" && !LANG_STORE_OK) return href + "?lang=" + lang;
+  return href;
+}
+
 function renderFaq() {
   const list = document.getElementById("faqList");
   if (!list) return;
@@ -125,7 +132,7 @@ function renderFaq() {
         <span class="faq-q">${esc(item.q[lang] || item.q.ja)}</span>
         <i aria-hidden="true"></i>
       </summary>
-      <p class="faq-a">${esc(item.a[lang] || item.a.ja)}</p>
+      <p class="faq-a">${esc(item.a[lang] || item.a.ja)}${item.link ? ` <a class="faq-link" href="${faqLinkHref(item.link.href)}">${esc(item.link[lang] || item.link.ja)} →</a>` : ""}</p>
     </details>`).join("");
 
   const btn = document.getElementById("faqMore");

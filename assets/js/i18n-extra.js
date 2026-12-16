@@ -989,6 +989,7 @@ Object.assign(T.ja, {
   "privacy.agreePre": "",
   "privacy.policyName": "プライバシーポリシー",
   "privacy.agreePost": "に同意する（必須）",
+  "footer.stand": "祝花・差し入れのご案内",
   "footer.privacy": "プライバシーポリシー"
 });
 
@@ -1043,6 +1044,7 @@ Object.assign(T.ko, {
   "privacy.agreePre": "",
   "privacy.policyName": "개인정보 처리방침",
   "privacy.agreePost": "에 동의합니다 (필수)",
+  "footer.stand": "축하 화환·선물 안내",
   "footer.privacy": "개인정보 처리방침"
 });
 
@@ -1097,6 +1099,7 @@ Object.assign(T.en, {
   "privacy.agreePre": "I agree to the ",
   "privacy.policyName": "Privacy Policy",
   "privacy.agreePost": " (required)",
+  "footer.stand": "Flowers & Gifts Guide",
   "footer.privacy": "Privacy Policy"
 });
 
