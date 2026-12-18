@@ -784,7 +784,7 @@ function openArtist(id) {
   const content = $("#drawerContent");
   if (!a || !content) return;
   state.openId = "artist:" + id;
-  const kp = (h) => h.replace(/K-POP|K-LOVERS FES|buzz K/g, (m) => `<span class="nw">${m}</span>`);
+  const kp = (h) => h.replace(/K-POP|K-LOVERS FES|buzz K|\d{1,2}時~\d{1,2}時\d{1,2}分|\d{1,2}시~\d{1,2}시 \d{1,2}분/g, (m) => `<span class="nw">${m}</span>`);
   const pics = a.gallery || [a.photo];
   content.innerHTML = `
     <div class="dr-hero dr-hero-artist" style="--poster:url('${vurl(pics[0])}')"><figure class="dr-hero-frame"><img src="${vurl(pics[0])}" alt="${esc(a.name)}"></figure></div>
