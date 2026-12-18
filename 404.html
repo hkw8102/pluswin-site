@@ -2,19 +2,21 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>
+/* old Wix addresses: news/blog → archive, hall-related → hall page, the rest → home.
+   Runs first in <head> and moves at once, so no "not found" screen is ever drawn. */
+(function(){var p="";try{p=decodeURIComponent(location.pathname).toLowerCase()}catch(e){p=location.pathname.toLowerCase()}
+var to="/";if(/news|blog|event|post/.test(p))to="/archive.html";else if(/hall|osaka|rental|南堀江|ホール|studio/.test(p))to="/hall.html";
+location.replace(to)})();
+</script>
 <title>PLUSWIN</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="3; url=/">
-<script>
-/* old Wix addresses: news/blog → archive, hall-related → hall page, the rest → home */
-(function(){var p="";try{p=decodeURIComponent(location.pathname).toLowerCase()}catch(e){p=location.pathname.toLowerCase()}
-var to="/";if(/news|blog|event|post/.test(p))to="/archive.html";else if(/hall|osaka|rental|南堀江|ホール|studio/.test(p))to="/hall.html";
-setTimeout(function(){location.replace(to)},1500)})();
-</script>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f4f2ed;color:#111;text-align:center}@media(prefers-color-scheme:dark){body{background:#08080a;color:#eee}}a{color:inherit}</style>
+<meta name="color-scheme" content="light dark">
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+<style>html,body{margin:0;background:transparent}noscript p{font-family:system-ui,sans-serif;text-align:center;padding:40vh 16px 0}a{color:inherit}</style>
 </head>
 <body>
-<p>ページが見つかりません。トップページへ移動します。<br>페이지를 찾을 수 없어요. 첫 화면으로 이동합니다.<br>Page not found. Taking you to the home page.<br><br><a href="/">PLUSWIN</a></p>
+<noscript><p><a href="/">PLUSWIN</a></p></noscript>
 </body>
 </html>
