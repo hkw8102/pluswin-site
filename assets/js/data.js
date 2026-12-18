@@ -1173,12 +1173,7 @@ const EVENTS = [
     archiveVenue: "PLUSWIN HALL OSAKA",
     status: "soon",
     saleStart: "2026-12-21T18:00:00+09:00",
-    ticket: "https://livepocket.jp/e/j6x8s",
-    // one LivePocket page per day: the card's ticket button opens the detail, where both are listed
-    tickets: [
-      { label: { ja: "2/13 (土)", ko: "2/13 (토)", en: "13 Feb (Sat)" }, url: "https://livepocket.jp/e/j6x8s" },
-      { label: { ja: "2/14 (日)", ko: "2/14 (일)", en: "14 Feb (Sun)" }, url: "https://livepocket.jp/e/jj5qj" }
-    ],
+    ticket: "https://livepocket.jp/t/ehjm-valentine-2027",   // one LivePocket event-group page for both dates
     venueShort: { ja: "PLUSWIN HALL OSAKA", ko: "PLUSWIN HALL OSAKA", en: "PLUSWIN HALL OSAKA" },
     sub: {
       ja: "E.HYUK × JUNGMO の EHJM によるバレンタインライブ。ギター・ベース・ドラム・ボーカルの4人編成フルバンドで届けるロックライブ、大阪2日間。",
@@ -1196,7 +1191,7 @@ const EVENTS = [
       { name: { ja: "02.14 (日)", ko: "02.14 (일)", en: "14 Feb (Sun)" }, open: "16:30", start: "17:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "税込・1ドリンク別", ko: "세금 포함·1드링크 별도", en: "Tax incl., 1 drink extra" } }
     ],
     notes: [
-      { ja: "チケット発売：2026.12.21 (月) 18:00〜（LivePocket・先着）。公演日ごとに購入ページが分かれています。", ko: "티켓 발매: 2026.12.21 (월) 18:00~ (LivePocket·선착순). 공연일마다 예매 페이지가 따로 있습니다.", en: "Tickets on sale from 21 Dec 2026 (Mon) 18:00 (LivePocket, first come). Each date has its own ticket page." },
+      { ja: "チケット発売：2026.12.21 (月) 18:00〜（LivePocket・先着）。チケットページから公演日をお選びください。", ko: "티켓 발매: 2026.12.21 (월) 18:00~ (LivePocket·선착순). 티켓 페이지에서 공연일을 선택해 주세요.", en: "Tickets on sale from 21 Dec 2026 (Mon) 18:00 (LivePocket, first come). Choose your date on the ticket page." },
       { ja: "ギター・ベース・ドラム・ボーカルの4人編成フルバンドでお届けします。", ko: "기타·베이스·드럼·보컬 4인조 풀밴드 편성으로 공연합니다.", en: "Performed with a four-piece full band: guitar, bass, drums and vocals." },
       { ja: "入場時、別途1ドリンク代が必要です。", ko: "입장 시 별도 1드링크비가 필요합니다.", en: "A separate 1-drink fee is required at entry." }
     ],
