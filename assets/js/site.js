@@ -47,7 +47,7 @@ function sessionTime(s) {
 
 /* every poster file carries the build tag, so a browser that kept an older
    copy of a poster (the earlier cropped ones) asks for the new file instead */
-const ASSET_V = "20261218b";
+const ASSET_V = "20261218c";
 const vurl = (u) => (u ? u + (u.indexOf("?") === -1 ? "?" : "&") + "v=" + ASSET_V : u);
 
 function monthName(m) {
@@ -290,7 +290,7 @@ function eventCard(e) {
         ${evcAddr(e)}
         <p class="evc-price">${esc(e.priceLabel[lang])}</p>
         <div class="evc-actions">
-          <a class="evc-btn is-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}</a>
+          ${(e.tickets || []).length > 1 ? `<button class="evc-btn is-solid" type="button" data-open="${e.id}">${t("events.ticket")}</button>` : `<a class="evc-btn is-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}</a>`}
           <button class="evc-btn" type="button" data-open="${e.id}">${t("events.detail")}</button>
         </div>
       </div>
@@ -766,9 +766,9 @@ function openDrawer(id) {
       ${e.dmjk ? standHintMarkup(e.id) : ""}
 
       <div class="dr-actions">
-        <a class="btn btn-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}
+        ${((e.tickets || []).length > 1 ? e.tickets : [{ url: e.ticket }]).map((k) => `<a class="btn btn-solid" href="${k.url}" target="_blank" rel="noopener">${k.label ? `<span class="nw">${esc(k.label[lang])}</span> ` : ""}${t("events.ticket")}
           <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
+        </a>`).join("")}
         ${e.ticketGlobal ? `<a class="btn btn-line" href="${e.ticketGlobal}" target="_blank" rel="noopener">${GLOBAL_TICKET_TXT[lang]}</a>` : ""}
         <a class="btn btn-line" href="${e.venues[0].map}" target="_blank" rel="noopener">${t("events.access")}</a>
       </div>

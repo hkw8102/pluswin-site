@@ -1155,6 +1155,54 @@ const EVENTS = [
     ],
     ticketNote: { ja: "発売中（LivePocket・先着）", ko: "판매 중 (LivePocket·선착순)", en: "On sale now (LivePocket, first come)" }
   },
+  {
+    id: "ehjm",
+    standDays: [{ d: "2027-02-13", v: "PLUSWIN HALL OSAKA", t: ["18:00"] }, { d: "2027-02-14", v: "PLUSWIN HALL OSAKA", t: ["17:00"] }],
+    poster: "assets/img/event-ehjm.jpg",
+    title: "2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜",
+    city: "osaka",
+    cityLabel: "OSAKA",
+    month: 2, day: 13, weekday: { ja: "土", ko: "토", en: "SAT" },
+    dateShort: "02.13",
+    year: 2027,
+    artist: "EHJM",
+    startDate: "2027-02-13",
+    endDate: "2027-02-14",
+    sort: "2027-02-14",
+    archiveDate: "2027.02.13 - 02.14",
+    archiveVenue: "PLUSWIN HALL OSAKA",
+    status: "soon",
+    saleStart: "2026-12-21T18:00:00+09:00",
+    ticket: "https://livepocket.jp/e/j6x8s",
+    // one LivePocket page per day: the card's ticket button opens the detail, where both are listed
+    tickets: [
+      { label: { ja: "2/13 (土)", ko: "2/13 (토)", en: "13 Feb (Sat)" }, url: "https://livepocket.jp/e/j6x8s" },
+      { label: { ja: "2/14 (日)", ko: "2/14 (일)", en: "14 Feb (Sun)" }, url: "https://livepocket.jp/e/jj5qj" }
+    ],
+    venueShort: { ja: "PLUSWIN HALL OSAKA", ko: "PLUSWIN HALL OSAKA", en: "PLUSWIN HALL OSAKA" },
+    sub: {
+      ja: "E.HYUK × JUNGMO の EHJM によるバレンタインライブ。ギター・ベース・ドラム・ボーカルの4人編成フルバンドで届けるロックライブ、大阪2日間。",
+      ko: "E.HYUK × JUNGMO, EHJM의 발렌타인 라이브. 기타·베이스·드럼·보컬 4인조 풀밴드로 펼치는 락 라이브, 오사카 이틀간.",
+      en: "EHJM (E.HYUK × JUNGMO) bring a Valentine rock live to Osaka for two nights, with a four-piece full band: guitar, bass, drums and vocals."
+    },
+    priceLabel: { ja: "自由席 ¥11,000（税込）", ko: "자유석 ¥11,000 (세금 포함)", en: "Unreserved ¥11,000 (tax incl.)" },
+    priceFrom: "¥11,000",
+    venues: [HALL_OSAKA],
+    dates: [
+      { ja: "2027.02.13 (土) 18:00・02.14 (日) 17:00 — PLUSWIN HALL OSAKA", ko: "2027.02.13 (토) 18:00·02.14 (일) 17:00 — PLUSWIN HALL OSAKA", en: "13 Feb 2027 (Sat) 18:00, 14 Feb (Sun) 17:00 — PLUSWIN HALL OSAKA" }
+    ],
+    sessions: [
+      { name: { ja: "02.13 (土)", ko: "02.13 (토)", en: "13 Feb (Sat)" }, open: "17:30", start: "18:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "税込・1ドリンク別", ko: "세금 포함·1드링크 별도", en: "Tax incl., 1 drink extra" } },
+      { name: { ja: "02.14 (日)", ko: "02.14 (일)", en: "14 Feb (Sun)" }, open: "16:30", start: "17:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "税込・1ドリンク別", ko: "세금 포함·1드링크 별도", en: "Tax incl., 1 drink extra" } }
+    ],
+    notes: [
+      { ja: "チケット発売：2026.12.21 (月) 18:00〜（LivePocket・先着）。公演日ごとに購入ページが分かれています。", ko: "티켓 발매: 2026.12.21 (월) 18:00~ (LivePocket·선착순). 공연일마다 예매 페이지가 따로 있습니다.", en: "Tickets on sale from 21 Dec 2026 (Mon) 18:00 (LivePocket, first come). Each date has its own ticket page." },
+      { ja: "ギター・ベース・ドラム・ボーカルの4人編成フルバンドでお届けします。", ko: "기타·베이스·드럼·보컬 4인조 풀밴드 편성으로 공연합니다.", en: "Performed with a four-piece full band: guitar, bass, drums and vocals." },
+      { ja: "入場時、別途1ドリンク代が必要です。", ko: "입장 시 별도 1드링크비가 필요합니다.", en: "A separate 1-drink fee is required at entry." }
+    ],
+    onSaleNote: { ja: "発売中（LivePocket・先着）", ko: "판매 중 (LivePocket·선착순)", en: "On sale now (LivePocket, first come)" },
+    ticketNote: { ja: "12/21 (月) 18:00 販売開始（LivePocket・先着）", ko: "12/21 (월) 18:00 판매 시작 (LivePocket·선착순)", en: "On sale 21 Dec (Mon) 18:00 (LivePocket, first come)" }
+  },
 ];
 
 const PAST = [
