@@ -319,6 +319,13 @@ section[id]{scroll-margin-top:78px}
 .arch-card:hover .arch-poster{border-color:rgba(255,255,255,.45);transform:translateY(-3px);box-shadow:0 20px 44px rgba(0,0,0,.5)}
 .arch-card:hover .arch-poster img{transform:scale(1.035)}
 .arch-info{padding-top:11px}
+/* the card an old address was sent to (archive.html#p-key) */
+.arch-card{scroll-margin-top:96px}
+.arch-card.is-target .arch-poster{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),0 0 34px var(--accent-glow);animation:arch-target 1.2s var(--ease) 3}
+.arch-card.is-target .arch-artist{color:var(--accent)}
+@keyframes arch-target{50%{box-shadow:0 0 0 6px var(--accent-soft),0 0 48px var(--accent-glow)}}
+@media (prefers-reduced-motion:reduce){.arch-card.is-target .arch-poster{animation:none}}
+
 .arch-artist{font-size:14px;font-weight:800;letter-spacing:.01em;color:#fff;line-height:1.25;overflow-wrap:anywhere}
 .arch-title{font-size:10.8px;color:var(--dim);line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
 .arch-meta{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--dim-2)}

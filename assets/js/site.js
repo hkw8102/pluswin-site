@@ -445,7 +445,7 @@ function renderKlovers() {
   if (cnt) cnt.textContent = String(list.length);
   if (!grid) return;
   grid.innerHTML = list.map((p, i) => `
-      <article class="arch-card">
+      <article class="arch-card" id="p-${esc(p.key)}">
         <div class="arch-poster" data-poster="${vurl(p.poster)}" style="--poster:url('${vurl(p.poster)}')"><img src="${vurl(p.poster)}" alt="K-LOVERS FES ${esc(p.title)}" loading="${i < 8 ? "eager" : "lazy"}" decoding="async"></div>
         <div class="arch-info">
           <h4 class="arch-artist">${esc(p.title)}</h4>
@@ -495,7 +495,7 @@ function renderArchive() {
       ? `<div class="arch-poster" data-poster="${vurl(p.poster)}" style="--poster:url('${vurl(p.poster)}')"><img src="${vurl(p.poster)}" alt="${esc(p.artist)} — ${esc(p.title)}" loading="${i < 8 ? "eager" : "lazy"}" decoding="async"></div>`
       : `<div class="arch-poster"><span class="arch-typo-inner"><span class="arch-typo-mark" aria-hidden="true"></span><span class="arch-typo-name">${esc(p.artist)}</span><span class="arch-typo-year">${esc(p.year)}</span></span></div>`;
     return `
-      <article class="arch-card${p.poster ? "" : " is-typo"}">
+      <article class="arch-card${p.poster ? "" : " is-typo"}" id="p-${esc(p.key)}">
         ${poster}
         <div class="arch-info">
           <h4 class="arch-artist">${esc(p.artist)}</h4>
@@ -1351,21 +1351,51 @@ document.addEventListener("DOMContentLoaded", () => {
   bindPosterZoom();
   updateUrl();
   document.dispatchEvent(new CustomEvent("pw:lang", { detail: { lang: lang } }));
-  landOnHash();
+  landOnTarget();
 });
+
+/* old Wix addresses arrive here through 404.html with the artist already found:
+   #event-ken     -> home, the events list, with that show's detail opened
+   #artist-nami   -> home, that artist's card, with the artist detail opened
+   #p-yeeun       -> archive / K-LOVERS FES, that show's card centred and marked
+   any other hash keeps the usual behaviour */
+function landOnTarget() {
+  const h = decodeURIComponent((location.hash || "").slice(1));
+  let m = /^event-([\w-]+)$/.exec(h);
+  if (m && document.getElementById("eventGrid")) {
+    landOnHash("events");
+    if (ACTIVE_EVENTS.some((e) => e.id === m[1])) openDrawer(m[1]);
+    return;
+  }
+  m = /^artist-([\w-]+)$/.exec(h);
+  if (m && document.getElementById(h)) {
+    landOnHash(h, "center");
+    openArtist(m[1]);
+    return;
+  }
+  if (/^p-[\w-]+$/.test(h)) {
+    const card = document.getElementById(h);
+    if (card) {
+      card.classList.add("is-target");
+      landOnHash(h, "center");
+      return;
+    }
+  }
+  landOnHash();
+}
 
 /* arriving from another page with #contact / #rental-form: content is rendered
    by script and images keep loading, so the target is placed again once the
    layout settles; everything down to the target is shown at once */
-function landOnHash() {
-  const id = decodeURIComponent((location.hash || "").slice(1));
+function landOnHash(target, block) {
+  const id = target || decodeURIComponent((location.hash || "").slice(1));
   if (!id || !/^[\w-]+$/.test(id)) return;
   const place = () => {
     const el = document.getElementById(id);
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     $$(".reveal").forEach((r) => { if (r.getBoundingClientRect().top + window.scrollY < top + window.innerHeight) r.classList.add("is-in"); });
-    el.scrollIntoView({ block: "start" });
+    el.scrollIntoView({ block: block || "start" });
   };
   place();
   window.addEventListener("load", () => { place(); window.setTimeout(place, 350); }, { once: true });

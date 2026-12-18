@@ -2,17 +2,95 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>
-/* old Wix addresses: news/blog → archive, hall-related → hall page, the rest → home.
-   Runs first in <head> and moves at once, so no "not found" screen is ever drawn. */
-(function(){var p="";try{p=decodeURIComponent(location.pathname).toLowerCase()}catch(e){p=location.pathname.toLowerCase()}
-var to="/";if(/news|blog|event|post/.test(p))to="/archive.html";else if(/hall|osaka|rental|南堀江|ホール|studio/.test(p))to="/hall.html";
-location.replace(to)})();
-</script>
 <title>PLUSWIN</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<!-- the show list, so an old address can be sent to the right artist -->
+<script src="/assets/js/data.js?v=20261218b"></script>
+<script>
+/* Old Wix addresses (Google still lists many of them, like /news-1-1/ken-japanlive).
+   The page stays blank and moves at once, so no "not found" screen is ever drawn.
+   1. Find the artist: the old address of a past show (PAST[].url), or an artist
+      name inside the address (ken-japanlive → KEN, hyuk-event → HYUK).
+   2. Send the visitor to the most useful place for that artist:
+      a show of theirs that is on now or coming   → home, its detail opened (/#event-id)
+      a PLUSWIN artist page                       → home, that artist opened (/#artist-id)
+      otherwise                                   → that show's card in the archive (#p-key)
+   3. Nothing found: the old rules (news/blog → archive, hall → hall page, rest → home). */
+(function(){
+  var raw=location.pathname,p="";
+  try{p=decodeURIComponent(raw)}catch(e){p=raw}
+  p=p.toLowerCase().replace(/\/+$/,"");
+  var to="";
+  try{to=findArtistPage(p)}catch(e){to=""}
+  if(!to){
+    to="/";
+    if(/news|blog|event|post/.test(p))to="/archive.html";
+    else if(/hall|osaka|rental|南堀江|ホール|studio/.test(p))to="/hall.html";
+  }
+  location.replace(to);
+
+  function findArtistPage(path){
+    if(typeof EVENTS==="undefined"||typeof PAST==="undefined")return "";
+    var norm=function(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")};
+    var urlPath=function(u){
+      try{var x=new URL(u,location.origin);if(!/(^|\.)pluswin\.net$/i.test(x.hostname))return "";
+        var q=x.pathname;try{q=decodeURIComponent(q)}catch(e){}return q.toLowerCase().replace(/\/+$/,"")}catch(e){return ""}
+    };
+    var today=tokyoDay();
+    var active=EVENTS.filter(function(e){return !(e.endDate&&e.endDate<today)})
+      .sort(function(a,b){return (a.startDate||"")<(b.startDate||"")?-1:1});
+    var finished=EVENTS.filter(function(e){return e.endDate&&e.endDate<today})
+      .map(function(e){return {key:"auto-"+e.id,artist:e.artist||e.title,sort:e.sort||e.endDate||"",archive:e.archive}});
+    var archive=PAST.concat(finished.filter(function(f){return !PAST.some(function(q){return q.key===f.key})}));
+    var artists=typeof ARTISTS!=="undefined"?ARTISTS:[];
+
+    /* 1a. the exact old address of a past show */
+    var hit=null;
+    if(path&&path!=="/")for(var i=0;i<PAST.length;i++){if(PAST[i].url&&urlPath(PAST[i].url)===path){hit=PAST[i];break}}
+    var who=hit?norm(hit.artist):"";
+
+    /* 1b. an artist name inside the last part of the address */
+    if(!who){
+      var slug=path.split("/").pop()||"";
+      var tokens=slug.split(/[^a-z0-9]+/).filter(Boolean);
+      var joined=tokens.join("");
+      var names=[];
+      active.forEach(function(e){names.push(norm(e.artist))});
+      artists.forEach(function(a){names.push(norm(a.name))});
+      archive.forEach(function(x){names.push(norm(x.artist))});
+      var best="";
+      names.forEach(function(n){
+        if(!n||n.length<3)return;
+        var ok=tokens.some(function(t){return t===n||t.replace(/^\d+|\d+$/g,"")===n})||(n.length>=5&&joined.indexOf(n)>-1);
+        if(ok&&n.length>best.length)best=n;
+      });
+      who=best;
+    }
+    if(!who)return "";
+
+    /* 2. where to send them */
+    for(var j=0;j<active.length;j++)if(norm(active[j].artist)===who)return "/#event-"+active[j].id;
+    for(var k=0;k<artists.length;k++)if(norm(artists[k].name)===who)return "/#artist-"+artists[k].id;
+    var card=hit;
+    if(!card){
+      var mine=archive.filter(function(x){return norm(x.artist)===who&&x.archive!==false})
+        .sort(function(a,b){return String(a.sort||"")<String(b.sort||"")?1:-1});
+      card=mine[0]||null;
+    }
+    if(!card)return "";
+    if(card.series==="klovers")return "/klovers.html#p-"+card.key;
+    if(card.archive===false)return "/archive.html";
+    return "/archive.html#p-"+card.key;
+  }
+  function tokyoDay(){
+    try{var f=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+      if(/^\d{4}-\d{2}-\d{2}$/.test(f))return f}catch(e){}
+    return new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
+  }
+})();
+</script>
 <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
 <style>html,body{margin:0;background:transparent}noscript p{font-family:system-ui,sans-serif;text-align:center;padding:40vh 16px 0}a{color:inherit}</style>
 </head>
