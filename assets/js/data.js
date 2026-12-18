@@ -800,6 +800,13 @@ const HALL_OSAKA = {
   map: HALL_OSAKA_MAP
 };
 const SONORRA = { name: "SONORRA", addrJa: "〒140-0002 東京都品川区東品川2-1-3", addrKo: "〒140-0002 도쿄도 시나가와구 히가시시나가와 2-1-3", addrEn: "2-1-3 Higashi-Shinagawa, Shinagawa-ku, Tokyo 140-0002", map: "https://sonorra.net/access/" };
+const VILLEBOA = {
+  name: "PLUSWIN HALL VILLEBOA",
+  addrJa: "〒550-0015 大阪市西区南堀江1-15-11 WINビル 2F",
+  addrKo: "〒550-0015 오사카시 니시구 미나미호리에 1-15-11 WIN빌딩 2F",
+  addrEn: "2F WIN Bldg., 1-15-11 Minamihorie, Nishi-ku, Osaka 550-0015",
+  map: "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%A0%80%E6%B1%9F1-15-11"
+};
 const PO_HALL = { name: "P.O. Minamiaoyama Hall", addrJa: "〒107-0062 東京都港区南青山2-5-17 ポーラ青山ビルディング B1", addrKo: "〒107-0062 도쿄도 미나토구 미나미아오야마 2-5-17 POLA 아오야마 빌딩 B1", addrEn: "B1 POLA Aoyama Bldg., 2-5-17 Minamiaoyama, Minato-ku, Tokyo 107-0062", map: "https://po-hall.jp/#access" };
 
 /* ---------- events ---------- */
@@ -1105,11 +1112,54 @@ const EVENTS = [
     ],
     ticketNote: { ja: "発売中（LivePocket・先着）", ko: "판매 중 (LivePocket·선착순)", en: "On sale now (LivePocket, first come)" }
   },
+  {
+    id: "daehan",
+    standDays: [{ d: "2026-12-22", v: "PLUSWIN HALL VILLEBOA", t: ["19:00"] }, { d: "2026-12-24", v: "PLUSWIN HALL VILLEBOA", t: ["19:00"] }, { d: "2026-12-26", v: "PLUSWIN HALL VILLEBOA", t: ["13:00"] }, { d: "2026-12-27", v: "PLUSWIN HALL VILLEBOA", t: ["13:00"] }],
+    poster: "assets/img/event-daehan.jpg",
+    title: "2026 DAEHAN JAPAN LIVE TOUR",
+    city: "osaka",
+    cityLabel: "OSAKA",
+    month: 12, day: 22, weekday: { ja: "火", ko: "화", en: "TUE" },
+    dateShort: "12.22",
+    year: 2026,
+    artist: "DAEHAN",
+    startDate: "2026-12-22",
+    endDate: "2026-12-27",
+    sort: "2026-12-27",
+    archiveDate: "2026.12.22 - 12.27",
+    archiveVenue: "PLUSWIN HALL VILLEBOA",
+    status: "onsale",
+    ticket: "https://livepocket.jp/t/jy_w7",
+    venueShort: { ja: "PLUSWIN HALL ビレボア", ko: "PLUSWIN HALL VILLEBOA", en: "PLUSWIN HALL VILLEBOA" },
+    sub: {
+      ja: "DAEHAN JAPAN LIVE TOUR、12月はPLUSWIN HALL ビレボアで4公演。平日は19:00、週末は13:00開演です。",
+      ko: "DAEHAN JAPAN LIVE TOUR, 12월에는 PLUSWIN HALL VILLEBOA에서 4회 공연합니다. 평일은 19:00, 주말은 13:00 시작입니다.",
+      en: "DAEHAN JAPAN LIVE TOUR returns to PLUSWIN HALL VILLEBOA for four December shows — 19:00 on weekdays, 13:00 at the weekend."
+    },
+    priceLabel: { ja: "自由席 ¥4,500", ko: "자유석 ¥4,500", en: "Unreserved ¥4,500" },
+    priceFrom: "¥4,500",
+    venues: [VILLEBOA],
+    dates: [
+      { ja: "2026.12.22 (火)・12.24 (木) 各日19:00 — PLUSWIN HALL ビレボア", ko: "2026.12.22 (화)·12.24 (목) 각 19:00 — PLUSWIN HALL VILLEBOA", en: "22 Dec (Tue), 24 Dec (Thu) 19:00 — PLUSWIN HALL VILLEBOA" },
+      { ja: "2026.12.26 (土)・12.27 (日) 各日13:00 — PLUSWIN HALL ビレボア", ko: "2026.12.26 (토)·12.27 (일) 각 13:00 — PLUSWIN HALL VILLEBOA", en: "26 Dec (Sat), 27 Dec (Sun) 13:00 — PLUSWIN HALL VILLEBOA" }
+    ],
+    sessions: [
+      { name: { ja: "12.22 (火)", ko: "12.22 (화)", en: "22 Dec (Tue)" }, open: "18:30", start: "19:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } },
+      { name: { ja: "12.24 (木)", ko: "12.24 (목)", en: "24 Dec (Thu)" }, open: "18:30", start: "19:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } },
+      { name: { ja: "12.26 (土)", ko: "12.26 (토)", en: "26 Dec (Sat)" }, open: "12:30", start: "13:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } },
+      { name: { ja: "12.27 (日)", ko: "12.27 (일)", en: "27 Dec (Sun)" }, open: "12:30", start: "13:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } }
+    ],
+    notes: [
+      { ja: "整理番号付き自由席・先着販売。お一人様4枚まで。開場は開演の30分前です。", ko: "정리번호 있는 자유석·선착순 판매. 1인 4매까지. 입장은 시작 30분 전부터입니다.", en: "Free seating (numbered), first come. Up to 4 tickets per person. Doors open 30 minutes before the show." },
+      { ja: "3歳未満は入場不可。QRコードチケットはお一人様1枚必要です。", ko: "만 3세 미만 입장 불가. QR코드 티켓은 1인 1장이 필요합니다.", en: "Children under 3 not admitted. One QR-code ticket per person." }
+    ],
+    ticketNote: { ja: "発売中（LivePocket・先着）", ko: "판매 중 (LivePocket·선착순)", en: "On sale now (LivePocket, first come)" }
+  },
 ];
 
 const PAST = [
   { key: "daehan-2026", artist: "DAEHAN", title: "JAPAN LIVE TOUR 2026", date: "2026.11.17 - 11.28", sort: "2026-11-28", year: "2026", venue: "PLUSWIN HALL VILLEBOA", poster: "assets/img/past/daehan-2026.jpg", url: "https://livepocket.jp/t/jy_w7" },
-  { key: "epts-story100", artist: "EPTS", title: "JAPAN LIVE TOUR 'STORY 100'", date: "2026.08.07 - 11.23", sort: "2026-11-23", year: "2026", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/epts-story100.jpg", url: "https://www.pluswin.net/news-1-1/epts-tour" },
+  { key: "epts-story100", artist: "EPICTRAVELS", aka: ["EPTS"], title: "JAPAN LIVE TOUR 'STORY 100'", date: "2026.08.07 - 11.23", sort: "2026-11-23", year: "2026", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/epts-story100.jpg", url: "https://www.pluswin.net/news-1-1/epts-tour" },
   { key: "frame-the-x-2026", artist: "FRAME THE X", title: "JAPAN LIVE TOUR ~2026 Autumn~", date: "2026.09.16 - 11.01", sort: "2026-11-01", year: "2026", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/frame-the-x-2026.jpg", url: "https://www.framethexjapan.com/post/ftx-202610japanlive" },
   { key: "kik5o-2026", artist: "Kik5o", title: "FAN CONCERT RE:BORN IN OSAKA 2026", date: "2026.11.15", sort: "2026-11-15", year: "2026", venue: "PLUSWIN HALL VILLEBOA", poster: "assets/img/past/kik5o-2026.jpg", url: "https://www.pluswin.net/news-1-1/kik5o-japanlive" },
   { key: "hanse-2026", archive: false, artist: "HANSE", title: "JAPAN LIVE 2026 - Shine Forever", date: "2026.11.24 - 11.26", sort: "2026-11-26", year: "2026", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/hanse-2026.jpg", url: "https://www.pluswin.net/news-1-1/dohanse-japan-event" },
@@ -1121,7 +1171,7 @@ const PAST = [
   { key: "yeeun", artist: "YEEUN", title: "JAPAN FANMEETING 'Scent of Memories'", date: "2026.07.24 - 07.25", sort: "2026-07-24", year: "2026", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/yeeun.jpg", url: "https://www.pluswin.net/news-1-1/yeeun" },
   { key: "cho-byeong-kyu", artist: "CHO BYEONG KYU", title: "JAPAN FAN MEETING -Welcome to CAFÉ BK-", date: "2026.07.18 - 07.19", sort: "2026-07-18", year: "2026", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/cho-byeong-kyu.jpg", url: "https://www.pluswin.net/news-1-1/chobyeongkyu-event" },
   { key: "zelo", artist: "ZELO", title: "FANCONCERT [COMIGO:NEXT CHAPTER] in Japan", date: "2026.07.04 - 07.05", sort: "2026-07-04", year: "2026", venue: "TIAT SKY HALL", poster: "assets/img/past/zelo.jpg", url: "https://www.pluswin.net/news-1-1/zelo" },
-  { key: "epts-story50", artist: "EPTS", title: "JAPAN LIVE TOUR STORY 100 'Story 50'", date: "2026.06.12", sort: "2026-06-12", year: "2026", venue: "Zepp Osaka Bayside", poster: "assets/img/past/epts-story50.jpg" },
+  { key: "epts-story50", artist: "EPICTRAVELS", aka: ["EPTS"], title: "JAPAN LIVE TOUR STORY 100 'Story 50'", date: "2026.06.12", sort: "2026-06-12", year: "2026", venue: "Zepp Osaka Bayside", poster: "assets/img/past/epts-story50.jpg" },
   { key: "wooseung", artist: "WOOSEUNG", title: "1st Fanmeeting in Osaka [MAY BE]", date: "2026.05.08 - 05.10", sort: "2026-05-08", year: "2026", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/wooseung.jpg", url: "https://www.pluswin.net/news-1-1/wooseung" },
   { key: "jinho-dear-you", artist: "JINHO", title: "FAN CONCERT 'Dear. you' in JAPAN", date: "2026.04.25 - 05.02", sort: "2026-04-25", year: "2026", venue: "TOKYO / OSAKA", poster: "assets/img/past/jinho-dear-you.jpg", url: "https://www.pluswin.net/news-1-1/jinho20260405" },
   { key: "lee-jinsol", artist: "LEE JINSOL", title: "'from. Sagittarius' RELEASE LIVE in JAPAN", date: "2026.04.22 - 04.26", sort: "2026-04-22", year: "2026", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/lee-jinsol.jpg", url: "https://www.pluswin.net/news-1-1/jinsol" },
@@ -1142,7 +1192,7 @@ const PAST = [
   { key: "kik5o-2025", artist: "Kik5o", title: "SUMMER LIVE in OSAKA 2025", date: "2025.07.22", sort: "2025-07-22", year: "2025", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/kik5o-2025.jpg", url: "https://www.pluswin.net/news-1-1/2025-kik5o-japanlive" },
   { key: "ken-tokyo", artist: "KEN", title: "MEET&GREET in TOKYO", date: "2025.07.19 - 07.20", sort: "2025-07-19", year: "2025", venue: "TIAT SKY HALL", poster: "assets/img/past/ken-tokyo.jpg", url: "https://www.pluswin.net/news-1-1/ken2025" },
   { key: "han", artist: "HAN", title: "SOLO LIVE in OSAKA", date: "2025.07.13 - 07.20", sort: "2025-07-13", year: "2025", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/han.jpg", url: "https://www.pluswin.net/news-1-1/han-live" },
-  { key: "epts-ookini", artist: "EPTS", title: "SPECIAL LIVE & FANMEETING 'OOKINI'", date: "2025.06.29 - 06.30", sort: "2025-06-29", year: "2025", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/epts-ookini.jpg", url: "https://www.pluswin.net/news-1-1/2025-epts-ookini" },
+  { key: "epts-ookini", artist: "EPICTRAVELS", aka: ["EPTS"], title: "SPECIAL LIVE & FANMEETING 'OOKINI'", date: "2025.06.29 - 06.30", sort: "2025-06-29", year: "2025", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/epts-ookini.jpg", url: "https://www.pluswin.net/news-1-1/2025-epts-ookini" },
   { key: "choi-sung-yun", artist: "CHOI SUNG YUN", title: "FAN MEETING 'ALL about Yun'", date: "2025.06.21 - 07.06", sort: "2025-06-21", year: "2025", venue: "OSAKA / TOKYO", poster: "assets/img/past/choi-sung-yun.jpg", url: "https://www.pluswin.net/news-1-1/choisungyun-the1stfanmeeting" },
   { key: "klovers-2025", series: "klovers", artist: "K-LOVERS FES", title: "Vol.22 / 23 2025", date: "2025.05.20 / 08.28", sort: "2025-05-20", year: "2025", venue: "Namba Hatch", poster: "assets/img/past/klovers-2025.jpg", url: "https://www.pluswin.net/news-1-1/kloversfes2025spring" },
   { key: "high4", artist: "HIGH4", title: "'HIGH4 WAVE' JAPAN LIVE", date: "2025.01.09 / 04.11 - 13", sort: "2025-01-09", year: "2025", venue: "OSAKA / TOKYO", poster: "assets/img/past/high4.jpg", url: "https://www.pluswin.net/news-1-1/%22high4-waev%22--japan-live-osaka" },

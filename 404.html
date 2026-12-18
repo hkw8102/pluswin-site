@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!-- the show list, so an old address can be sent to the right artist -->
-<script src="/assets/js/data.js?v=20261218c"></script>
+<script src="/assets/js/data.js?v=20261218d"></script>
 <script>
 /* Old Wix addresses (Google still lists many of them, like /news-1-1/ken-japanlive).
    The page stays blank and moves at once, so no "not found" screen is ever drawn.
@@ -56,17 +56,18 @@
       var slug=path.split("/").pop()||"";
       var tokens=slug.split(/[^a-z0-9]+/).filter(Boolean);
       var joined=tokens.join("");
-      var names=[];
+      var names=[],alias={};
       active.forEach(function(e){names.push(norm(e.artist))});
       artists.forEach(function(a){names.push(norm(a.name))});
-      archive.forEach(function(x){names.push(norm(x.artist))});
+      /* `aka` keeps an artist's old name findable (EPTS → EPICTRAVELS) */
+      archive.forEach(function(x){names.push(norm(x.artist));(x.aka||[]).forEach(function(o){alias[norm(o)]=norm(x.artist);names.push(norm(o))})});
       var best="";
       names.forEach(function(n){
         if(!n||n.length<3)return;
         var ok=tokens.some(function(t){return t===n||t.replace(/^\d+|\d+$/g,"")===n})||(n.length>=5&&joined.indexOf(n)>-1);
         if(ok&&n.length>best.length)best=n;
       });
-      who=best;
+      who=alias[best]||best;
     }
     if(!who)return "";
 
