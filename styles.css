@@ -2373,14 +2373,18 @@ section[id]{scroll-margin-top:80px}
 .header-inner{gap:20px}
 .header-est{padding:9px 14px;font-size:12px;border-color:var(--line-2);color:var(--dim)}
 .header-est:hover{border-color:var(--accent);color:var(--accent)}
-.nav-estimate{display:none}
+.nav .nav-estimate{display:none}
 /* hide the Quote button together with the Rental button (both go under 1180px),
-   and show the menu's own Quote link only when the menu is the phone overlay (860px) */
+   and show the menu's own Quote link only when the menu is the phone overlay (860px).
+   ".nav .nav-estimate" beats ".nav a" (22px, no side padding), like ".nav .nav-rental" */
 @media (max-width:1180px){
   .header-est{display:none}
 }
 @media (max-width:860px){
-  .nav-estimate{display:inline-flex;align-items:center;margin-top:10px;padding:12px 22px;font-size:17px;border:1px solid var(--line-2);border-radius:999px;color:var(--fg)}
+  .nav .nav-estimate{display:inline-flex;align-items:center;margin-top:10px;padding:12px 22px;font-size:17px;border:1px solid var(--line-2);border-radius:999px;color:var(--txt)}
+  /* the menu got one more item: when it is taller than the screen, start it at the top
+     instead of centring it (centring pushed the first link under the header) */
+  .nav.is-open{justify-content:flex-start;justify-content:safe center}
 }
 .rate-inc{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:var(--dim);letter-spacing:0}
 .rate-options li b{text-align:right;line-height:1.25}
