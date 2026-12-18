@@ -1132,9 +1132,9 @@ const EVENTS = [
     ticket: "https://livepocket.jp/t/jy_w7",
     venueShort: { ja: "PLUSWIN HALL ビレボア", ko: "PLUSWIN HALL VILLEBOA", en: "PLUSWIN HALL VILLEBOA" },
     sub: {
-      ja: "DAEHAN JAPAN LIVE TOUR、12月はPLUSWIN HALL ビレボアで4公演。平日は19:00、週末は13:00開演です。",
-      ko: "DAEHAN JAPAN LIVE TOUR, 12월에는 PLUSWIN HALL VILLEBOA에서 4회 공연합니다. 평일은 19:00, 주말은 13:00 시작입니다.",
-      en: "DAEHAN JAPAN LIVE TOUR returns to PLUSWIN HALL VILLEBOA for four December shows — 19:00 on weekdays, 13:00 at the weekend."
+      ja: "DAEHAN JAPAN LIVE TOUR、12月はPLUSWIN HALL ビレボアで4公演。12/24はクリスマスイベント、12/27はビレボア最後のコンサートです。",
+      ko: "DAEHAN JAPAN LIVE TOUR, 12월에는 PLUSWIN HALL VILLEBOA에서 4회 공연합니다. 12/24는 크리스마스 이벤트, 12/27은 비레보아 마지막 콘서트입니다.",
+      en: "DAEHAN JAPAN LIVE TOUR returns to PLUSWIN HALL VILLEBOA for four December shows, with a Christmas Event on 24 December and the last concert at VILLEBOA on 27 December."
     },
     priceLabel: { ja: "自由席 ¥4,500", ko: "자유석 ¥4,500", en: "Unreserved ¥4,500" },
     priceFrom: "¥4,500",
@@ -1145,9 +1145,9 @@ const EVENTS = [
     ],
     sessions: [
       { name: { ja: "12.22 (火)", ko: "12.22 (화)", en: "22 Dec (Tue)" }, open: "18:30", start: "19:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } },
-      { name: { ja: "12.24 (木)", ko: "12.24 (목)", en: "24 Dec (Thu)" }, open: "18:30", start: "19:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } },
+      { name: { ja: "12.24 (木) Christmas Event", ko: "12.24 (목) 크리스마스 이벤트", en: "24 Dec (Thu) Christmas Event" }, open: "18:30", start: "19:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } },
       { name: { ja: "12.26 (土)", ko: "12.26 (토)", en: "26 Dec (Sat)" }, open: "12:30", start: "13:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } },
-      { name: { ja: "12.27 (日)", ko: "12.27 (일)", en: "27 Dec (Sun)" }, open: "12:30", start: "13:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } }
+      { name: { ja: "12.27 (日) ビレボア LAST CONCERT", ko: "12.27 (일) 비레보아 LAST CONCERT", en: "27 Dec (Sun) VILLEBOA LAST CONCERT" }, open: "12:30", start: "13:00", price: "¥4,500", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" } }
     ],
     notes: [
       { ja: "整理番号付き自由席・先着販売。お一人様4枚まで。開場は開演の30分前です。", ko: "정리번호 있는 자유석·선착순 판매. 1인 4매까지. 입장은 시작 30분 전부터입니다.", en: "Free seating (numbered), first come. Up to 4 tickets per person. Doors open 30 minutes before the show." },
