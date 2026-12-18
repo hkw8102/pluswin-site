@@ -737,9 +737,9 @@ section[id]{scroll-margin-top:78px}
   .footer-top{grid-template-columns:1fr;gap:32px}
   .past-list{grid-template-columns:1fr}
 }
-@media (max-width:860px){
-  .wrap{padding:0 22px}
-  .header-inner{height:66px;gap:14px}
+/* the menu turns into the full-screen menu behind the menu button at 1000px, not 860px:
+   between 861 and 1000px the links no longer fit on one line (2026-12-18) */
+@media (max-width:1000px){
   .menu-toggle{display:block}
   .nav{
     position:fixed;inset:0;z-index:45;background:rgba(8,8,10,.97);
@@ -753,6 +753,10 @@ section[id]{scroll-margin-top:78px}
   .nav a{font-size:22px;font-weight:700;color:var(--txt);padding:12px 0;letter-spacing:-.01em}
   .nav a::after{display:none}
   .header-right{margin-left:auto}
+}
+@media (max-width:860px){
+  .wrap{padding:0 22px}
+  .header-inner{height:66px;gap:14px}
   .hero{min-height:94svh;padding-top:100px}
   .hero-title{font-size:clamp(1.95rem,7.8vw,2.9rem)}
   .hero-stats-inner{grid-template-columns:repeat(3,1fr)}
@@ -1495,7 +1499,7 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 .nav-theme-btn{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;padding:9px 15px;border:1px solid var(--line-2);border-radius:100px;color:var(--dim);transition:all .22s var(--ease)}
 .nav-theme-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .nav-theme-btn[aria-pressed="true"]{background:var(--txt);color:#0d0d10;border-color:var(--txt)}
-@media (max-width:860px){
+@media (max-width:1000px){
   .nav-theme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
   .nav-theme-lab{flex:0 0 100%;margin-bottom:2px}
   .nav.is-open{overflow-y:auto}
@@ -1698,7 +1702,7 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 :where(html:not([data-theme="dark"])) .avail-picked.is-on{border-color:rgba(201,48,15,.35);background:rgba(201,48,15,.07);color:#33333b}
 /* ==== SHARED — full-screen mobile menu sits outside the header filter
    backdrop-filter containing block (2026-11-27) ==== */
-@media (max-width:860px){.nav{background:#0d0d10}}
+@media (max-width:1000px){.nav{background:#0d0d10}}
 /* ==== SHARED — lightbox and plan zoom stay dark in both skins ==== */
 .galbox,.fpzoom{--txt:#f3f2ef;--dim:#c4c4cd;--dim-2:#a9a9b5;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.2)}
 :where(html:not([data-theme="dark"])) .drawer-close{color:#f3f2ef;background:rgba(8,8,10,.62)}
@@ -2331,7 +2335,7 @@ html[data-theme="dark"] .am-role{color:var(--accent)}
 /* mobile menu: the header "rental" button is hidden below 1180px,
    so the menu carries its own link (shown only when the menu is the overlay) */
 .nav .nav-rental{display:none}
-@media (max-width:860px){
+@media (max-width:1000px){
   .nav .nav-rental{display:inline-flex;align-items:center;margin-top:10px;padding:12px 22px;font-size:17px;
     border:1px solid var(--accent);border-radius:999px;color:var(--accent)}
 }
@@ -2380,7 +2384,7 @@ section[id]{scroll-margin-top:80px}
 @media (max-width:1180px){
   .header-est{display:none}
 }
-@media (max-width:860px){
+@media (max-width:1000px){
   .nav .nav-estimate{display:inline-flex;align-items:center;margin-top:10px;padding:12px 22px;font-size:17px;border:1px solid var(--line-2);border-radius:999px;color:var(--txt)}
   /* the menu got one more item: when it is taller than the screen, start it at the top
      instead of centring it (centring pushed the first link under the header) */
