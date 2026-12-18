@@ -10,9 +10,9 @@ const FAQ_ITEMS = [
   {
     q: { ja: "ドリンク代はかかりますか？", ko: "드링크비가 있나요?", en: "Is there a drink fee?" },
     a: {
-      ja: "入場時に、チケット代とは別に1ドリンク代 ¥600 が必要です。",
-      ko: "입장할 때 티켓 값과는 별도로 1드링크비 ¥600이 필요합니다.",
-      en: "A ¥600 one-drink fee is required at entry, separate from the ticket price."
+      ja: "入場時に、チケット代とは別に1ドリンク代 ¥600（現金のみ）が必要です。",
+      ko: "입장할 때 티켓 값과는 별도로 1드링크비 ¥600(현금만 가능)이 필요합니다.",
+      en: "A ¥600 one-drink fee (cash only) is required at entry, separate from the ticket price."
     }
   },
   {
@@ -354,6 +354,12 @@ function bindAvail() {
 }
 
 function renderHallExtras() {
+  const _l = typeof lang === "string" ? lang : "ja";
+  document.querySelectorAll("[data-inc]").forEach((el) => {
+    const amt = el.getAttribute("data-inc");
+    if (!amt) return;
+    el.textContent = _l === "ko" ? `(세금 포함 ¥${amt})` : _l === "en" ? `(¥${amt} incl. tax)` : `（税込 ¥${amt}）`;
+  });
   renderFaq();
   renderAvail();
 }

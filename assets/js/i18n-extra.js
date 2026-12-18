@@ -22,8 +22,9 @@ Object.assign(T.ja, {
 
   "nav.hall": "ホール",
   "nav.archive": "アーカイブ",
-  "nav.stand": "祝花・差し入れ",
   "nav.contact": "お問い合わせ",
+  "nav.stand": "祝花・差し入れ",
+  "nav.estimate": "見積書作成",
   "nav.rentalCta": "レンタル相談",
 
   "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY ・ OSAKA / SHINSAIBASHI",
@@ -109,8 +110,9 @@ Object.assign(T.ko, {
 
   "nav.hall": "홀",
   "nav.archive": "아카이브",
-  "nav.stand": "축하 화환·음식·선물",
   "nav.contact": "문의",
+  "nav.stand": "축하 화환·선물",
+  "nav.estimate": "견적서 작성",
   "nav.rentalCta": "대관 상담",
 
   "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY ・ OSAKA / SHINSAIBASHI",
@@ -196,8 +198,9 @@ Object.assign(T.en, {
 
   "nav.hall": "Hall",
   "nav.archive": "Archive",
-  "nav.stand": "Flowers & gifts",
   "nav.contact": "Contact",
+  "nav.stand": "Flowers & Gifts",
+  "nav.estimate": "Quote",
   "nav.rentalCta": "Rental",
 
   "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY ・ OSAKA / SHINSAIBASHI",
@@ -270,7 +273,7 @@ Object.assign(T.en, {
    ============================================================ */
 
 Object.assign(T.ja, {
-  "drink.notice": "入場時、別途1ドリンク代 ¥600 が必要です",
+  "drink.notice": "入場時、別途1ドリンク代 ¥600（現金のみ）が必要です ・ 会場内コインロッカーなし",
   "drink.more": "くわしく",
 
   "faq.eyebrow": "FAQ",
@@ -397,7 +400,7 @@ Object.assign(T.ja, {
   "access.nm2": "千年町筋へ入って約70m",
   "access.nm3": "美松ビルに到着。会場は地下1階です",
   "access.b1Title": "会場はビルの地下1階",
-  "access.b1": "美松ビルの地下1階が会場です。建物の入口から地下へお進みください。車椅子・ベビーカーのご利用や、お足元に不安がある場合は、事前にお問い合わせください。",
+  "access.b1": "美松ビルの地下1階が会場です。地下へはエレベーターをご利用いただけます（機材・荷物の搬入にも対応）。車椅子・ベビーカーのご利用や、お足元に不安がある場合は、事前にお問い合わせください。",
 
   "form.sending": "送信中…",
   "form.sentTab": "送信しました。確認ページが別タブで開きます。うまく開かない場合は、メールでお送りください。",
@@ -408,7 +411,7 @@ Object.assign(T.ja, {
 });
 
 Object.assign(T.ko, {
-  "drink.notice": "입장 시 별도 1드링크비 ¥600이 필요합니다",
+  "drink.notice": "입장 시 별도 1드링크비 ¥600(현금만 가능)이 필요합니다 · 공연장 내 코인로커 없음",
   "drink.more": "자세히",
 
   "faq.eyebrow": "FAQ",
@@ -535,7 +538,7 @@ Object.assign(T.ko, {
   "access.nm2": "지토세마치스지로 들어가 약 70m",
   "access.nm3": "미마츠빌딩 도착 (공연장은 지하 1층)",
   "access.b1Title": "공연장은 빌딩 지하 1층",
-  "access.b1": "미마츠빌딩 지하 1층이 공연장입니다. 건물 입구에서 지하로 내려오세요. 휠체어·유모차를 이용하시거나 계단 이용이 불편하신 경우에는 미리 문의해 주세요.",
+  "access.b1": "미마츠빌딩 지하 1층이 공연장입니다. 지하로 내려오실 때 엘리베이터를 이용하실 수 있습니다(장비·짐 반입 가능). 휠체어·유모차를 이용하시거나 이동에 도움이 필요하신 경우 미리 문의해 주세요.",
 
   "form.sending": "보내는 중…",
   "form.sentTab": "보냈습니다. 확인 페이지가 새 탭에서 열립니다. 열리지 않으면 메일로 보내 주세요.",
@@ -546,7 +549,7 @@ Object.assign(T.ko, {
 });
 
 Object.assign(T.en, {
-  "drink.notice": "A separate ¥600 one-drink fee is required at entry",
+  "drink.notice": "A separate ¥600 one-drink fee (cash only) is required at entry · No coin lockers inside",
   "drink.more": "Details",
 
   "faq.eyebrow": "FAQ",
@@ -673,7 +676,7 @@ Object.assign(T.en, {
   "access.nm2": "Turn into Chitose-machi-suji and walk about 70 m",
   "access.nm3": "Arrive at the Mimatsu Building (hall on B1)",
   "access.b1Title": "The hall is on basement level 1",
-  "access.b1": "PLUSWIN HALL OSAKA is on B1 of the Mimatsu Building; head downstairs from the building entrance. If you use a wheelchair or a stroller, or are unsure about the stairs, please contact us in advance.",
+  "access.b1": "PLUSWIN HALL OSAKA is on B1 of the Mimatsu Building, accessible by elevator (also available for equipment load-in). If you use a wheelchair or stroller, or need any assistance, please contact us in advance.",
 
   "form.sending": "Sending…",
   "form.sentTab": "Sent — the confirmation page opens in a new tab. If it does not open, please send your enquiry by email.",

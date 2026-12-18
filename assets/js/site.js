@@ -1053,9 +1053,11 @@ function setLang(next) {
 }
 
 function initialLang() {
-  const q = new URLSearchParams(window.location.search).get("lang");
-  if (q && LANGS.includes(q.toLowerCase())) {
-    const v = q.toLowerCase();
+  const rawQ = new URLSearchParams(window.location.search).get("lang");
+  const alias = { kr: "ko", jp: "ja" };
+  const q = rawQ ? (alias[rawQ.toLowerCase()] || rawQ.toLowerCase()) : "";
+  if (q && LANGS.includes(q)) {
+    const v = q;
     try {
       localStorage.setItem(LANG_KEY, v);
       localStorage.setItem(LANG_KEY + ".chosen", "1");

@@ -30,7 +30,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261218b">
+<link rel="stylesheet" href="styles.css?v=20261218c">
 <link rel="stylesheet" href="assets/css/estimate.css?v=20261216a">
 </head>
 <body data-page="hall">
@@ -47,7 +47,9 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
       <a href="hall.html" data-i18n="nav.hall" aria-current="page">ホール</a>
       <a href="archive.html" data-i18n="nav.archive">アーカイブ</a>
       <a href="klovers.html" data-i18n="nav.klovers">K-LOVERS FES</a>
+      <a href="stand.html" data-i18n="nav.stand">祝花・差し入れ</a>
       <a href="index.html#contact" data-i18n="nav.contact">お問い合わせ</a>
+      <a class="nav-estimate" href="estimate.html" data-i18n="nav.estimate">見積書作成</a>
       <a class="nav-rental" href="hall.html#rental-form" data-i18n="nav.rentalCta">レンタル相談</a>
     
       <div class="nav-theme" role="group" aria-label="Theme" data-i18n-aria="theme.label">
@@ -67,6 +69,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
         <button type="button" data-theme-btn="light" aria-pressed="true" aria-label="Light" data-i18n-aria="theme.light" title="Light" data-i18n-title="theme.light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg></button>
         <button type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Dark" data-i18n-aria="theme.dark" title="Dark" data-i18n-title="theme.dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.3A8.7 8.7 0 0 1 9.7 3.4a8.7 8.7 0 1 0 10.9 10.9Z"/></svg></button>
       </div>
+      <a class="btn btn-line header-est" href="estimate.html" data-i18n="nav.estimate">見積書作成</a>
       <a class="btn btn-line header-cta" href="hall.html#rental-form" data-i18n="nav.rentalCta">レンタル相談</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu" data-i18n-aria="a11y.menu">
         <span></span><span></span>
@@ -448,7 +451,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
         <div class="access-b1 reveal">
           <p class="ar-k">B1</p>
           <h3 class="ar-t" data-i18n="access.b1Title">会場はビルの地下1階</h3>
-          <p class="ar-note" data-i18n="access.b1">美松ビルの地下1階が会場です。建物の入口から地下へお進みください。車椅子・ベビーカーのご利用や、お足元に不安がある場合は、事前にお問い合わせください。</p>
+          <p class="ar-note" data-i18n="access.b1">美松ビルの地下1階が会場です。地下へはエレベーターをご利用いただけます（機材・荷物の搬入にも対応）。車椅子・ベビーカーのご利用や、お足元に不安がある場合は、事前にお問い合わせください。</p>
         </div>
       </div>
     </div>
@@ -463,7 +466,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
             <p class="eyebrow" data-i18n="rental.rateEyebrow">RATE CARD</p>
             <h2 class="block-title" data-i18n="hall.ratesTitle">レンタル料金表</h2>
           </div>
-          <p class="rates-badge" data-i18n="rental.rateBadge">PLUSWIN HALL OSAKA・税別</p>
+          <p class="rates-badge" data-i18n="rental.rateBadge">PLUSWIN HALL OSAKA・税別（税込併記）</p>
         </div>
 
         <div class="rates-body">
@@ -478,32 +481,33 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
             <tbody>
               <tr>
                 <th scope="rowgroup" rowspan="3" data-i18n="rental.dayWeekday">平日</th>
-                <td>10:00 – 16:00</td><td class="rate-price">¥50,000</td>
+                <td>10:00 – 16:00</td><td class="rate-price">¥50,000<span class="rate-inc" data-inc="55,000">（税込 ¥55,000）</span></td>
               </tr>
-              <tr><td>16:00 – 22:00</td><td class="rate-price">¥110,000</td></tr>
-              <tr><td>10:00 – 22:00</td><td class="rate-price">¥150,000</td></tr>
+              <tr><td>16:00 – 22:00</td><td class="rate-price">¥110,000<span class="rate-inc" data-inc="121,000">（税込 ¥121,000）</span></td></tr>
+              <tr><td>10:00 – 22:00</td><td class="rate-price">¥150,000<span class="rate-inc" data-inc="165,000">（税込 ¥165,000）</span></td></tr>
               <tr>
                 <th scope="rowgroup" rowspan="2" data-i18n="rental.dayWeekend">土日祝</th>
-                <td data-i18n="rental.timeWk6">10:00 – 16:00 または<br><span class="nw">16:00 – 22:00 <span class="rate-note">6時間</span></span></td><td class="rate-price">¥190,000</td>
+                <td data-i18n="rental.timeWk6">10:00 – 16:00 または<br><span class="nw">16:00 – 22:00 <span class="rate-note">6時間</span></span></td><td class="rate-price">¥190,000<span class="rate-inc" data-inc="209,000">（税込 ¥209,000）</span></td>
               </tr>
-              <tr><td data-i18n="rental.timeWk12"><span class="nw">10:00 – 22:00 <span class="rate-note">12時間</span></span></td><td class="rate-price">¥280,000</td></tr>
+              <tr><td data-i18n="rental.timeWk12"><span class="nw">10:00 – 22:00 <span class="rate-note">12時間</span></span></td><td class="rate-price">¥280,000<span class="rate-inc" data-inc="308,000">（税込 ¥308,000）</span></td></tr>
               <tr>
-                <th scope="rowgroup" rowspan="2" class="is-last" data-i18n="rental.dayCommon">共通</th>
-                <td data-i18n="rental.timeExt">延長 <span class="rate-note">1時間</span></td><td class="rate-price">¥25,000</td>
+                <th scope="rowgroup" rowspan="3" class="is-last" data-i18n="rental.dayCommon">共通</th>
+                <td data-i18n="rental.timeExt">延長 <span class="rate-note">1時間</span></td><td class="rate-price">¥25,000<span class="rate-inc" data-inc="27,500">（税込 ¥27,500）</span></td>
               </tr>
-              <tr><td data-i18n="rental.timeOp">音響・照明オペレーター<br>技術費 <span class="rate-note">1公演</span></td><td class="rate-price">¥60,000</td></tr>
+              <tr><td data-i18n="rental.timeOp">音響・照明オペレーター<br>技術費 <span class="rate-note">1公演</span></td><td class="rate-price">¥60,000<span class="rate-inc" data-inc="66,000">（税込 ¥66,000）</span></td></tr>
+              <tr><td data-i18n="rental.timeOpSingle">音響のみ / 照明のみ<br>オペレーター技術費 <span class="rate-note">1公演・各</span></td><td class="rate-price">¥30,000<span class="rate-inc" data-inc="33,000">（税込 ¥33,000）</span></td></tr>
             </tbody>
           </table>
 
           <div class="rates-side">
             <p class="rates-sub" data-i18n="rental.optTitle">オプション</p>
             <ul class="rate-options">
-              <li><span data-i18n="rental.optLed">舞台背面LED</span><b>¥10,000</b></li>
-              <li><span data-i18n="rental.optDrum">ドラムセット</span><b>¥5,000</b></li>
-              <li><span data-i18n="rental.optPiano">ステージピアノ <span class="rate-note">YAMAHA CP4 STAGE</span></span><b>¥5,000</b></li>
-              <li><span data-i18n="rental.optMic">ワイヤレスマイク <span class="rate-note">1本</span></span><b>¥2,700</b></li>
-              <li><span data-i18n="rental.optMgmt">持込みオペレーター管理費 <span class="rate-note">音響・照明 各</span></span><b>¥10,000</b></li>
-              <li><span data-i18n="rental.optTrash">ごみ処理費 <span class="rate-note">ホール処理時</span></span><b>¥1,000</b></li>
+              <li><span data-i18n="rental.optLed">舞台背面LED</span><b>¥10,000<span class="rate-inc" data-inc="11,000">（税込 ¥11,000）</span></b></li>
+              <li><span data-i18n="rental.optDrum">ドラムセット</span><b>¥5,000<span class="rate-inc" data-inc="5,500">（税込 ¥5,500）</span></b></li>
+              <li><span data-i18n="rental.optPiano">ステージピアノ <span class="rate-note">YAMAHA CP4 STAGE</span></span><b>¥5,000<span class="rate-inc" data-inc="5,500">（税込 ¥5,500）</span></b></li>
+              <li><span data-i18n="rental.optMic">ワイヤレスマイク <span class="rate-note">1本</span></span><b>¥2,700<span class="rate-inc" data-inc="2,970">（税込 ¥2,970）</span></b></li>
+              <li><span data-i18n="rental.optMgmt">持込みオペレーター管理費 <span class="rate-note">音響・照明 各</span></span><b>¥10,000<span class="rate-inc" data-inc="11,000">（税込 ¥11,000）</span></b></li>
+              <li><span data-i18n="rental.optTrash">ごみ処理費 <span class="rate-note">ホール処理時</span></span><b>¥1,000<span class="rate-inc" data-inc="1,100">（税込 ¥1,100）</span></b></li>
             </ul>
             <p class="rates-tax" data-i18n="rental.rateTax">表示金額はすべて税別です。オペレーター技術費は、1日2公演または1公演が3時間を超える場合 1.5倍になります。</p>
           </div>
@@ -512,7 +516,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
         <ul class="rate-terms">
           <li data-i18n="rental.term1">使用時間には設営・リハーサル・本番・撤収の時間まで含みます。楽屋の使用可能時間もこれに準じます。</li>
           <li data-i18n="rental.term2">客席の椅子は設置済みの状態です。椅子の数を変更・撤去する場合は、退館時に原状復帰をお願いします。</li>
-          <li data-i18n="rental.term3">ご入場時にはドリンク代（600円）が別途必要です。</li>
+          <li data-i18n="rental.term3">ご入場時にはドリンク代（600円・現金のみ）が別途必要です。</li>
           <li data-i18n="rental.term4">受付・設営などの人員は主催者様でご手配ください。ドリンクスタッフは弊社で担当します。</li>
           <li data-i18n="rental.term5">舞台背面LEDを演出に使う場合は、映像オペレーターを主催者様でご手配ください。</li>
           <li data-i18n="rental.term6">オペレーターはお任せの場合のみ承ります。稽古への参加や凝った演出への対応はできかねます。</li>
@@ -1458,7 +1462,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
           <span class="eq-tab-k">AUDIO</span><span class="eq-tab-l"><span data-i18n="eq.gAudio">音響</span><b data-eq-count>13</b></span>
         </button>
         <button class="eq-tab" type="button" role="tab" id="eqTabLighting" aria-controls="eqPanelLighting" aria-selected="false" tabindex="-1" data-eq-tab="lighting">
-          <span class="eq-tab-k">LIGHTING</span><span class="eq-tab-l"><span data-i18n="eq.gLighting">照明・特殊効果</span><b data-eq-count>12</b></span>
+          <span class="eq-tab-k">LIGHTING</span><span class="eq-tab-l"><span data-i18n="eq.gLighting">照明・特殊効果</span><b data-eq-count>11</b></span>
         </button>
         <button class="eq-tab" type="button" role="tab" id="eqTabVideo" aria-controls="eqPanelVideo" aria-selected="false" tabindex="-1" data-eq-tab="video">
           <span class="eq-tab-k">VIDEO</span><span class="eq-tab-l"><span data-i18n="eq.gVideo">映像・LED</span><b data-eq-count>3</b></span>
@@ -1750,7 +1754,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 
 <!-- ============ PHOTO LIGHTBOX ============ -->
 <div class="galbox" id="galbox" aria-hidden="true">
-  <p class="galbox-count" id="galboxCount">01 / 07</p>
+  <p class="galbox-count" id="galboxCount">01 / 13</p>
   <button class="galbox-btn galbox-close" type="button" data-gal-close aria-label="閉じる" data-i18n-aria="photos.close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
@@ -1772,12 +1776,12 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 
 <script src="assets/js/analytics.js?v=20261201a"></script>
 <script src="assets/js/theme.js?v=20261216b"></script>
-<script src="assets/js/data.js?v=20261218g"></script>
-<script src="assets/js/i18n-extra.js?v=20261216d"></script>
-<script src="assets/js/hall-extras.js?v=20261216d"></script>
+<script src="assets/js/data.js?v=20261218h"></script>
+<script src="assets/js/i18n-extra.js?v=20261218a"></script>
+<script src="assets/js/hall-extras.js?v=20261218a"></script>
 <script src="assets/js/gallery.js?v=20261129a"></script>
 <script src="assets/js/fp-zoom.js?v=20261129a"></script>
-<script src="assets/js/site.js?v=20261218f"></script>
+<script src="assets/js/site.js?v=20261218g"></script>
 <script src="assets/js/fields.js?v=20261216a"></script>
 <script src="assets/js/spotlight.js?v=20261130a"></script>
 </body>
