@@ -1325,6 +1325,23 @@ const PRESS = [
       ko: "E.HYUK × JUNGMO의 EHJM이 2027년 2월 13일(토)·14일(일) PLUSWIN HALL OSAKA에서 발렌타인 공연을 개최합니다. 4인 편성 풀밴드로 선보입니다.",
       en: "E.HYUK × JUNGMO's EHJM bring their Valentine show to PLUSWIN HALL OSAKA on 13–14 February 2027, performed with a four-piece full band."
     }
+  },
+  {
+    id: "hanse-tsunagugu-2026-12-18",
+    date: "2026-12-18",
+    dateLabel: "2026.12.18",
+    source: "ツナググ プレスリリース",
+    url: "https://press.portal-th.com/archives/55475",
+    title: {
+      ja: "HANSE（VICTON）、2027年1月 大阪・宗右衛門町で単独公演 全5公演を開催",
+      ko: "HANSE(VICTON), 2027년 1월 오사카·소에몬초에서 단독 공연 전 5회 개최",
+      en: "HANSE (VICTON) to Hold Five Solo Shows in Osaka in January 2027"
+    },
+    desc: {
+      ja: "VICTON の HANSE が、2027年1月8日・9日・11日・14日・15日に PLUSWIN HALL OSAKA で「2027 HANSE IN JAPAN \"THE LIVE\"」を開催。1月公演は全5公演です。",
+      ko: "VICTON의 HANSE가 2027년 1월 8일·9일·11일·14일·15일 PLUSWIN HALL OSAKA에서 「2027 HANSE IN JAPAN \"THE LIVE\"」를 개최합니다. 1월 공연은 모두 5회입니다.",
+      en: "VICTON's HANSE brings \"2027 HANSE IN JAPAN THE LIVE\" to PLUSWIN HALL OSAKA for five January shows: 8, 9, 11, 14 and 15 January 2027."
+    }
   }
 ];
 
