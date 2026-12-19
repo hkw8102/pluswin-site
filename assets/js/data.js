@@ -255,6 +255,10 @@ const T = {
     "contact.addr": "〒542-0084 大阪市中央区宗右衛門町2-3 美松ビル B1",
     "contact.hallLabel": "PLUSWIN HALL OSAKA",
     "contact.hallAddr": "〒542-0084 大阪市中央区宗右衛門町2-3 美松ビル B1",
+    "press.eyebrow": "MEDIA / PRESS",
+    "press.title": "メディア掲載",
+    "press.desc": "プラスウインの公演や取り組みが、プレスリリース配信サイトなどで紹介された記事です。",
+    "press.read": "記事を読む",
     "footer.tagline": "舞台から、エンターテインメントを動かす。",
     "footer.menuHead": "MENU",
     "footer.contactHead": "CONTACT",
@@ -516,6 +520,10 @@ const T = {
     "contact.addr": "〒542-0084 오사카시 주오구 소에몬초 2-3 미마츠빌딩 B1",
     "contact.hallLabel": "PLUSWIN HALL OSAKA",
     "contact.hallAddr": "〒542-0084 오사카시 주오구 소에몬초 2-3 미마츠빌딩 B1",
+    "press.eyebrow": "MEDIA / PRESS",
+    "press.title": "미디어 게재",
+    "press.desc": "플러스윈의 공연과 활동이 보도자료 배포 사이트 등에 소개된 기사입니다.",
+    "press.read": "기사 보기",
     "footer.tagline": "무대에서, 엔터테인먼트를 움직입니다.",
     "footer.menuHead": "MENU",
     "footer.contactHead": "CONTACT",
@@ -777,6 +785,10 @@ const T = {
     "contact.addr": "B1 Mimatsu Building, 2-3 Soemoncho, Chuo-ku, Osaka 542-0084",
     "contact.hallLabel": "PLUSWIN HALL OSAKA",
     "contact.hallAddr": "B1 Mimatsu Bldg., 2-3 Soemoncho, Chuo-ku, Osaka 542-0084",
+    "press.eyebrow": "MEDIA / PRESS",
+    "press.title": "Press coverage",
+    "press.desc": "Articles featuring PLUSWIN's shows and work on press release and news sites.",
+    "press.read": "Read article",
     "footer.tagline": "We move entertainment from the stage.",
     "footer.menuHead": "MENU",
     "footer.contactHead": "CONTACT",
@@ -1290,6 +1302,30 @@ const PAST = [
   { key: "riri-2025", artist: "RiRi", title: "FANMEETING IN OSAKA READY!", date: "2025.12.27 - 12.28", sort: "2025-12-27", year: "2025", venue: "OSAKA", poster: "assets/img/past/riri-2025.jpg" },
   { key: "3way-2024", artist: "3WAY", title: "F1RST '3WAY PROJECT' in JAPAN", date: "2024.03.23", sort: "2024-03-23", year: "2024", venue: "PLUSWIN HALL MINAMIHORIE", poster: "assets/img/past/3way-2024.jpg" },
   { key: "eastshine-2025", artist: "EASTSHINE", title: "2025 SPECIAL LIVE OSAKA", date: "2025.08.29 - 09.07", sort: "2025-08-29", year: "2025", venue: "PLUSWIN HALL VILLEBOA / MINAMIHORIE", poster: "assets/img/past/eastshine-2025.jpg" },
+];
+
+/* ---------- media / press coverage (home #press) ----------
+   Articles that feature PLUSWIN, listed newest first. The free placement on
+   PRESSNOW asks that the official site introduces the article and links back
+   to it, so each entry keeps the article URL here (shown on the home page). */
+const PRESS = [
+  {
+    id: "ehjm-pressnow-2026-12-19",
+    date: "2026-12-19",
+    dateLabel: "2026.12.19",
+    source: "PRESSNOW プレスリリース",
+    url: "https://pressnow.jp/2026/12/19/pluswin-2/",
+    title: {
+      ja: "EHJM、2027年2月バレンタイン大阪公演開催決定！4人編成フルバンドで贈る『Sweet & Bitter』",
+      ko: "EHJM, 2027년 2월 발렌타인 오사카 공연 개최 결정! 4인 편성 풀밴드가 전하는 『Sweet & Bitter』",
+      en: "EHJM to Bring a Valentine Show to Osaka in February 2027 — 'Sweet & Bitter' with a Four-Piece Full Band"
+    },
+    desc: {
+      ja: "E.HYUK × JUNGMO の EHJM が、2027年2月13日(土)・14日(日)に PLUSWIN HALL OSAKA でバレンタイン公演を開催。4人編成フルバンドでお届けします。",
+      ko: "E.HYUK × JUNGMO의 EHJM이 2027년 2월 13일(토)·14일(일) PLUSWIN HALL OSAKA에서 발렌타인 공연을 개최합니다. 4인 편성 풀밴드로 선보입니다.",
+      en: "E.HYUK × JUNGMO's EHJM bring their Valentine show to PLUSWIN HALL OSAKA on 13–14 February 2027, performed with a four-piece full band."
+    }
+  }
 ];
 
 const GUIDES = [

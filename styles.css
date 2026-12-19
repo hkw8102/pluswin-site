@@ -2394,3 +2394,23 @@ section[id]{scroll-margin-top:80px}
 .rate-options li b{text-align:right;line-height:1.25}
 :where(html:not([data-theme="dark"])) .header-est{color:#4a4a55;border-color:rgba(23,23,28,.22)}
 :where(html:not([data-theme="dark"])) .header-est:hover{color:var(--accent);border-color:var(--accent)}
+/* ============================================================
+   2026-12-19 media / press coverage (home #press)
+   Lists articles that feature PLUSWIN (PRESSNOW etc.). One
+   .press-item per article; new ones go at the top of PRESS in data.js.
+   ============================================================ */
+.press-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.press-item{display:flex;min-width:0}
+.press-link{display:flex;flex-direction:column;gap:12px;width:100%;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:3px;background:var(--card);transition:border-color .3s var(--ease),background .3s,transform .3s var(--ease)}
+.press-link:hover{border-color:var(--line-2);background:var(--card-2);transform:translateY(-3px)}
+.press-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.press-source{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.3;color:var(--accent-ink);border:1px solid currentColor;padding:4px 10px;border-radius:100px;white-space:nowrap}
+.press-date{font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.04em}
+.press-title{font-size:clamp(16px,1.7vw,19px);font-weight:800;letter-spacing:-.01em;line-height:1.5;color:var(--txt);word-break:keep-all;overflow-wrap:anywhere;transition:color .25s var(--ease)}
+.press-desc{font-size:13px;line-height:1.85;color:var(--dim);text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.press-more{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;color:var(--txt)}
+.press-more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.press-link:hover .press-title{color:var(--accent-ink)}
+.press-link:hover .press-more svg{transform:translateX(3px)}
+.press-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:600px){.press-list{grid-template-columns:1fr}}

@@ -338,6 +338,24 @@ function renderPillars() {
     </article>`).join("");
 }
 
+/* ---------- media / press coverage (home #press, data from PRESS) ---------- */
+function renderPress() {
+  const wrap = $("#pressList");
+  if (!wrap || typeof PRESS === "undefined") return;
+  wrap.innerHTML = PRESS.map((p) => `
+    <li class="press-item">
+      <a class="press-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-ga="press_click">
+        <span class="press-meta">
+          <span class="press-source">${esc(p.source)}</span>
+          <time class="press-date" datetime="${esc(p.date)}">${esc(p.dateLabel)}</time>
+        </span>
+        <strong class="press-title">${esc(p.title[lang] || p.title.ja)}</strong>
+        <span class="press-desc">${esc(p.desc[lang] || p.desc.ja)}</span>
+        <span class="press-more">${esc(t("press.read"))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </li>`).join("");
+}
+
 /* ---------- artists (under the pillars) ---------- */
 const IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg>';
 const igLink = (a, cls) => a.instagram ? `<a class="${cls}" href="${esc(a.instagram)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} Instagram">${IG_SVG}<span>Instagram</span></a>` : "";
@@ -1022,6 +1040,7 @@ function renderPage() {
   renderArchiveStrip();
   renderShowCount();
   renderPillars();
+  renderPress();
   renderArtists();
   renderNextChip();
   renderStandRules();
