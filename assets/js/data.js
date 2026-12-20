@@ -2054,7 +2054,7 @@ const ARCHIVE_PRESS = [
     date: "2026-09-08",
     dateLabel: "2026.09.08",
     source: "韓ペン（Kanpen）",
-    url: "http://kanpen.asia/archives/107206",
+    url: "https://kanpen.asia/archives/107206",
     title: {
       ja: "【KO TAEWOON】VANNERのメインボーカル・TAEHWANとして活躍したKO TAEWOON、日本初の単独ファンミーティング開催決定！秋を彩る特別な時間に期待!!",
       ko: "【KO TAEWOON】VANNER 메인보컬 TAEHWAN으로 활약한 KO TAEWOON, 일본 첫 단독 팬미팅 개최 결정! 가을을 물들일 특별한 시간에 기대!!",
@@ -2262,7 +2262,7 @@ const ARCHIVE_PRESS = [
     date: "2026-06-10",
     dateLabel: "2026.06.10",
     source: "韓ペン（Kanpen）",
-    url: "http://kanpen.asia/archives/104045",
+    url: "https://kanpen.asia/archives/104045",
     title: {
       ja: "【チョ・ビョンギュ】 7月18＆19日開催！ 日本ファンミーティング『Welcome to CAFE BK』のチケット発売日が決定！6月14日(日)正午よりスタート！『SKYキャッスル』『悪霊狩猟団：カウンターズ』で人気を集める実力派俳優！",
       ko: "【조병규】 7월 18·19일 개최! 일본 팬미팅 『Welcome to CAFE BK』 티켓 판매일 결정! 6월 14일(일) 정오부터 시작!",
@@ -2548,7 +2548,7 @@ const ARCHIVE_PRESS = [
     date: "2026-02-24",
     dateLabel: "2026.02.24",
     source: "韓ペン（Kanpen）",
-    url: "http://kanpen.asia/archives/100219",
+    url: "https://kanpen.asia/archives/100219",
     title: {
       ja: "【チャン・デヒョン】B.A.P出身 デヒョン 「 2026 JUNG DAE HYUN FANMEETING IN JAPAN “BLOOMING”」 東京・大阪にて3月に開催決定！ファン待望の日本公演に期待が高まる！",
       ko: "【정대현】B.A.P 출신 대현 「2026 JUNG DAE HYUN FANMEETING IN JAPAN “BLOOMING”」 도쿄·오사카에서 3월 개최 결정! 팬들이 기다리던 일본 공연에 기대가 높아진다!",
