@@ -380,7 +380,7 @@ function renderPress() {
     <section class="press-group" id="press-${pressSlug(g.name)}" data-artist="${esc(g.name)}">
       <div class="press-group-head">
         <h3 class="press-group-name">${esc(g.name)}</h3>
-        <span class="press-group-count">${esc(t("press.count").replace("{n}", g.items.length))}</span>
+        <span class="press-group-count">${esc(t(g.items.length === 1 ? "press.countOne" : "press.count").replace("{n}", g.items.length))}</span>
       </div>
       <ul class="press-list">${g.items.map(card).join("")}</ul>
     </section>`).join("");
