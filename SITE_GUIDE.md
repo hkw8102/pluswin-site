@@ -174,7 +174,7 @@
 4. `<meta name="robots" content="noindex">` 제거, `robots.txt`·`sitemap.xml` 생성, Google Search Console 등록
 5. 홀 자료 PDF 안의 사이트 주소 확인
 
-2026-12-16 실행 결과: 대표 주소는 `https://www.pluswin.net/`(apex는 www로 넘어감). canonical·og:url·og:image 모두 www 기준. `robots.txt`·`sitemap.xml`(6쪽) 추가. 옛 Wix 주소 넘김 페이지: `about`·`cd`·`go-to-artist`·`koreankitchen-klovers` → `/`, `osaka`·`studio` → `/hall.html`, `contact` → `/#contact` (각 noindex). 그 밖의 없는 주소는 `404.html`이 첫 화면으로 보냄. 넘김 페이지는 sitemap에 넣지 말 것. Search Console 등록은 아직(사용자 몫).
+2026-12-16 실행 결과: 대표 주소는 `https://www.pluswin.net/`(apex는 www로 넘어감). canonical·og:url·og:image 모두 www 기준. `robots.txt`·`sitemap.xml`(6쪽) 추가. 옛 Wix 주소 넘김 페이지: `about`·`cd`·`go-to-artist`·`koreankitchen-klovers` → `/`, `osaka`·`studio` → `/hall.html`, `contact` → `/#contact` (각 noindex). 그 밖의 없는 주소는 `404.html`이 첫 화면으로 보냄. 넘김 페이지는 sitemap에 넣지 말 것. Google Search Console: www.pluswin.net·pluswin-hall.com 모두 2026-12-16 등록·소유 확인 완료, sitemap.xml 제출 완료(www 기준 6쪽 인식).
 
 ---
 
