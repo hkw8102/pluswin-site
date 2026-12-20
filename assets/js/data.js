@@ -256,9 +256,11 @@ const T = {
     "contact.hallLabel": "PLUSWIN HALL OSAKA",
     "contact.hallAddr": "〒542-0084 大阪市中央区宗右衛門町2-3 美松ビル B1",
     "press.eyebrow": "MEDIA / PRESS",
-    "press.title": "メディア掲載",
-    "press.desc": "プラスウインの公演や取り組みが、プレスリリース配信サイトなどで紹介された記事です。",
+    "press.title": "アーティスト別リリース",
+    "press.desc": "プラスウインのアーティストごとに、プレスリリース配信サイト・メディア・公演情報サイトで紹介された記事をまとめています。",
     "press.read": "記事を読む",
+    "press.navLabel": "ARTISTS",
+    "press.count": "{n} 件のリリース",
     "footer.tagline": "舞台から、エンターテインメントを動かす。",
     "footer.menuHead": "MENU",
     "footer.contactHead": "CONTACT",
@@ -521,9 +523,11 @@ const T = {
     "contact.hallLabel": "PLUSWIN HALL OSAKA",
     "contact.hallAddr": "〒542-0084 오사카시 주오구 소에몬초 2-3 미마츠빌딩 B1",
     "press.eyebrow": "MEDIA / PRESS",
-    "press.title": "미디어 게재",
-    "press.desc": "플러스윈의 공연과 활동이 보도자료 배포 사이트 등에 소개된 기사입니다.",
+    "press.title": "아티스트별 릴리즈",
+    "press.desc": "플러스윈 아티스트별로 보도자료 배포 사이트·미디어·공연 정보 사이트에 소개된 기사를 모았습니다.",
     "press.read": "기사 보기",
+    "press.navLabel": "아티스트",
+    "press.count": "{n}건 릴리즈",
     "footer.tagline": "무대에서, 엔터테인먼트를 움직입니다.",
     "footer.menuHead": "MENU",
     "footer.contactHead": "CONTACT",
@@ -786,9 +790,11 @@ const T = {
     "contact.hallLabel": "PLUSWIN HALL OSAKA",
     "contact.hallAddr": "B1 Mimatsu Bldg., 2-3 Soemoncho, Chuo-ku, Osaka 542-0084",
     "press.eyebrow": "MEDIA / PRESS",
-    "press.title": "Press coverage",
-    "press.desc": "Articles featuring PLUSWIN's shows and work on press release and news sites.",
+    "press.title": "Artist releases",
+    "press.desc": "Press releases, media articles and event-guide listings for each PLUSWIN artist.",
     "press.read": "Read article",
+    "press.navLabel": "ARTISTS",
+    "press.count": "{n} releases",
     "footer.tagline": "We move entertainment from the stage.",
     "footer.menuHead": "MENU",
     "footer.contactHead": "CONTACT",
@@ -1305,12 +1311,17 @@ const PAST = [
 ];
 
 /* ---------- media / press coverage (home #press) ----------
-   Articles that feature PLUSWIN, listed newest first. The free placement on
-   PRESSNOW asks that the official site introduces the article and links back
-   to it, so each entry keeps the article URL here (shown on the home page). */
+   Articles that feature PLUSWIN, grouped by artist on the home page.
+   PRESSNOW and ツナググ ask that the official site introduces the article
+   and links back to it, so those URLs must stay in this list.
+   The home page shows artists in the order of PRESS_ARTISTS (below). */
+const PRESS_ARTISTS = ["EHJM", "HANSE", "KEN", "HYUK", "DAEHAN", "ERU", "JINHO", "FRAME THE X"];
+
 const PRESS = [
+  /* ---------- EHJM ---------- */
   {
     id: "ehjm-pressnow-2026-12-19",
+    artist: "EHJM",
     date: "2026-12-19",
     dateLabel: "2026.12.19",
     source: "PRESSNOW プレスリリース",
@@ -1327,7 +1338,64 @@ const PRESS = [
     }
   },
   {
+    id: "ehjm-korepo-2026-12-19",
+    artist: "EHJM",
+    date: "2026-12-19",
+    dateLabel: "2026.12.19",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1743948",
+    title: {
+      ja: "EHJM（E.HYUK × JUNGMO）2027年2月13日・14日 大阪公演『2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜』開催決定",
+      ko: "EHJM(E.HYUK × JUNGMO) 2027년 2월 13일·14일 오사카 공연 『2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜』 개최 결정",
+      en: "EHJM (E.HYUK × JUNGMO) to Play Osaka on 13–14 February 2027 — '2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜'"
+    },
+    desc: {
+      ja: "K-POP・韓国エンタメニュースのKorepoに、プラスウイン主催のバレンタイン公演の記事が掲載。4人編成フルバンドでお届けします。",
+      ko: "K-POP·한국 엔터테인먼트 뉴스 사이트 Korepo에 플러스윈 주최 발렌타인 공연 기사가 게재되었습니다. 4인 편성 풀밴드로 선보입니다.",
+      en: "Korean entertainment news site Korepo covered PLUSWIN's Valentine show, performed with a four-piece full band."
+    }
+  },
+  {
+    id: "ehjm-prerele-2026-12-18",
+    artist: "EHJM",
+    date: "2026-12-18",
+    dateLabel: "2026.12.18",
+    source: "ぷれりり プレスリリース",
+    url: "https://www.prerele.com/releases/detail/55797",
+    title: {
+      ja: "E.HYUK × JUNGMO「EHJM」、2027年2月バレンタイン大阪公演開催決定！4人編成フルバンドで贈る『2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜』",
+      ko: "E.HYUK × JUNGMO 「EHJM」, 2027년 2월 발렌타인 오사카 공연 개최 결정! 4인 편성 풀밴드가 전하는 『2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜』",
+      en: "E.HYUK × JUNGMO's EHJM Announce a Valentine Show in Osaka for February 2027 with a Four-Piece Full Band"
+    },
+    desc: {
+      ja: "無料プレスリリース配信サイト「ぷれりり」に、プラスウイン株式会社のリリースとして掲載。チケットは12月21日18時より先着販売。",
+      ko: "무료 보도자료 배포 사이트 「ぷれりり」에 플러스윈 주식회사의 릴리스로 게재. 티켓은 12월 21일 18시부터 선착순 판매.",
+      en: "Posted on free press-release site Prerele as a PLUSWIN release. Tickets go on sale first-come from 18:00 on 21 December."
+    }
+  },
+  {
+    id: "ehjm-zero-press-2026-12-19",
+    artist: "EHJM",
+    date: "2026-12-19",
+    dateLabel: "2026.12.19",
+    source: "Zero Press",
+    url: "https://zero-press.net/p/pressnow-15968",
+    title: {
+      ja: "EHJM、2027年2月バレンタイン大阪公演開催決定！4人編成フルバンドで贈る『Sweet & Bitter』",
+      ko: "EHJM, 2027년 2월 발렌타인 오사카 공연 개최 결정! 4인 편성 풀밴드가 전하는 『Sweet & Bitter』",
+      en: "EHJM to Bring a Valentine Show to Osaka in February 2027 — 'Sweet & Bitter' with a Four-Piece Full Band"
+    },
+    desc: {
+      ja: "無料プレスリリース配信サイト「Zero Press」に、PRESSNOW掲載リリースの転載として掲載。",
+      ko: "무료 보도자료 배포 사이트 「Zero Press」에 PRESSNOW 게재 릴리스 전재로 소개되었습니다.",
+      en: "Free press-release site Zero Press republished the PRESSNOW release."
+    }
+  },
+
+  /* ---------- HANSE ---------- */
+  {
     id: "hanse-tsunagugu-2026-12-18",
+    artist: "HANSE",
     date: "2026-12-18",
     dateLabel: "2026.12.18",
     source: "ツナググ プレスリリース",
@@ -1341,6 +1409,504 @@ const PRESS = [
       ja: "VICTON の HANSE が、2027年1月8日・9日・11日・14日・15日に PLUSWIN HALL OSAKA で「2027 HANSE IN JAPAN \"THE LIVE\"」を開催。1月公演は全5公演です。",
       ko: "VICTON의 HANSE가 2027년 1월 8일·9일·11일·14일·15일 PLUSWIN HALL OSAKA에서 「2027 HANSE IN JAPAN \"THE LIVE\"」를 개최합니다. 1월 공연은 모두 5회입니다.",
       en: "VICTON's HANSE brings \"2027 HANSE IN JAPAN THE LIVE\" to PLUSWIN HALL OSAKA for five January shows: 8, 9, 11, 14 and 15 January 2027."
+    }
+  },
+  {
+    id: "hanse-poda-2027",
+    artist: "HANSE",
+    date: "",
+    dateLabel: "",
+    source: "PODA",
+    url: "https://dareae.info/event/2027-hanse-in-japan-the-live-2/",
+    title: {
+      ja: "2027 HANSE IN JAPAN THE LIVE — 日程・チケット情報",
+      ko: "2027 HANSE IN JAPAN THE LIVE — 일정·티켓 정보",
+      en: "2027 HANSE IN JAPAN THE LIVE — Dates and Tickets"
+    },
+    desc: {
+      ja: "公演情報サイトPODAに、2027年1月8日〜15日（全5公演）と2月23日〜27日のPLUSWIN HALL OSAKA公演を掲載。",
+      ko: "공연 정보 사이트 PODA에 2027년 1월 8일~15일(총 5회)과 2월 23일~27일 PLUSWIN HALL OSAKA 공연이 게재되어 있습니다.",
+      en: "Event guide PODA lists the PLUSWIN HALL OSAKA shows: five dates in January 2027 (8–15) and four in February (23–27)."
+    }
+  },
+  {
+    id: "hanse-asianhana-2026-11-09",
+    artist: "HANSE",
+    date: "2026-11-09",
+    dateLabel: "2026.11.09",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/257406",
+    title: {
+      ja: "VICTON出身のHANSE（ハンセ）、11月・12月に大阪で単独ライブ開催決定！",
+      ko: "VICTON 출신 HANSE(한세), 11월·12월 오사카 단독 라이브 개최 결정!",
+      en: "HANSE (ex-VICTON) to Hold Solo Lives in Osaka in November and December"
+    },
+    desc: {
+      ja: "「HANSE JAPAN LIVE 2026 - Shine Forever」を11月24日〜26日、12月7日〜9日にPLUSWIN HALL OSAKAで開催。",
+      ko: "「HANSE JAPAN LIVE 2026 - Shine Forever」를 11월 24일~26일, 12월 7일~9일 PLUSWIN HALL OSAKA에서 개최.",
+      en: "'HANSE JAPAN LIVE 2026 - Shine Forever' runs at PLUSWIN HALL OSAKA on 24–26 November and 7–9 December."
+    }
+  },
+
+  /* ---------- KEN ---------- */
+  {
+    id: "ken-prerele-2026-12-11",
+    artist: "KEN",
+    date: "2026-12-11",
+    dateLabel: "2026.12.11",
+    source: "ぷれりり プレスリリース",
+    url: "https://www.prerele.com/releases/detail/55518",
+    title: {
+      ja: "VIXX KEN、大阪4公演が大盛況のうちに終了！新アルバムを引っ提げ、いよいよ12月19日・20日東京公演へ！",
+      ko: "VIXX KEN, 오사카 4공연 대성황 속 종료! 새 앨범을 들고 12월 19일·20일 도쿄 공연으로!",
+      en: "VIXX's KEN Wraps Four Hit Osaka Shows — Tokyo Dates Next on 19–20 December"
+    },
+    desc: {
+      ja: "無料プレスリリース配信サイト「ぷれりり」に、プラスウイン株式会社のリリースとして掲載。",
+      ko: "무료 보도자료 배포 사이트 「ぷれりり」에 플러스윈 주식회사의 릴리스로 게재.",
+      en: "Posted on free press-release site Prerele as a PLUSWIN release."
+    }
+  },
+  {
+    id: "ken-korepo-2026-12-13",
+    artist: "KEN",
+    date: "2026-12-13",
+    dateLabel: "2026.12.13",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1741947",
+    title: {
+      ja: "「VIXX」KEN、大阪4公演が大盛況！いよいよ12月19日・20日東京公演開催！",
+      ko: "「VIXX」KEN, 오사카 4공연 대성황! 12월 19일·20일 도쿄 공연 개최!",
+      en: "VIXX's KEN Sells Out Four Osaka Shows — Tokyo Dates Set for 19–20 December"
+    },
+    desc: {
+      ja: "K-POP・韓国エンタメニュースのKorepoに、PLUSWIN HALL OSAKAでの大阪公演と東京公演の記事が掲載。",
+      ko: "K-POP·한국 엔터테인먼트 뉴스 Korepo에 PLUSWIN HALL OSAKA 오사카 공연과 도쿄 공연 기사가 게재.",
+      en: "Korepo covered the Osaka run at PLUSWIN HALL OSAKA and the upcoming Tokyo shows."
+    }
+  },
+  {
+    id: "ken-asianhana-2026-12-12",
+    artist: "KEN",
+    date: "2026-12-12",
+    dateLabel: "2026.12.12",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/262983",
+    title: {
+      ja: "VIXX KEN、大阪4公演が大盛況のうちに終了！新アルバムを引っ提げ、いよいよ12月19日・20日東京公演へ！",
+      ko: "VIXX KEN, 오사카 4공연 대성황 속 종료! 새 앨범을 들고 12월 19일·20일 도쿄 공연으로!",
+      en: "VIXX's KEN Wraps Four Hit Osaka Shows — Tokyo Dates Next on 19–20 December"
+    },
+    desc: {
+      ja: "アジアンエンタメ情報サイト「アジアンハナ」に、大阪4公演の終了と東京公演の案内が掲載。",
+      ko: "아시안 엔터테인먼트 정보 사이트 「アジアンハナ」에 오사카 4공연 종료와 도쿄 공연 안내가 게재.",
+      en: "Asian entertainment site Asian Hana covered the Osaka shows and the Tokyo dates."
+    }
+  },
+  {
+    id: "ken-mainichikpop-2026-12-01",
+    artist: "KEN",
+    date: "2026-12-01",
+    dateLabel: "2026.12.01",
+    source: "まいにちKポ",
+    url: "https://www.mainichikpop.com/news/ken%e3%80%8112%e6%9c%885%e6%97%a5%e3%83%bb6%e6%97%a5%e3%81%ab%e5%a4%a7%e9%98%aa%e3%80%8119%e6%97%a5%e3%83%bb20%e6%97%a5%e3%81%ab%e6%9d%b1%e4%ba%ac%e3%81%a7%e3%83%95%e3%82%a1%e3%83%b3%e3%82%a4%e3%83%99/",
+    title: {
+      ja: "KEN、12月5日・6日に大阪、19日・20日に東京でファンイベント開催！",
+      ko: "KEN, 12월 5일·6일 오사카, 19일·20일 도쿄에서 팬 이벤트 개최!",
+      en: "KEN to Hold Fan Events in Osaka on 5–6 December and Tokyo on 19–20 December"
+    },
+    desc: {
+      ja: "K-POP情報サイト「まいにちKポ」に「2026 KEN MEET & GREET IN JAPAN」の開催案内が掲載。",
+      ko: "K-POP 정보 사이트 「まいにちKポ」에 「2026 KEN MEET & GREET IN JAPAN」 개최 안내가 게재.",
+      en: "K-POP news site Mainichi K-Pop introduced '2026 KEN MEET & GREET IN JAPAN'."
+    }
+  },
+  {
+    id: "ken-kanpen",
+    artist: "KEN",
+    date: "",
+    dateLabel: "",
+    source: "韓ペン（Kanpen）",
+    url: "https://kanpen.asia/archives/110840",
+    title: {
+      ja: "【KEN（VIXX）】大阪4公演が大盛況！いよいよ12月19日・20日東京公演開催",
+      ko: "【KEN(VIXX)】오사카 4공연 대성황! 12월 19일·20일 도쿄 공연 개최",
+      en: "KEN (VIXX): Four Hit Osaka Shows — Tokyo Dates on 19–20 December"
+    },
+    desc: {
+      ja: "韓流メディア「韓ペン」に、大阪公演のレポートと東京公演の案内が掲載。",
+      ko: "한류 미디어 「韓ペン」에 오사카 공연 리포트와 도쿄 공연 안내가 게재.",
+      en: "Hallyu media Kanpen published a recap of the Osaka shows and details for Tokyo."
+    }
+  },
+  {
+    id: "ken-poda-2026",
+    artist: "KEN",
+    date: "",
+    dateLabel: "",
+    source: "PODA",
+    url: "https://dareae.info/event/2026-ken-meetgreet-in-japan/",
+    title: {
+      ja: "2026 KEN MEET&GREET IN JAPAN — 日程・チケット情報",
+      ko: "2026 KEN MEET&GREET IN JAPAN — 일정·티켓 정보",
+      en: "2026 KEN MEET&GREET IN JAPAN — Dates and Tickets"
+    },
+    desc: {
+      ja: "公演情報サイトPODAに、大阪（12月5日・6日）と東京（12月19日・20日）の全4公演を掲載。",
+      ko: "공연 정보 사이트 PODA에 오사카(12월 5일·6일)와 도쿄(12월 19일·20일) 전 4공연이 게재.",
+      en: "Event guide PODA lists all four shows: Osaka on 5–6 December and Tokyo on 19–20 December."
+    }
+  },
+
+  /* ---------- HYUK ---------- */
+  {
+    id: "hyuk-korepo-2026-11-11",
+    artist: "HYUK",
+    date: "2026-11-11",
+    dateLabel: "2026.11.11",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1730495",
+    title: {
+      ja: "VIXX HYUK（ヒョク）、12月26日・27日に大阪でクリスマスファンミーティング開催決定！",
+      ko: "VIXX HYUK(혁), 12월 26일·27일 오사카에서 크리스마스 팬미팅 개최 결정!",
+      en: "VIXX's HYUK to Hold a Christmas Fan Meeting in Osaka on 26–27 December"
+    },
+    desc: {
+      ja: "K-POP・韓国エンタメニュースのKorepoに「2026 HYUK FANMEETING LAST HOLIDAY X-MAS」の記事が掲載。",
+      ko: "K-POP·한국 엔터테인먼트 뉴스 Korepo에 「2026 HYUK FANMEETING LAST HOLIDAY X-MAS」 기사가 게재.",
+      en: "Korepo covered '2026 HYUK FANMEETING LAST HOLIDAY X-MAS' at PLUSWIN HALL OSAKA."
+    }
+  },
+  {
+    id: "hyuk-asianhana-2026-11-11",
+    artist: "HYUK",
+    date: "2026-11-11",
+    dateLabel: "2026.11.11",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/257790",
+    title: {
+      ja: "VIXX HYUK（ヒョク）、12月26日・27日に大阪でクリスマスファンミーティング開催決定！",
+      ko: "VIXX HYUK(혁), 12월 26일·27일 오사카에서 크리스마스 팬미팅 개최 결정!",
+      en: "VIXX's HYUK to Hold a Christmas Fan Meeting in Osaka on 26–27 December"
+    },
+    desc: {
+      ja: "アジアンエンタメ情報サイト「アジアンハナ」に、日本初の単独ファンミーティング開催決定の記事が掲載。",
+      ko: "아시안 엔터테인먼트 정보 사이트 「アジアンハナ」에 일본 첫 단독 팬미팅 개최 결정 기사가 게재.",
+      en: "Asian entertainment site Asian Hana announced his first solo fan meeting in Japan."
+    }
+  },
+  {
+    id: "hyuk-wowkorea-2026-11-12",
+    artist: "HYUK",
+    date: "2026-11-12",
+    dateLabel: "2026.11.12",
+    source: "Wow!Korea（Infoseek）",
+    url: "https://news.infoseek.co.jp/article/wowkorea_542198/",
+    title: {
+      ja: "「VIXX」HYUK（ヒョク）、12月に大阪で日本初の単独ファンミーティング開催決定！",
+      ko: "「VIXX」HYUK(혁), 12월 오사카에서 일본 첫 단독 팬미팅 개최 결정!",
+      en: "VIXX's HYUK to Hold His First Solo Fan Meeting in Japan in Osaka This December"
+    },
+    desc: {
+      ja: "韓流メディアWow!Koreaの記事をInfoseekニュースで配信。",
+      ko: "한류 미디어 Wow!Korea 기사가 Infoseek 뉴스로 배포되었습니다.",
+      en: "Wow!Korea's report, distributed via Infoseek News."
+    }
+  },
+  {
+    id: "hyuk-poda-2026",
+    artist: "HYUK",
+    date: "",
+    dateLabel: "",
+    source: "PODA",
+    url: "https://dareae.info/event/hyuk-last-holiday-x-mas/",
+    title: {
+      ja: "2026 HYUK FANMEETING [LAST HOLIDAY X-MAS] — 日程・チケット情報",
+      ko: "2026 HYUK FANMEETING [LAST HOLIDAY X-MAS] — 일정·티켓 정보",
+      en: "2026 HYUK FANMEETING [LAST HOLIDAY X-MAS] — Dates and Tickets"
+    },
+    desc: {
+      ja: "公演情報サイトPODAに、12月26日・27日のPLUSWIN HALL OSAKA公演（1部特典会・2部FAN-CON）を掲載。",
+      ko: "공연 정보 사이트 PODA에 12월 26일·27일 PLUSWIN HALL OSAKA 공연(1부 특전회·2부 FAN-CON)이 게재.",
+      en: "Event guide PODA lists the 26–27 December shows at PLUSWIN HALL OSAKA (Part 1 fan event, Part 2 FAN-CON)."
+    }
+  },
+
+  /* ---------- DAEHAN ---------- */
+  {
+    id: "daehan-atpress-2026-03-04",
+    artist: "DAEHAN",
+    date: "2026-03-04",
+    dateLabel: "2026.03.04",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/578034",
+    title: {
+      ja: "韓国出身アーティストDAEHAN、日本活動10周年を迎え 2026年3月4日待望の2nd Single『逢いたい』リリース！",
+      ko: "한국 출신 아티스트 DAEHAN, 일본 활동 10주년을 맞아 2026년 3월 4일 2nd Single 『逢いたい』 발매!",
+      en: "DAEHAN Marks 10 Years in Japan with His Anticipated Second Single 'Aitai' on 4 March 2026"
+    },
+    desc: {
+      ja: "プラスウイン株式会社のプレスリリース。日本活動10周年の節目に、松本一起さん作詞の2nd Singleをリリース。",
+      ko: "플러스윈 주식회사의 보도자료. 일본 활동 10주년을 맞아 마츠모토 잇키 작사곡이 담긴 2nd Single을 발매.",
+      en: "A PLUSWIN press release: for his 10th year in Japan, DAEHAN released a second single written by Ikki Matsumoto."
+    }
+  },
+  {
+    id: "daehan-zaikei-2026-03-04",
+    artist: "DAEHAN",
+    date: "2026-03-04",
+    dateLabel: "2026.03.04",
+    source: "財経新聞 プレスリリース",
+    url: "https://www.zaikei.co.jp/releases/3330481/",
+    title: {
+      ja: "韓国出身アーティストDAEHAN、日本活動10周年を迎え2026年3月4日待望の2nd Single『逢いたい』リリース！",
+      ko: "한국 출신 아티스트 DAEHAN, 일본 활동 10주년을 맞아 2026년 3월 4일 2nd Single 『逢いたい』 발매!",
+      en: "DAEHAN Marks 10 Years in Japan with His Anticipated Second Single 'Aitai' on 4 March 2026"
+    },
+    desc: {
+      ja: "財経新聞のプレスリリース欄に、プラスウイン株式会社のリリースが掲載。",
+      ko: "재경신문 보도자료란에 플러스윈 주식회사의 릴리스가 게재.",
+      en: "PLUSWIN's release carried in the press-release section of Zaikei Shimbun."
+    }
+  },
+  {
+    id: "daehan-3rdnews-2026-03-04",
+    artist: "DAEHAN",
+    date: "2026-03-04",
+    dateLabel: "2026.03.04",
+    source: "サードニュース",
+    url: "https://news.3rd-in.co.jp/article/5f711096-17a1-11f1-8e18-9ca3ba083d71",
+    title: {
+      ja: "韓国アーティストDAEHAN、日本での10周年を祝い新曲リリース",
+      ko: "한국 아티스트 DAEHAN, 일본 10주년 기념해 신곡 발매",
+      en: "Korean Artist DAEHAN Marks 10 Years in Japan with New Single"
+    },
+    desc: {
+      ja: "ニュースサイト「サードニュース」に、2nd Single『逢いたい』のリリースと10周年イベントの記事が掲載。",
+      ko: "뉴스 사이트 「サードニュース」에 2nd Single 『逢いたい』 발매와 10주년 이벤트 기사가 게재.",
+      en: "News site Third News covered the single release and the 10th-anniversary events."
+    }
+  },
+  {
+    id: "daehan-poda-2026-11",
+    artist: "DAEHAN",
+    date: "",
+    dateLabel: "",
+    source: "PODA",
+    url: "https://dareae.info/event/daehan-japan-live-tour-3/",
+    title: {
+      ja: "2026 DAEHAN JAPAN LIVE TOUR（11月17日〜28日）— 日程・チケット情報",
+      ko: "2026 DAEHAN JAPAN LIVE TOUR(11월 17일~28일) — 일정·티켓 정보",
+      en: "2026 DAEHAN JAPAN LIVE TOUR (17–28 November) — Dates and Tickets"
+    },
+    desc: {
+      ja: "公演情報サイトPODAに、PLUSWIN HALL ビレボアで開催された2026年11月のツアーを掲載。",
+      ko: "공연 정보 사이트 PODA에 PLUSWIN HALL 빌레보아에서 열린 2026년 11월 투어가 게재.",
+      en: "Event guide PODA lists the November 2026 tour at PLUSWIN HALL VILLEBOA."
+    }
+  },
+
+  /* ---------- ERU ---------- */
+  {
+    id: "eru-korepo-2026-11-09",
+    artist: "ERU",
+    date: "2026-11-09",
+    dateLabel: "2026.11.09",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1729621",
+    title: {
+      ja: "韓国実力派バラード歌手ERU（イル） 12月に大阪でファンミーティング開催決定！",
+      ko: "한국 실력파 발라드 가수 ERU(이루), 12월 오사카 팬미팅 개최 결정!",
+      en: "Korean Ballad Singer ERU to Hold a Fan Meeting in Osaka in December"
+    },
+    desc: {
+      ja: "K-POP・韓国エンタメニュースのKorepoに、日本初のファンミーティングの記事が掲載。",
+      ko: "K-POP·한국 엔터테인먼트 뉴스 Korepo에 일본 첫 팬미팅 기사가 게재.",
+      en: "Korepo covered ERU's first fan meeting in Japan."
+    }
+  },
+  {
+    id: "eru-asianhana-2026-11-09",
+    artist: "ERU",
+    date: "2026-11-09",
+    dateLabel: "2026.11.09",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/257407",
+    title: {
+      ja: "韓国実力派バラード歌手ERU（イル） 12月に大阪でファンミーティング開催決定！",
+      ko: "한국 실력파 발라드 가수 ERU(이루), 12월 오사카 팬미팅 개최 결정!",
+      en: "Korean Ballad Singer ERU to Hold a Fan Meeting in Osaka in December"
+    },
+    desc: {
+      ja: "アジアンエンタメ情報サイト「アジアンハナ」に、日本初ファンミーティング開催決定の記事が掲載。",
+      ko: "아시안 엔터테인먼트 정보 사이트 「アジアンハナ」에 일본 첫 팬미팅 개최 결정 기사가 게재.",
+      en: "Asian entertainment site Asian Hana announced his first fan meeting in Japan."
+    }
+  },
+  {
+    id: "eru-prerele-2026-12-10",
+    artist: "ERU",
+    date: "2026-12-10",
+    dateLabel: "2026.12.10",
+    source: "ぷれりり プレスリリース",
+    url: "https://www.prerele.com/releases/detail/55483",
+    title: {
+      ja: "ERU（イル）日本初ファンミーティング、12月11日・12日大阪で開催",
+      ko: "ERU(이루) 일본 첫 팬미팅, 12월 11일·12일 오사카에서 개최",
+      en: "ERU's First Fan Meeting in Japan — 11–12 December in Osaka"
+    },
+    desc: {
+      ja: "無料プレスリリース配信サイト「ぷれりり」に、プラスウイン株式会社のリリースとして掲載。",
+      ko: "무료 보도자료 배포 사이트 「ぷれりり」에 플러스윈 주식회사의 릴리스로 게재.",
+      en: "Posted on free press-release site Prerele as a PLUSWIN release."
+    }
+  },
+  {
+    id: "eru-poda-2026",
+    artist: "ERU",
+    date: "",
+    dateLabel: "",
+    source: "PODA",
+    url: "https://dareae.info/event/2026-eru-fan-meeting-winter-memories-in-japan/",
+    title: {
+      ja: "2026 ERU FAN MEETING [Winter Memories] IN JAPAN — 日程・チケット情報",
+      ko: "2026 ERU FAN MEETING [Winter Memories] IN JAPAN — 일정·티켓 정보",
+      en: "2026 ERU FAN MEETING [Winter Memories] IN JAPAN — Dates and Tickets"
+    },
+    desc: {
+      ja: "公演情報サイトPODAに、12月11日・12日のPLUSWIN HALL OSAKA公演を掲載。",
+      ko: "공연 정보 사이트 PODA에 12월 11일·12일 PLUSWIN HALL OSAKA 공연이 게재.",
+      en: "Event guide PODA lists the 11–12 December shows at PLUSWIN HALL OSAKA."
+    }
+  },
+
+  /* ---------- JINHO ---------- */
+  {
+    id: "jinho-korepo-2026-11-24",
+    artist: "JINHO",
+    date: "2026-11-24",
+    dateLabel: "2026.11.24",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1735105",
+    title: {
+      ja: "「PENTAGON」ジンホ（JINHO）、2027年1月に東京・大阪で新春イベント「JIN-UARY PARTY」開催決定！！",
+      ko: "「PENTAGON」진호(JINHO), 2027년 1월 도쿄·오사카에서 신년 이벤트 「JIN-UARY PARTY」 개최 결정!!",
+      en: "PENTAGON's JINHO to Hold New Year Event 'JIN-UARY PARTY' in Tokyo and Osaka in January 2027"
+    },
+    desc: {
+      ja: "K-POP・韓国エンタメニュースのKorepoに、大阪公演（1月16日・17日 PLUSWIN HALL OSAKA）の記事が掲載。",
+      ko: "K-POP·한국 엔터테인먼트 뉴스 Korepo에 오사카 공연(1월 16일·17일 PLUSWIN HALL OSAKA) 기사가 게재.",
+      en: "Korepo covered the event, including the 16–17 January Osaka shows at PLUSWIN HALL OSAKA."
+    }
+  },
+  {
+    id: "jinho-asianhana-2026-11-25",
+    artist: "JINHO",
+    date: "2026-11-25",
+    dateLabel: "2026.11.25",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/259887",
+    title: {
+      ja: "「PENTAGON」ジンホ（JINHO）、2027年1月に東京・大阪で新春イベント「JIN-UARY PARTY」開催決定！！",
+      ko: "「PENTAGON」진호(JINHO), 2027년 1월 도쿄·오사카에서 신년 이벤트 「JIN-UARY PARTY」 개최 결정!!",
+      en: "PENTAGON's JINHO to Hold New Year Event 'JIN-UARY PARTY' in Tokyo and Osaka in January 2027"
+    },
+    desc: {
+      ja: "アジアンエンタメ情報サイト「アジアンハナ」に、大阪公演（1月16日・17日 PLUSWIN HALL OSAKA）の記事が掲載。",
+      ko: "아시안 엔터테인먼트 정보 사이트 「アジアンハナ」에 오사카 공연(1월 16일·17일 PLUSWIN HALL OSAKA) 기사가 게재.",
+      en: "Asian entertainment site Asian Hana covered the Osaka shows at PLUSWIN HALL OSAKA."
+    }
+  },
+  {
+    id: "jinho-wowkorea-2026-11-24",
+    artist: "JINHO",
+    date: "2026-11-24",
+    dateLabel: "2026.11.24",
+    source: "Wow!Korea（Infoseek）",
+    url: "https://news.infoseek.co.jp/article/wowkorea_543119/",
+    title: {
+      ja: "「PENTAGON」ジンホ（JINHO）、2027年1月に東京・大阪で新春イベント「JIN-UARY PARTY」開催決定！！",
+      ko: "「PENTAGON」진호(JINHO), 2027년 1월 도쿄·오사카에서 신년 이벤트 「JIN-UARY PARTY」 개최 결정!!",
+      en: "PENTAGON's JINHO to Hold New Year Event 'JIN-UARY PARTY' in Tokyo and Osaka in January 2027"
+    },
+    desc: {
+      ja: "韓流メディアWow!Koreaの記事をInfoseekニュースで配信。",
+      ko: "한류 미디어 Wow!Korea 기사가 Infoseek 뉴스로 배포되었습니다.",
+      en: "Wow!Korea's report, distributed via Infoseek News."
+    }
+  },
+  {
+    id: "jinho-kanpen",
+    artist: "JINHO",
+    date: "",
+    dateLabel: "",
+    source: "韓ペン（Kanpen）",
+    url: "https://kanpen.asia/archives/109996",
+    title: {
+      ja: "【PENTAGON JINHO（ジンホ）】2027年の幕開けを日本のファンと東京・大阪で新春イベント開催決定！！",
+      ko: "【PENTAGON JINHO(진호)】2027년 새해를 일본 팬과 도쿄·오사카에서 신년 이벤트 개최 결정!!",
+      en: "PENTAGON's JINHO to Open 2027 with a New Year Event in Tokyo and Osaka"
+    },
+    desc: {
+      ja: "韓流メディア「韓ペン」に、公演概要とチケット情報が掲載。",
+      ko: "한류 미디어 「韓ペン」에 공연 개요와 티켓 정보가 게재.",
+      en: "Hallyu media Kanpen listed the show details and ticket information."
+    }
+  },
+  {
+    id: "jinho-tocpress-2026-11-28",
+    artist: "JINHO",
+    date: "2026-11-28",
+    dateLabel: "2026.11.28",
+    source: "TOCpress",
+    url: "https://tocpress.tokyo/?p=23920",
+    title: {
+      ja: "PENTAGON JINHO（ジンホ）、2027年の幕開けを日本のファンと 東京・大阪で新春イベント開催決定！！「JIN-UARY PARTY」",
+      ko: "PENTAGON JINHO(진호), 2027년 새해를 일본 팬과 도쿄·오사카에서 신년 이벤트 개최 결정!! 「JIN-UARY PARTY」",
+      en: "PENTAGON's JINHO to Hold New Year Event 'JIN-UARY PARTY' in Tokyo and Osaka in January 2027"
+    },
+    desc: {
+      ja: "「TOCpress」の韓流イベント情報に、開催決定の記事が掲載。",
+      ko: "「TOCpress」 한류 이벤트 정보에 개최 결정 기사가 게재.",
+      en: "TOCpress's Hallyu event section covered the announcement."
+    }
+  },
+  {
+    id: "jinho-poda-2026-12-10",
+    artist: "JINHO",
+    date: "2026-12-10",
+    dateLabel: "2026.12.10",
+    source: "PODA",
+    url: "https://dareae.info/jinho-jin-uary-party-info/",
+    title: {
+      ja: "ジンホ（PENTAGON）日本ファンコンサート『JIN-UARY PARTY!』東京・大阪で開催決定",
+      ko: "진호(PENTAGON) 일본 팬콘서트 『JIN-UARY PARTY!』 도쿄·오사카 개최 결정",
+      en: "JINHO (PENTAGON) Fan Concert 'JIN-UARY PARTY!' Comes to Tokyo and Osaka"
+    },
+    desc: {
+      ja: "公演情報サイトPODAに、2027年1月10日・11日（東京）と16日・17日（大阪）の日程・チケット情報を掲載。",
+      ko: "공연 정보 사이트 PODA에 2027년 1월 10일·11일(도쿄)과 16일·17일(오사카) 일정·티켓 정보가 게재.",
+      en: "Event guide PODA lists dates and tickets for 10–11 January (Tokyo) and 16–17 January (Osaka)."
+    }
+  },
+
+  /* ---------- FRAME THE X ---------- */
+  {
+    id: "frame-the-x-poda-2026",
+    artist: "FRAME THE X",
+    date: "",
+    dateLabel: "",
+    source: "PODA",
+    url: "https://dareae.info/event/frame-the-x-japan-winter-live-tour/",
+    title: {
+      ja: "FRAME THE X JAPAN WINTER LIVE TOUR「FIRST ：SNOWFALL」— 日程・チケット情報",
+      ko: "FRAME THE X JAPAN WINTER LIVE TOUR 「FIRST ：SNOWFALL」 — 일정·티켓 정보",
+      en: "FRAME THE X JAPAN WINTER LIVE TOUR 'FIRST : SNOWFALL' — Dates and Tickets"
+    },
+    desc: {
+      ja: "公演情報サイトPODAに、12月20日〜30日のPLUSWIN HALL OSAKA公演と名古屋公演を掲載。",
+      ko: "공연 정보 사이트 PODA에 12월 20일~30일 PLUSWIN HALL OSAKA 공연과 나고야 공연이 게재.",
+      en: "Event guide PODA lists the 20–30 December shows at PLUSWIN HALL OSAKA and the Nagoya dates."
     }
   }
 ];

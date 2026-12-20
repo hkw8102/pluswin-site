@@ -2414,3 +2414,19 @@ section[id]{scroll-margin-top:80px}
 .press-link:hover .press-more svg{transform:translateX(3px)}
 .press-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:600px){.press-list{grid-template-columns:1fr}}
+/* artist-grouped releases (2026-12-20): artist chips, group heading, artist badge */
+.press-toolbar{display:flex;align-items:flex-start;gap:10px;margin-bottom:clamp(28px,3.4vw,42px)}
+.press-nav-lab{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--dim-2);padding:8px 0;white-space:nowrap}
+.press-nav{display:flex;flex-wrap:wrap;gap:8px}
+.press-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:100px;background:var(--card);font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--dim);transition:border-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),background .25s}
+.press-chip b{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
+.press-chip:hover{border-color:var(--line-2);background:var(--card-2);color:var(--txt);transform:translateY(-2px)}
+.press-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.press-group{margin-top:clamp(34px,4vw,52px);scroll-margin-top:96px}
+.press-group:first-child{margin-top:0}
+.press-group-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.press-group-name{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.press-group-count{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase;margin-left:auto}
+.press-badges{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.press-artist{display:inline-flex;align-items:center;font-size:10px;font-weight:900;letter-spacing:.08em;line-height:1.3;color:var(--txt);background:var(--accent-soft);padding:4px 10px;border-radius:100px;white-space:nowrap}
+@media (max-width:600px){.press-toolbar{flex-direction:column;gap:8px}.press-nav-lab{padding:0}.press-group-count{margin-left:0}.press-more{min-height:24px}}

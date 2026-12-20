@@ -338,22 +338,52 @@ function renderPillars() {
     </article>`).join("");
 }
 
-/* ---------- media / press coverage (home #press, data from PRESS) ---------- */
+/* ---------- media / press coverage (home #press, data from PRESS) ----------
+   Grouped by artist. The artist chips jump to each group; every card also
+   carries an artist badge. PRESSNOW (EHJM) and ツナググ (HANSE) must stay. */
+function pressSlug(name) {
+  return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
 function renderPress() {
   const wrap = $("#pressList");
+  const nav = $("#pressNav");
   if (!wrap || typeof PRESS === "undefined") return;
-  wrap.innerHTML = PRESS.map((p) => `
+  const named = (typeof PRESS_ARTISTS !== "undefined" && PRESS_ARTISTS.length) ? PRESS_ARTISTS : [];
+  const known = new Set(named);
+  const order = named.concat([...new Set(PRESS.map((p) => p.artist))].filter((a) => !known.has(a)));
+  const groups = order
+    .map((name) => ({ name, items: PRESS.filter((p) => p.artist === name) }))
+    .filter((g) => g.items.length);
+  if (nav) {
+    nav.innerHTML = groups.map((g) => `
+      <a class="press-chip" href="#press-${pressSlug(g.name)}">
+        <span>${esc(g.name)}</span><b>${g.items.length}</b>
+      </a>`).join("");
+  }
+  const card = (p) => `
     <li class="press-item">
       <a class="press-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-ga="press_click">
         <span class="press-meta">
-          <span class="press-source">${esc(p.source)}</span>
-          <time class="press-date" datetime="${esc(p.date)}">${esc(p.dateLabel)}</time>
+          <span class="press-badges">
+            <span class="press-artist">${esc(p.artist)}</span>
+            <span class="press-source">${esc(p.source)}</span>
+          </span>
+          ${p.dateLabel ? `<time class="press-date" datetime="${esc(p.date)}">${esc(p.dateLabel)}</time>` : ""}
         </span>
         <strong class="press-title">${esc(p.title[lang] || p.title.ja)}</strong>
         <span class="press-desc">${esc(p.desc[lang] || p.desc.ja)}</span>
         <span class="press-more">${esc(t("press.read"))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
       </a>
-    </li>`).join("");
+    </li>`;
+  wrap.innerHTML = groups.map((g) => `
+    <section class="press-group" id="press-${pressSlug(g.name)}" data-artist="${esc(g.name)}">
+      <div class="press-group-head">
+        <h3 class="press-group-name">${esc(g.name)}</h3>
+        <span class="press-group-count">${esc(t("press.count").replace("{n}", g.items.length))}</span>
+      </div>
+      <ul class="press-list">${g.items.map(card).join("")}</ul>
+    </section>`).join("");
 }
 
 /* ---------- artists (under the pillars) ---------- */
