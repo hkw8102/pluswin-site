@@ -1974,12 +1974,640 @@ const PRESS = [
 ];
 
 /* ---------- past-show media coverage (archive.html) ----------
-   Articles about PLUSWIN shows up to 2025, kept off the home page so
+   Articles about PLUSWIN shows up to 2026, kept off the home page so
    its MEDIA / PRESS tabs stay focused on the current runs. Every URL was
    checked on 2026-12-20: it opens (HTTP 200) and carries the show article.
    These have no showEnd, so they live on archive.html only. Home PRESS
-   articles join this list automatically after showEnd + 7 days (site.js). */
+   articles join this list automatically after showEnd + 7 days (site.js).
+   The 2026 block below covers shows that ended before 2026-12-20 (newest
+   first), followed by the earlier 2018-2025 links. */
 const ARCHIVE_PRESS = [
+  /* ---------- 2026 past shows (ended before 2026-12-20) ---------- */
+  {
+    id: "hatsumi-3rd-single-pressnow-2026-12-07",
+    artist: "HATSUMI",
+    date: "2026-12-07",
+    dateLabel: "2026.12.07",
+    source: "PRESSNOW プレスリリース",
+    url: "https://pressnow.jp/2026/12/07/pluswin/",
+    title: {
+      ja: "京都の伝統文化継承に携わりながら歌手として活躍する「HATSUMI（竹田初美）」、3rdシングル『木屋町 艶Night』を2026年12月13日リリース！",
+      ko: "교토의 전통문화 계승에 힘쓰며 가수로 활동하는 「HATSUMI(다케다 하츠미)」, 3rd 싱글 『기야마치 艶Night』를 2026년 12월 13일 발매!",
+      en: "HATSUMI (Hatsumi Takeda), a Singer Carrying on Kyoto's Traditional Culture, Releases Her 3rd Single 'Kiyamachi 艶Night' on 13 December 2026"
+    }
+  },
+  {
+    id: "kik5o-asianhana-2026-11-11",
+    artist: "Kik5o",
+    date: "2026-11-11",
+    dateLabel: "2026.11.11",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/257791",
+    title: {
+      ja: "Mnetサバイバル番組優勝の実力派シンガーKik5o（キコ） 11月15日に大阪でファンコンサート開催決定！!「Kik5o FAN CONCERT RE IN OSAKA 2026」",
+      ko: "Mnet 서바이벌 프로그램 우승 실력파 싱어 Kik5o, 11월 15일 오사카에서 팬콘서트 개최 결정! 「Kik5o FAN CONCERT RE IN OSAKA 2026」",
+      en: "Mnet Survival Show Winner Kik5o to Hold 'Kik5o FAN CONCERT RE IN OSAKA 2026' on 15 November"
+    }
+  },
+  {
+    id: "ko-taewoon-korepo-2026-09-18",
+    artist: "KO TAEWOON",
+    date: "2026-09-18",
+    dateLabel: "2026.09.18",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1711583",
+    title: {
+      ja: "KO TAEWOON（コ・テウン）、日本初の単独ファンミーティングチケット好評発売中！ KO TAEWOON 1st FANMEETING in JAPAN [New Chapter:LINK] 特別な1日に期待が高まる!!",
+      ko: "KO TAEWOON(코 태운), 일본 첫 단독 팬미팅 티켓 호평 판매 중! KO TAEWOON 1st FANMEETING in JAPAN [New Chapter:LINK] 특별한 하루에 기대가 높아진다!!",
+      en: "Tickets On Sale for KO TAEWOON's First Solo Fan Meeting in Japan, 'KO TAEWOON 1st FANMEETING in JAPAN [New Chapter:LINK]'"
+    }
+  },
+  {
+    id: "ko-taewoon-korepo-2026-09-12",
+    artist: "KO TAEWOON",
+    date: "2026-09-12",
+    dateLabel: "2026.09.12",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1709192",
+    title: {
+      ja: "VANNERのメインボーカル・TAEHWANとして活躍した KO TAEWOON、日本初の単独ファンミーティング開催決定！秋を彩る特別な時間に期待!!",
+      ko: "VANNER 메인보컬 TAEHWAN으로 활약한 KO TAEWOON, 일본 첫 단독 팬미팅 개최 결정! 가을을 물들일 특별한 시간에 기대!!",
+      en: "KO TAEWOON, Who Rose to Fame as VANNER's Main Vocalist, to Hold His First Solo Fan Meeting in Japan This Autumn"
+    }
+  },
+  {
+    id: "ko-taewoon-asianhana-2026-09-08",
+    artist: "KO TAEWOON",
+    date: "2026-09-08",
+    dateLabel: "2026.09.08",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/247507",
+    title: {
+      ja: "VANNERのメインボーカル・TAEHWANとして活躍した KO TAEWOON、日本初の単独ファンミーティング開催決定！",
+      ko: "VANNER 메인보컬 TAEHWAN으로 활약한 KO TAEWOON, 일본 첫 단독 팬미팅 개최 결정!",
+      en: "KO TAEWOON, Former VANNER Main Vocalist, Announces His First Solo Fan Meeting in Japan"
+    }
+  },
+  {
+    id: "ko-taewoon-kanpen-2026-09-08",
+    artist: "KO TAEWOON",
+    date: "2026-09-08",
+    dateLabel: "2026.09.08",
+    source: "韓ペン（Kanpen）",
+    url: "http://kanpen.asia/archives/107206",
+    title: {
+      ja: "【KO TAEWOON】VANNERのメインボーカル・TAEHWANとして活躍したKO TAEWOON、日本初の単独ファンミーティング開催決定！秋を彩る特別な時間に期待!!",
+      ko: "【KO TAEWOON】VANNER 메인보컬 TAEHWAN으로 활약한 KO TAEWOON, 일본 첫 단독 팬미팅 개최 결정! 가을을 물들일 특별한 시간에 기대!!",
+      en: "[KO TAEWOON] Former VANNER Main Vocalist Announces First Solo Fan Meeting in Japan"
+    }
+  },
+  {
+    id: "junhee-asianhana-2026-08-25",
+    artist: "JUNHEE",
+    date: "2026-08-25",
+    dateLabel: "2026.08.25",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/245766",
+    title: {
+      ja: "ソロアーティストJUNHEE、最新ソロアルバムを携え 日本のファンのもとへ！ 「LOVE METHOD」開催決定！ 進化した音楽と共に最高の時間をお届け!!",
+      ko: "솔로 아티스트 JUNHEE, 최신 솔로 앨범을 들고 일본 팬 곁으로! 「LOVE METHOD」 개최 결정! 진화한 음악과 함께 최고의 시간을!!",
+      en: "Solo Artist JUNHEE Brings 'LOVE METHOD' Fan Meeting to Japan with His Latest Solo Album"
+    }
+  },
+  {
+    id: "junhee-tocpress-2026-08-25",
+    artist: "JUNHEE",
+    date: "2026-08-25",
+    dateLabel: "2026.08.25",
+    source: "TOCpress",
+    url: "https://tocpress.tokyo/?p=23050",
+    title: {
+      ja: "ソロアーティストJUNHEE、最新ソロアルバムを携え 日本のファンのもとへ！ 「LOVE METHOD」開催決定！ 進化した音楽と共に最高の時間をお届け!!",
+      ko: "솔로 아티스트 JUNHEE, 최신 솔로 앨범을 들고 일본 팬 곁으로! 「LOVE METHOD」 개최 결정! 진화한 음악과 함께 최고의 시간을!!",
+      en: "Solo Artist JUNHEE Brings 'LOVE METHOD' Fan Meeting to Japan with His Latest Solo Album"
+    }
+  },
+  {
+    id: "junhee-kanpen-2026-08-25",
+    artist: "JUNHEE",
+    date: "2026-08-25",
+    dateLabel: "2026.08.25",
+    source: "韓ペン（Kanpen）",
+    url: "https://kanpen.asia/archives/106538",
+    title: {
+      ja: "【JUNHEE（ジュンヒ）】A.C.E 出身のソロアーティスト JUNHEE が９月・大阪＆ 11月・東京にてファンミーティング開催！進化した音楽と共に最高の時間をお届け!!",
+      ko: "【JUNHEE】A.C.E 출신 솔로 아티스트 JUNHEE가 9월 오사카 & 11월 도쿄에서 팬미팅 개최! 진화한 음악과 함께 최고의 시간을!!",
+      en: "[JUNHEE] A.C.E's JUNHEE to Hold Fan Meetings in Osaka in September and Tokyo in November"
+    }
+  },
+  {
+    id: "junhee-korepo-2026-08-24",
+    artist: "JUNHEE",
+    date: "2026-08-24",
+    dateLabel: "2026.08.24",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1702146",
+    title: {
+      ja: "ソロアーティストJUNHEE、最新ソロアルバムを携え 日本のファンのもとへ！ 「LOVE METHOD」開催決定！ 進化した音楽と共に最高の時間をお届け!!",
+      ko: "솔로 아티스트 JUNHEE, 최신 솔로 앨범을 들고 일본 팬 곁으로! 「LOVE METHOD」 개최 결정! 진화한 음악과 함께 최고의 시간을!!",
+      en: "Solo Artist JUNHEE Brings 'LOVE METHOD' Fan Meeting to Japan with His Latest Solo Album"
+    }
+  },
+  {
+    id: "bae-jinyoung-korepo-2026-08-08",
+    artist: "BAE JINYOUNG",
+    date: "2026-08-08",
+    dateLabel: "2026.08.08",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1696356",
+    title: {
+      ja: "Wanna Oneメンバーとして活躍したBAE JINYOUNG、日本ファンミーティング開催決定！ 『2026 BAE JINYOUNG JAPAN FANMEETING [Autumn Breeze]』 秋を彩る特別な時間に期待!!",
+      ko: "Wanna One 멤버로 활약한 BAE JINYOUNG, 일본 팬미팅 개최 결정! 『2026 BAE JINYOUNG JAPAN FANMEETING [Autumn Breeze]』 가을을 물들일 특별한 시간에 기대!!",
+      en: "BAE JINYOUNG, Former Wanna One Member, to Hold '2026 BAE JINYOUNG JAPAN FANMEETING [Autumn Breeze]'"
+    }
+  },
+  {
+    id: "bae-jinyoung-asianhana-2026-08-08",
+    artist: "BAE JINYOUNG",
+    date: "2026-08-08",
+    dateLabel: "2026.08.08",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/242924",
+    title: {
+      ja: "Wanna Oneメンバーとして活躍したBAE JINYOUNG、 日本ファンミーティング開催決定！",
+      ko: "Wanna One 멤버로 활약한 BAE JINYOUNG, 일본 팬미팅 개최 결정!",
+      en: "BAE JINYOUNG, Who Shone as a Member of Wanna One, Announces Japan Fan Meeting"
+    }
+  },
+  {
+    id: "bae-jinyoung-tocpress-2026-08-08",
+    artist: "BAE JINYOUNG",
+    date: "2026-08-08",
+    dateLabel: "2026.08.08",
+    source: "TOCpress",
+    url: "https://tocpress.tokyo/?p=22954",
+    title: {
+      ja: "Wanna Oneメンバーとして活躍したBAE JINYOUNG、 日本ファンミーティング開催決定！ 『2026 BAE JINYOUNG JAPAN FANMEETING [Autumn Breeze]』 秋を彩る特別な時間に期待!!",
+      ko: "Wanna One 멤버로 활약한 BAE JINYOUNG, 일본 팬미팅 개최 결정! 『2026 BAE JINYOUNG JAPAN FANMEETING [Autumn Breeze]』 가을을 물들일 특별한 시간에 기대!!",
+      en: "BAE JINYOUNG, Former Wanna One Member, to Hold '2026 BAE JINYOUNG JAPAN FANMEETING [Autumn Breeze]'"
+    }
+  },
+  {
+    id: "bae-jinyoung-kanpen-2026-08-08",
+    artist: "BAE JINYOUNG",
+    date: "2026-08-08",
+    dateLabel: "2026.08.08",
+    source: "韓ペン（Kanpen）",
+    url: "https://kanpen.asia/archives/105961",
+    title: {
+      ja: "【ペ・ジニョン】Wanna One、CIXのメンバーとして活躍したBAE JINYOUNG、日本ファンミーティング開催決定！ 秋を彩る特別な時間に期待!!",
+      ko: "【배진영】Wanna One·CIX 멤버로 활약한 BAE JINYOUNG, 일본 팬미팅 개최 결정! 가을을 물들일 특별한 시간에 기대!!",
+      en: "[Bae Jin-young] Former Wanna One and CIX Member BAE JINYOUNG to Hold Japan Fan Meeting"
+    }
+  },
+  {
+    id: "jeon-woong-korepo-2026-07-08",
+    artist: "JEON WOONG",
+    date: "2026-07-08",
+    dateLabel: "2026.07.08",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1685434",
+    title: {
+      ja: "AB6IX チョン・ウン8月に日本ソロファンミーティング開催決定！ 『2026 JEON WOONG JAPAN FANMEETING』 “[WOONG SUMMER NIGHT]”』 真夏の夜を彩る特別な時間に期待!!",
+      ko: "AB6IX 전웅, 8월 일본 솔로 팬미팅 개최 결정! 『2026 JEON WOONG JAPAN FANMEETING [WOONG SUMMER NIGHT]』 한여름 밤을 장식할 특별한 시간에 기대!!",
+      en: "AB6IX's JEON WOONG to Hold '2026 JEON WOONG JAPAN FANMEETING [WOONG SUMMER NIGHT]' in August"
+    }
+  },
+  {
+    id: "jeon-woong-asianhana-2026-07-08",
+    artist: "JEON WOONG",
+    date: "2026-07-08",
+    dateLabel: "2026.07.08",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/237981",
+    title: {
+      ja: "AB6IX チョン・ウン8月に日本ソロファンミーティング開催決定！ 『2026 JEON WOONG JAPAN FANMEETING』 \"[WOONG SUMMER NIGHT]\"』",
+      ko: "AB6IX 전웅, 8월 일본 솔로 팬미팅 개최 결정! 『2026 JEON WOONG JAPAN FANMEETING [WOONG SUMMER NIGHT]』",
+      en: "AB6IX's JEON WOONG to Hold '2026 JEON WOONG JAPAN FANMEETING [WOONG SUMMER NIGHT]' in August"
+    }
+  },
+  {
+    id: "jeon-woong-tocpress-2026-07-08",
+    artist: "JEON WOONG",
+    date: "2026-07-08",
+    dateLabel: "2026.07.08",
+    source: "TOCpress",
+    url: "https://tocpress.tokyo/?p=22753",
+    title: {
+      ja: "AB6IX チョン・ウン8月に日本ソロファンミーティング開催決定！ 『2026 JEON WOONG JAPAN FANMEETING』 “[WOONG SUMMER NIGHT]”』 真夏の夜を彩る特別な時間に期待!!",
+      ko: "AB6IX 전웅, 8월 일본 솔로 팬미팅 개최 결정! 『2026 JEON WOONG JAPAN FANMEETING [WOONG SUMMER NIGHT]』 한여름 밤을 장식할 특별한 시간에 기대!!",
+      en: "AB6IX's JEON WOONG to Hold '2026 JEON WOONG JAPAN FANMEETING [WOONG SUMMER NIGHT]' in August"
+    }
+  },
+  {
+    id: "jeon-woong-kanpen-2026-07-08",
+    artist: "JEON WOONG",
+    date: "2026-07-08",
+    dateLabel: "2026.07.08",
+    source: "韓ペン（Kanpen）",
+    url: "https://kanpen.asia/archives/104897",
+    title: {
+      ja: "【チョン・ウン 】AB6IXのメンバー チョン・ウンが 8月1日（土）・2日（日）、東京にて日本ソロファンミーティング開催！本日7/8 ・20時～一般発売開始",
+      ko: "【전웅】AB6IX 멤버 전웅, 8월 1일(토)·2일(일) 도쿄에서 일본 솔로 팬미팅 개최! 오늘 7/8 20시~ 일반 판매 시작",
+      en: "[JEON WOONG] AB6IX's JEON WOONG to Hold Solo Fan Meeting in Tokyo on 1–2 August; General Sale Starts 8 July at 20:00"
+    }
+  },
+  {
+    id: "yeeun-asianhana-2026-06-30",
+    artist: "YEEUN",
+    date: "2026-06-30",
+    dateLabel: "2026.06.30",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/236630",
+    title: {
+      ja: "CLC出身YEEUN 大阪で日本ファンミーティング開催決定! 『2026 YEEUN JAPAN FANMEETING \"Scent of Memories -記憶の香り-\"』",
+      ko: "CLC 출신 YEEUN, 오사카에서 일본 팬미팅 개최 결정! 『2026 YEEUN JAPAN FANMEETING \"Scent of Memories -기억의 향기-\"』",
+      en: "CLC's YEEUN to Hold '2026 YEEUN JAPAN FANMEETING \"Scent of Memories -記憶の香り-\"' in Osaka"
+    }
+  },
+  {
+    id: "ehjm-asianhana-2026-06-20",
+    artist: "EHJM",
+    date: "2026-06-20",
+    dateLabel: "2026.06.20",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/235097",
+    title: {
+      ja: "韓国ロック界を代表する実力派ユニットEHJM、大阪公演開催決定！ 『2026 EHJM CONCERT IN OSAKA』 夏にピッタリの熱いイベントに期待が高まる！",
+      ko: "한국 록계를 대표하는 실력파 유닛 EHJM, 오사카 공연 개최 결정! 『2026 EHJM CONCERT IN OSAKA』 여름에 딱 맞는 뜨거운 이벤트에 기대가 높아진다!",
+      en: "Korean Rock Unit EHJM to Play '2026 EHJM CONCERT IN OSAKA' This Summer"
+    }
+  },
+  {
+    id: "cho-byeong-kyu-tocpress-2026-06-10",
+    artist: "CHO BYEONG KYU",
+    date: "2026-06-10",
+    dateLabel: "2026.06.10",
+    source: "TOCpress",
+    url: "https://tocpress.tokyo/?p=22463",
+    title: {
+      ja: "韓国俳優チョ・ビョンギュ、7月大阪にて 日本ファンミーティングのチケット発売開始間近！ 『CHO BYEONG KYU 2026 JAPAN FAN MEETING ～Welcome to CAFÉ BK～』 『SKYキャッスル』『悪霊狩猟団：カウンターズ』で人気を集める実力派俳優、日本ファンとの特別な時間へ",
+      ko: "한국 배우 조병규, 7월 오사카 일본 팬미팅 티켓 판매 임박! 『CHO BYEONG KYU 2026 JAPAN FAN MEETING ～Welcome to CAFÉ BK～』",
+      en: "Korean Actor Cho Byeong Kyu Nears Ticket Sale for 'CHO BYEONG KYU 2026 JAPAN FAN MEETING ~Welcome to CAFÉ BK~' in Osaka"
+    }
+  },
+  {
+    id: "cho-byeong-kyu-kanpen-2026-06-10",
+    artist: "CHO BYEONG KYU",
+    date: "2026-06-10",
+    dateLabel: "2026.06.10",
+    source: "韓ペン（Kanpen）",
+    url: "http://kanpen.asia/archives/104045",
+    title: {
+      ja: "【チョ・ビョンギュ】 7月18＆19日開催！ 日本ファンミーティング『Welcome to CAFE BK』のチケット発売日が決定！6月14日(日)正午よりスタート！『SKYキャッスル』『悪霊狩猟団：カウンターズ』で人気を集める実力派俳優！",
+      ko: "【조병규】 7월 18·19일 개최! 일본 팬미팅 『Welcome to CAFE BK』 티켓 판매일 결정! 6월 14일(일) 정오부터 시작!",
+      en: "[Cho Byeong Kyu] Tickets for 18–19 July Japan Fan Meeting 'Welcome to CAFE BK' Go on Sale 14 June"
+    }
+  },
+  {
+    id: "cho-byeong-kyu-korepo-2026-06-09",
+    artist: "CHO BYEONG KYU",
+    date: "2026-06-09",
+    dateLabel: "2026.06.09",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1675731",
+    title: {
+      ja: "韓国俳優チョ・ビョンギュ、7月大阪にて 日本ファンミーティングのチケット発売開始間近！ 『SKYキャッスル』『悪霊狩猟団：カウンターズ』で人気を集める実力派俳優、日本ファンとの特別な時間へ",
+      ko: "한국 배우 조병규, 7월 오사카 일본 팬미팅 티켓 판매 임박! 『SKY 캐슬』『악귀: 카운터즈』로 인기를 모은 실력파 배우, 일본 팬과의 특별한 시간으로",
+      en: "Korean Actor Cho Byeong Kyu Nears Ticket Sale for His July Osaka Fan Meeting"
+    }
+  },
+  {
+    id: "hanse-tocpress-report-2026-06-01",
+    artist: "HANSE",
+    date: "2026-06-01",
+    dateLabel: "2026.06.01",
+    source: "TOCpress",
+    url: "https://tocpress.tokyo/?p=22344",
+    title: {
+      ja: "【オリジナルレポ】VICTON出身ハンセ、東京公演で魅せる唯一無二のオーラと圧倒的上質サウンド！6/7まで来日公演開催中",
+      ko: "【오리지널 리포트】VICTON 출신 한세, 도쿄 공연에서 선보인 유일무이한 오라와 압도적 고음질 사운드! 6/7까지 방일 공연 개최 중",
+      en: "[Original Report] VICTON's HANSE Mesmerises Tokyo with His Unique Aura and Polished Sound — Japan Run Continues Through 7 June"
+    }
+  },
+  {
+    id: "hanse-shine-forever-korepo-2026-05-12",
+    artist: "HANSE",
+    date: "2026-05-12",
+    dateLabel: "2026.05.12",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1665827",
+    title: {
+      ja: "VICTON出身のHANSE（ハンセ）、ニューシングル『Shine Forever』をリリース！ ニューメタルサウンドで新たな存在感を放つ 更に大阪・東京にて公演も開催！！",
+      ko: "VICTON 출신 HANSE, 뉴 싱글 『Shine Forever』 발매! 뉴메탈 사운드로 새로운 존재감을 발휘, 나아가 오사카·도쿄에서 공연도 개최!!",
+      en: "VICTON's HANSE Releases New Single 'Shine Forever' and Adds Osaka and Tokyo Shows"
+    }
+  },
+  {
+    id: "hanse-shine-forever-tocpress-2026-05-12",
+    artist: "HANSE",
+    date: "2026-05-12",
+    dateLabel: "2026.05.12",
+    source: "TOCpress",
+    url: "https://tocpress.tokyo/?p=21907",
+    title: {
+      ja: "HANSE、ニューシングル『Shine Forever』をリリース！日本ライブ開催も決定",
+      ko: "HANSE, 뉴 싱글 『Shine Forever』 발매! 일본 라이브 개최도 결정",
+      en: "HANSE Releases New Single 'Shine Forever' and Announces Japan Live Shows"
+    }
+  },
+  {
+    id: "jinho-dear-you-kstyle-osaka-2026-04-22",
+    artist: "JINHO",
+    date: "2026-04-22",
+    dateLabel: "2026.04.22",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2278174",
+    title: {
+      ja: "PENTAGON ジンホ、ファンコンサート「Dear. You」で抜群の歌声を披露！メンバーからのサプライズ映像も",
+      ko: "PENTAGON 지노, 팬콘서트 「Dear. You」에서 빼어난 가창력 선보여! 멤버들의 깜짝 영상도",
+      en: "PENTAGON's JINHO Dazzles at Fan Concert 'Dear. You' — with a Surprise Video from the Members"
+    }
+  },
+  {
+    id: "klovers-fes-2026-spring-korepo-2026-04-12",
+    artist: "K-LOVERS FES",
+    date: "2026-04-12",
+    dateLabel: "2026.04.12",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1655912",
+    title: {
+      ja: "豪華K-POPアーティストが大阪に集結！『K-LOVERS FES 2026 SPRING』開催決定！ 春にピッタリの華やかなイベントに期待が高まる！",
+      ko: "화려한 K-POP 아티스트가 오사카에 집결! 『K-LOVERS FES 2026 SPRING』 개최 결정! 봄에 딱 맞는 화려한 이벤트에 기대가 높아진다!",
+      en: "Star-Studded K-POP Lineup Gathers in Osaka for 'K-LOVERS FES 2026 SPRING'"
+    }
+  },
+  {
+    id: "wooseung-asianhana-2026-04-05",
+    artist: "WOOSEUNG",
+    date: "2026-04-05",
+    dateLabel: "2026.04.05",
+    source: "アジアンハナ",
+    url: "https://asian-hana2023.com/diary/223520",
+    title: {
+      ja: "KNK(クナクン)出身WOOSEUNG、 初の日本ファンミーティング開催決定！ 2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE] 大阪にて開催！",
+      ko: "KNK(크나큰) 출신 WOOSEUNG, 첫 일본 팬미팅 개최 결정! 2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE] 오사카에서 개최!",
+      en: "KNK's WOOSEUNG to Hold First Japan Fan Meeting '2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE]'"
+    }
+  },
+  {
+    id: "wooseung-atpress-2026-04-01",
+    artist: "WOOSEUNG",
+    date: "2026-04-01",
+    dateLabel: "2026.04.01",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/585700",
+    title: {
+      ja: "KNK(クナクン)出身WOOSEUNG、 初の日本ファンミーティング開催決定！ 2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE] 大阪にて開催！待望の日本イベントに期待が高まる！",
+      ko: "KNK(크나큰) 출신 WOOSEUNG, 첫 일본 팬미팅 개최 결정! 2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE] 오사카에서 개최! 기다리던 일본 이벤트에 기대가 높아진다!",
+      en: "KNK's WOOSEUNG to Hold First Japan Fan Meeting in Osaka, '2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE]'"
+    }
+  },
+  {
+    id: "wooseung-zaikei-2026-04-01",
+    artist: "WOOSEUNG",
+    date: "2026-04-01",
+    dateLabel: "2026.04.01",
+    source: "財経新聞 プレスリリース",
+    url: "https://www.zaikei.co.jp/releases/3376709/",
+    title: {
+      ja: "KNK(クナクン)出身WOOSEUNG、初の日本ファンミーティング開催決定！ 2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE] 大阪にて開催！待望の日本イベントに期待が高まる！",
+      ko: "KNK(크나큰) 출신 WOOSEUNG, 첫 일본 팬미팅 개최 결정! 2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE] 오사카에서 개최! 기다리던 일본 이벤트에 기대가 높아진다!",
+      en: "KNK's WOOSEUNG to Hold First Japan Fan Meeting in Osaka, '2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE]'"
+    }
+  },
+  {
+    id: "wooseung-korepo-2026-04-01",
+    artist: "WOOSEUNG",
+    date: "2026-04-01",
+    dateLabel: "2026.04.01",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1652364",
+    title: {
+      ja: "KNK(クナクン)出身WOOSEUNG、 初の日本ファンミーティング開催決定！ 2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE] 大阪にて開催！待望の日本イベントに期待が高まる！",
+      ko: "KNK(크나큰) 출신 WOOSEUNG, 첫 일본 팬미팅 개최 결정! 2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE] 오사카에서 개최! 기다리던 일본 이벤트에 기대가 높아진다!",
+      en: "KNK's WOOSEUNG to Hold First Japan Fan Meeting in Osaka, '2026 WOOSEUNG 1st Fanmeeting in Osaka: [MAY BE]'"
+    }
+  },
+  {
+    id: "zelo-atpress-2026-04-01",
+    artist: "ZELO",
+    date: "2026-04-01",
+    dateLabel: "2026.04.01",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/585699",
+    title: {
+      ja: "B.A.P出身ZELO、除隊後初の日本ファンコンサート開催決定！ 『2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER]in Japan』大阪で開催！ 待望の日本イベントに期待が高まる！",
+      ko: "B.A.P 출신 ZELO, 제대 후 첫 일본 팬콘서트 개최 결정! 『2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER] in Japan』 오사카에서 개최! 기다리던 일본 이벤트에 기대가 높아진다!",
+      en: "B.A.P's ZELO Announces First Japan Fan Concert After Discharge, '2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER] in Japan' in Osaka"
+    }
+  },
+  {
+    id: "zelo-zaikei-2026-04-01",
+    artist: "ZELO",
+    date: "2026-04-01",
+    dateLabel: "2026.04.01",
+    source: "財経新聞 プレスリリース",
+    url: "https://www.zaikei.co.jp/releases/3373339/",
+    title: {
+      ja: "B.A.P出身ZELO、除隊後初の日本ファンコンサート開催決定！ 『2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER]in Japan』大阪で開催！ 待望の日本イベントに期待が高まる！",
+      ko: "B.A.P 출신 ZELO, 제대 후 첫 일본 팬콘서트 개최 결정! 『2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER] in Japan』 오사카에서 개최! 기다리던 일본 이벤트에 기대가 높아진다!",
+      en: "B.A.P's ZELO Announces First Japan Fan Concert After Discharge, '2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER] in Japan' in Osaka"
+    }
+  },
+  {
+    id: "zelo-kstyle-2026-04-01",
+    artist: "ZELO",
+    date: "2026-04-01",
+    dateLabel: "2026.04.01",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2277413",
+    title: {
+      ja: "元B.A.PのZELO、除隊後初の来日ファンコンサートが決定！5月に大阪で2Days開催",
+      ko: "전 B.A.P의 ZELO, 제대 후 첫 방일 팬콘서트 결정! 5월 오사카에서 2DAYS 개최",
+      en: "Former B.A.P Member ZELO to Hold First Japan Fan Concert Since Discharge — Two Days in Osaka in May"
+    }
+  },
+  {
+    id: "zelo-korepo-2026-04-01",
+    artist: "ZELO",
+    date: "2026-04-01",
+    dateLabel: "2026.04.01",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1652369",
+    title: {
+      ja: "B.A.P出身ZELO、除隊後初の日本ファンコンサート開催決定！ 『2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER]in Japan』大阪で開催！待望の日本イベントに期待が高まる！",
+      ko: "B.A.P 출신 ZELO, 제대 후 첫 일본 팬콘서트 개최 결정! 『2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER] in Japan』 오사카에서 개최! 기다리던 일본 이벤트에 기대가 높아진다!",
+      en: "B.A.P's ZELO Announces First Japan Fan Concert After Discharge, '2026 ZELO FANCONCERT [COMIGO:NEXT CHAPTER] in Japan' in Osaka"
+    }
+  },
+  {
+    id: "jinho-dear-you-atpress-2026-03-17",
+    artist: "JINHO",
+    date: "2026-03-17",
+    dateLabel: "2026.03.17",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/580974",
+    title: {
+      ja: "PENTAGONのJINHO、日本ファンコンサート 『2026 JINHO FAN CONCERT “Dear. You” in JAPAN』 開催決定！！春にピッタリな甘く力強い歌声に注目！",
+      ko: "PENTAGON의 JINHO, 일본 팬콘서트 『2026 JINHO FAN CONCERT “Dear. You” in JAPAN』 개최 결정!! 봄에 어울리는 달콤하고 힘찬 목소리에 주목!",
+      en: "PENTAGON's JINHO to Hold '2026 JINHO FAN CONCERT \"Dear. You\" in JAPAN' This Spring"
+    }
+  },
+  {
+    id: "jinho-dear-you-zaikei-2026-03-17",
+    artist: "JINHO",
+    date: "2026-03-17",
+    dateLabel: "2026.03.17",
+    source: "財経新聞 プレスリリース",
+    url: "https://www.zaikei.co.jp/releases/3351635/",
+    title: {
+      ja: "PENTAGONのJINHO、日本ファンコンサート 『2026 JINHO FAN CONCERT “Dear. You” in JAPAN』 開催決定！！春にピッタリな甘く力強い歌声に注目！",
+      ko: "PENTAGON의 JINHO, 일본 팬콘서트 『2026 JINHO FAN CONCERT “Dear. You” in JAPAN』 개최 결정!! 봄에 어울리는 달콤하고 힘찬 목소리에 주목!",
+      en: "PENTAGON's JINHO to Hold '2026 JINHO FAN CONCERT \"Dear. You\" in JAPAN' This Spring"
+    }
+  },
+  {
+    id: "jinho-dear-you-kstyle-2026-03-17",
+    artist: "JINHO",
+    date: "2026-03-17",
+    dateLabel: "2026.03.17",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2276715",
+    title: {
+      ja: "PENTAGON ジンホ、来日コンサートを4月より開催！バースデー記念の特別な公演に注目",
+      ko: "PENTAGON 지노, 4월부터 방일 콘서트 개최! 생일 기념 특별 공연에 주목",
+      en: "PENTAGON's JINHO to Start His Japan Concerts in April — a Special Birthday Celebration Show"
+    }
+  },
+  {
+    id: "jinho-dear-you-korepo-2026-03-17",
+    artist: "JINHO",
+    date: "2026-03-17",
+    dateLabel: "2026.03.17",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1646811",
+    title: {
+      ja: "「PENTAGON」JINHO（ジンホ）、日本ファンコンサート『2026 JINHO FAN CONCERT “Dear. You” in JAPAN』 開催決定！！春にピッタリな甘く力強い歌声に注目！",
+      ko: "「PENTAGON」JINHO, 일본 팬콘서트 『2026 JINHO FAN CONCERT “Dear. You” in JAPAN』 개최 결정!! 봄에 어울리는 달콤하고 힘찬 목소리에 주목!",
+      en: "PENTAGON's JINHO Announces '2026 JINHO FAN CONCERT \"Dear. You\" in JAPAN'"
+    }
+  },
+  {
+    id: "jung-dae-hyun-atpress-2026-02-24",
+    artist: "JUNG DAE HYUN",
+    date: "2026-02-24",
+    dateLabel: "2026.02.24",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/575088",
+    title: {
+      ja: "B.A.P出身 デヒョン 2026 JUNG DAE HYUN FANMEETING IN JAPAN “BLOOMING” 東京・大阪にて開催決定！",
+      ko: "B.A.P 출신 대현, 2026 JUNG DAE HYUN FANMEETING IN JAPAN “BLOOMING” 도쿄·오사카에서 개최 결정!",
+      en: "B.A.P's Daehyun to Hold '2026 JUNG DAE HYUN FANMEETING IN JAPAN \"BLOOMING\"' in Tokyo and Osaka"
+    }
+  },
+  {
+    id: "jung-dae-hyun-zaikei-2026-02-24",
+    artist: "JUNG DAE HYUN",
+    date: "2026-02-24",
+    dateLabel: "2026.02.24",
+    source: "財経新聞 プレスリリース",
+    url: "https://www.zaikei.co.jp/releases/3315807/",
+    title: {
+      ja: "B.A.P出身 デヒョン 2026 JUNG DAE HYUN FANMEETING IN JAPAN “BLOOMING” 東京・大阪にて開催決定！",
+      ko: "B.A.P 출신 대현, 2026 JUNG DAE HYUN FANMEETING IN JAPAN “BLOOMING” 도쿄·오사카에서 개최 결정!",
+      en: "B.A.P's Daehyun to Hold '2026 JUNG DAE HYUN FANMEETING IN JAPAN \"BLOOMING\"' in Tokyo and Osaka"
+    }
+  },
+  {
+    id: "jung-dae-hyun-kstyle-2026-02-24",
+    artist: "JUNG DAE HYUN",
+    date: "2026-02-24",
+    dateLabel: "2026.02.24",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2275799",
+    title: {
+      ja: "B.A.P出身デヒョン、3月に来日ファンミーティングが決定！東京・大阪にて開催",
+      ko: "B.A.P 출신 대현, 3월 방일 팬미팅 결정! 도쿄·오사카에서 개최",
+      en: "B.A.P's Daehyun to Hold Japan Fan Meetings in Tokyo and Osaka in March"
+    }
+  },
+  {
+    id: "jung-dae-hyun-kanpen-2026-02-24",
+    artist: "JUNG DAE HYUN",
+    date: "2026-02-24",
+    dateLabel: "2026.02.24",
+    source: "韓ペン（Kanpen）",
+    url: "http://kanpen.asia/archives/100219",
+    title: {
+      ja: "【チャン・デヒョン】B.A.P出身 デヒョン 「 2026 JUNG DAE HYUN FANMEETING IN JAPAN “BLOOMING”」 東京・大阪にて3月に開催決定！ファン待望の日本公演に期待が高まる！",
+      ko: "【정대현】B.A.P 출신 대현 「2026 JUNG DAE HYUN FANMEETING IN JAPAN “BLOOMING”」 도쿄·오사카에서 3월 개최 결정! 팬들이 기다리던 일본 공연에 기대가 높아진다!",
+      en: "[JUNG DAE HYUN] B.A.P's Daehyun to Bring '2026 JUNG DAE HYUN FANMEETING IN JAPAN \"BLOOMING\"' to Tokyo and Osaka in March"
+    }
+  },
+  {
+    id: "kik-atpress-2026-02-04",
+    artist: "KIK",
+    date: "2026-02-04",
+    dateLabel: "2026.02.04",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/572405",
+    title: {
+      ja: "韓国発ロックバンドユニット〈KIK〉 2026年3月、東京・大阪にて初のJAPAN単独公演開催決定！ 【KIK Asia Tour 2026】",
+      ko: "한국발 록 밴드 유닛 〈KIK〉, 2026년 3월 도쿄·오사카에서 첫 JAPAN 단독 공연 개최 결정! 【KIK Asia Tour 2026】",
+      en: "Korean Rock Band Unit KIK to Hold First Solo Japan Shows in Tokyo and Osaka in March 2026 — 'KIK Asia Tour 2026'"
+    }
+  },
+  {
+    id: "kik-zaikei-2026-02-04",
+    artist: "KIK",
+    date: "2026-02-04",
+    dateLabel: "2026.02.04",
+    source: "財経新聞 プレスリリース",
+    url: "https://www.zaikei.co.jp/releases/3289682/",
+    title: {
+      ja: "韓国発ロックバンドユニット〈KIK〉 2026年3月、東京・大阪にて初のJAPAN単独公演開催決定！ 【KIK Asia Tour 2026】",
+      ko: "한국발 록 밴드 유닛 〈KIK〉, 2026년 3월 도쿄·오사카에서 첫 JAPAN 단독 공연 개최 결정! 【KIK Asia Tour 2026】",
+      en: "Korean Rock Band Unit KIK to Hold First Solo Japan Shows in Tokyo and Osaka in March 2026 — 'KIK Asia Tour 2026'"
+    }
+  },
+  {
+    id: "kik-kstyle-2026-02-04",
+    artist: "KIK",
+    date: "2026-02-04",
+    dateLabel: "2026.02.04",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2274934",
+    title: {
+      ja: "PENTAGON ウソク率いるバンドKIK、3月に東京・大阪にて初の日本単独公演が決定！",
+      ko: "PENTAGON 우석이 이끄는 밴드 KIK, 3월 도쿄·오사카에서 첫 일본 단독 공연 결정!",
+      en: "KIK, the Band Led by PENTAGON's Wooseok, to Make Their Solo Japan Debut in Tokyo and Osaka in March"
+    }
+  },
+  {
+    id: "kik-korepo-2026-02-04",
+    artist: "KIK",
+    date: "2026-02-04",
+    dateLabel: "2026.02.04",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1633911",
+    title: {
+      ja: "韓国発ロックバンドユニット〈KIK〉 2026年3月、東京・大阪にて初のJAPAN単独公演開催決定！ 【KIK Asia Tour 2026】",
+      ko: "한국발 록 밴드 유닛 〈KIK〉, 2026년 3월 도쿄·오사카에서 첫 JAPAN 단독 공연 개최 결정! 【KIK Asia Tour 2026】",
+      en: "Korean Rock Band Unit KIK to Hold First Solo Japan Shows in Tokyo and Osaka in March 2026 — 'KIK Asia Tour 2026'"
+    }
+  },
+  /* ---------- 2018-2025 past shows ---------- */
   {
     id: "jinho-winter-bloom-atpress-2025-12-24",
     artist: "JINHO",
