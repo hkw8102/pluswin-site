@@ -2395,38 +2395,45 @@ section[id]{scroll-margin-top:80px}
 :where(html:not([data-theme="dark"])) .header-est{color:#4a4a55;border-color:rgba(23,23,28,.22)}
 :where(html:not([data-theme="dark"])) .header-est:hover{color:var(--accent);border-color:var(--accent)}
 /* ============================================================
-   2026-12-19 media / press coverage (home #press)
-   Lists articles that feature PLUSWIN (PRESSNOW etc.). One
-   .press-item per article; new ones go at the top of PRESS in data.js.
+   2026-12-20 media / press coverage (home #press)
+   The artist chips are tabs: the first one shows the newest 6
+   articles, each artist tab filters to that artist. Slim news
+   rows (2 columns on PC, 1 column at 600px and below); the tab
+   strip scrolls sideways in one line on phones.
    ============================================================ */
-.press-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.press-item{display:flex;min-width:0}
-.press-link{display:flex;flex-direction:column;gap:12px;width:100%;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:3px;background:var(--card);transition:border-color .3s var(--ease),background .3s,transform .3s var(--ease)}
-.press-link:hover{border-color:var(--line-2);background:var(--card-2);transform:translateY(-3px)}
-.press-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.press-source{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.3;color:var(--accent-ink);border:1px solid currentColor;padding:4px 10px;border-radius:100px;white-space:nowrap}
-.press-date{font-family:var(--mono);font-size:11px;color:var(--dim-2);letter-spacing:.04em}
-.press-title{font-size:clamp(16px,1.7vw,19px);font-weight:800;letter-spacing:-.01em;line-height:1.5;color:var(--txt);word-break:keep-all;overflow-wrap:anywhere;transition:color .25s var(--ease)}
-.press-desc{font-size:13px;line-height:1.85;color:var(--dim);text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
-.press-more{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;color:var(--txt)}
-.press-more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
-.press-link:hover .press-title{color:var(--accent-ink)}
-.press-link:hover .press-more svg{transform:translateX(3px)}
-.press-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (max-width:600px){.press-list{grid-template-columns:1fr}}
-/* artist-grouped releases (2026-12-20): artist chips, group heading, artist badge */
-.press-toolbar{display:flex;align-items:flex-start;gap:10px;margin-bottom:clamp(28px,3.4vw,42px)}
+.press-toolbar{display:flex;align-items:flex-start;gap:10px;margin-bottom:clamp(20px,2.6vw,30px);min-width:0}
 .press-nav-lab{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--dim-2);padding:8px 0;white-space:nowrap}
-.press-nav{display:flex;flex-wrap:wrap;gap:8px}
-.press-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:100px;background:var(--card);font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--dim);transition:border-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),background .25s}
+.press-nav{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.press-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:100px;background:var(--card);font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--dim);white-space:nowrap;transition:border-color .25s var(--ease),color .25s var(--ease),background .25s var(--ease)}
 .press-chip b{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
-.press-chip:hover{border-color:var(--line-2);background:var(--card-2);color:var(--txt);transform:translateY(-2px)}
+.press-chip:not([aria-selected="true"]):hover{border-color:var(--line-2);background:var(--card-2);color:var(--txt)}
 .press-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.press-group{margin-top:clamp(34px,4vw,52px);scroll-margin-top:96px}
-.press-group:first-child{margin-top:0}
-.press-group-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.press-group-name{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:900;letter-spacing:-.02em;line-height:1.15}
-.press-group-count{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase;margin-left:auto}
-.press-badges{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
-.press-artist{display:inline-flex;align-items:center;font-size:10px;font-weight:900;letter-spacing:.08em;line-height:1.3;color:var(--txt);background:var(--accent-soft);padding:4px 10px;border-radius:100px;white-space:nowrap}
-@media (max-width:600px){.press-toolbar{flex-direction:column;gap:8px}.press-nav-lab{padding:0}.press-group-count{margin-left:0}.press-more{min-height:24px}}
+.press-chip[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.press-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,2.8vw,40px);border-top:1px solid var(--line)}
+.press-item{min-width:0;border-bottom:1px solid var(--line)}
+.press-link{display:flex;flex-direction:column;gap:6px;width:100%;height:100%;padding:13px 10px 14px;border-radius:3px;transition:background .25s var(--ease)}
+.press-link:hover{background:var(--card)}
+.press-link:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.press-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:22px}
+.press-badges{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.press-source{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.3;color:var(--accent-ink);border:1px solid currentColor;padding:3px 9px;border-radius:100px;white-space:nowrap}
+.press-artist{display:inline-flex;align-items:center;font-size:10px;font-weight:900;letter-spacing:.06em;line-height:1.3;color:var(--txt);background:var(--accent-soft);padding:3px 9px;border-radius:100px;white-space:nowrap}
+.press-date{flex:0 0 70px;margin-left:auto;text-align:right;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.02em;white-space:nowrap}
+.press-date.is-empty{visibility:hidden}
+.press-row{display:flex;align-items:flex-start;gap:10px}
+.press-title{flex:1 1 auto;min-width:0;font-size:clamp(13.5px,1.1vw,15px);font-weight:700;letter-spacing:-.005em;line-height:1.5;color:var(--txt);word-break:keep-all;overflow-wrap:anywhere;transition:color .25s var(--ease);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.press-ext{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:-1px;color:var(--dim);transition:color .25s var(--ease),transform .25s var(--ease)}
+.press-ext svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.press-link:hover .press-title,.press-link:hover .press-ext{color:var(--accent-ink)}
+.press-link:hover .press-ext{transform:translate(2px,-2px)}
+.press-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+@media (max-width:600px){
+  .press-toolbar{flex-direction:column;align-items:stretch;gap:8px}
+  .press-nav-lab{padding:0}
+  .press-nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;width:100%;max-width:100%;padding:5px 2px 7px}
+  .press-nav::-webkit-scrollbar{display:none}
+  .press-chip{flex:0 0 auto}
+  .press-list{grid-template-columns:1fr}
+  .press-link{padding:13px 6px 14px}
+  .press-title{font-size:14px}
+}

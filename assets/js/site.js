@@ -339,51 +339,127 @@ function renderPillars() {
 }
 
 /* ---------- media / press coverage (home #press, data from PRESS) ----------
-   Grouped by artist. The artist chips jump to each group; every card also
-   carries an artist badge. PRESSNOW (EHJM) and ツナググ (HANSE) must stay. */
+   The artist chips are tabs (role="tab"). The first tab "all" shows the six
+   newest articles; each artist tab shows only that artist's articles. In the
+   "all" tab every row carries the artist badge; an artist tab leaves it out
+   because it would only repeat the tab. PRESSNOW (EHJM) and ツナググ (HANSE)
+   must stay within the newest six so both are on screen from the start. */
+const PRESS_TAB_ALL = "all";
+let pressTab = PRESS_TAB_ALL;
+
 function pressSlug(name) {
   return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+/* newest date first; undated listings (PODA, 韓ペン …) go last; same-day
+   ties keep the order they have in PRESS */
+function pressSorted(items) {
+  return items
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => {
+      if (a.p.date !== b.p.date) {
+        if (!a.p.date) return 1;
+        if (!b.p.date) return -1;
+        return a.p.date < b.p.date ? 1 : -1;
+      }
+      return a.i - b.i;
+    })
+    .map((x) => x.p);
+}
+
+function pressGroups() {
+  const named = (typeof PRESS_ARTISTS !== "undefined" && PRESS_ARTISTS.length) ? PRESS_ARTISTS : [];
+  const known = new Set(named);
+  const order = named.concat([...new Set(PRESS.map((p) => p.artist))].filter((a) => !known.has(a)));
+  return order
+    .map((name) => ({ name, slug: pressSlug(name), items: PRESS.filter((p) => p.artist === name) }))
+    .filter((g) => g.items.length);
+}
+
+function renderPressList() {
+  const wrap = $("#pressList");
+  if (!wrap || typeof PRESS === "undefined") return;
+  const all = pressTab === PRESS_TAB_ALL;
+  const items = all
+    ? pressSorted(PRESS).slice(0, 6)
+    : pressSorted(PRESS.filter((p) => pressSlug(p.artist) === pressTab));
+  const row = (p) => `
+    <li class="press-item">
+      <a class="press-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-ga="press_click">
+        <span class="press-meta">
+          <span class="press-badges">
+            <span class="press-source">${esc(p.source)}</span>
+            ${all ? `<span class="press-artist">${esc(p.artist)}</span>` : ""}
+          </span>
+          ${p.dateLabel
+            ? `<time class="press-date" datetime="${esc(p.date)}">${esc(p.dateLabel)}</time>`
+            : `<span class="press-date is-empty" aria-hidden="true"></span>`}
+        </span>
+        <span class="press-row">
+          <strong class="press-title">${esc(p.title[lang] || p.title.ja)}</strong>
+          <span class="press-ext" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </span>
+        <span class="press-sr">${esc(t("press.newTab"))}</span>
+      </a>
+    </li>`;
+  wrap.innerHTML = `<ul class="press-list">${items.map(row).join("")}</ul>`;
+  wrap.setAttribute("role", "tabpanel");
+  wrap.setAttribute("aria-labelledby", "press-tab-" + pressTab);
+}
+
+function selectPressTab(id) {
+  pressTab = id;
+  $$("#pressNav [data-press-tab]").forEach((b) => {
+    const on = b.getAttribute("data-press-tab") === id;
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.setAttribute("tabindex", on ? "0" : "-1");
+    b.classList.toggle("is-active", on);
+  });
+  renderPressList();
+}
+
+function bindPressTabs(nav) {
+  if (nav._pressBound) return;
+  nav._pressBound = true;
+  nav.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-press-tab]");
+    if (btn) selectPressTab(btn.getAttribute("data-press-tab"));
+  });
+  nav.addEventListener("keydown", (e) => {
+    const btns = $$('[role="tab"]', nav);
+    const i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    let n = -1;
+    if (e.key === "ArrowRight") n = (i + 1) % btns.length;
+    else if (e.key === "ArrowLeft") n = (i - 1 + btns.length) % btns.length;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = btns.length - 1;
+    if (n < 0) return;
+    e.preventDefault();
+    btns[n].focus();
+    selectPressTab(btns[n].getAttribute("data-press-tab"));
+  });
 }
 
 function renderPress() {
   const wrap = $("#pressList");
   const nav = $("#pressNav");
   if (!wrap || typeof PRESS === "undefined") return;
-  const named = (typeof PRESS_ARTISTS !== "undefined" && PRESS_ARTISTS.length) ? PRESS_ARTISTS : [];
-  const known = new Set(named);
-  const order = named.concat([...new Set(PRESS.map((p) => p.artist))].filter((a) => !known.has(a)));
-  const groups = order
-    .map((name) => ({ name, items: PRESS.filter((p) => p.artist === name) }))
-    .filter((g) => g.items.length);
+  const groups = pressGroups();
+  const ids = [PRESS_TAB_ALL].concat(groups.map((g) => g.slug));
+  if (!ids.includes(pressTab)) pressTab = PRESS_TAB_ALL;
   if (nav) {
-    nav.innerHTML = groups.map((g) => `
-      <a class="press-chip" href="#press-${pressSlug(g.name)}">
-        <span>${esc(g.name)}</span><b>${g.items.length}</b>
-      </a>`).join("");
+    const tab = (id, label, count) => {
+      const on = id === pressTab;
+      return `<button type="button" class="press-chip${on ? " is-active" : ""}" role="tab" id="press-tab-${id}" aria-selected="${on ? "true" : "false"}" aria-controls="pressList" tabindex="${on ? "0" : "-1"}" data-press-tab="${id}"><span>${esc(label)}</span>${count == null ? "" : `<b>${count}</b>`}</button>`;
+    };
+    nav.innerHTML = [
+      tab(PRESS_TAB_ALL, t("press.tabAll"), null),
+      ...groups.map((g) => tab(g.slug, g.name, g.items.length))
+    ].join("");
+    bindPressTabs(nav);
   }
-  const card = (p) => `
-    <li class="press-item">
-      <a class="press-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-ga="press_click">
-        <span class="press-meta">
-          <span class="press-badges">
-            <span class="press-artist">${esc(p.artist)}</span>
-            <span class="press-source">${esc(p.source)}</span>
-          </span>
-          ${p.dateLabel ? `<time class="press-date" datetime="${esc(p.date)}">${esc(p.dateLabel)}</time>` : ""}
-        </span>
-        <strong class="press-title">${esc(p.title[lang] || p.title.ja)}</strong>
-        <span class="press-desc">${esc(p.desc[lang] || p.desc.ja)}</span>
-        <span class="press-more">${esc(t("press.read"))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-      </a>
-    </li>`;
-  wrap.innerHTML = groups.map((g) => `
-    <section class="press-group" id="press-${pressSlug(g.name)}" data-artist="${esc(g.name)}">
-      <div class="press-group-head">
-        <h3 class="press-group-name">${esc(g.name)}</h3>
-        <span class="press-group-count">${esc(t(g.items.length === 1 ? "press.countOne" : "press.count").replace("{n}", g.items.length))}</span>
-      </div>
-      <ul class="press-list">${g.items.map(card).join("")}</ul>
-    </section>`).join("");
+  renderPressList();
 }
 
 /* ---------- artists (under the pillars) ---------- */
