@@ -52,6 +52,10 @@ const T = {
     "events.pastLess": "閉じる",
     "events.pastShows": "公演",
     "archive.totalNote": "全公演 {total}（K-LOVERS FES {kl}回・定期公演を含む）",
+    "archpress.eyebrow": "MEDIA / PRESS",
+    "archpress.title": "過去公演のメディア掲載",
+    "archpress.desc": "プラスウインが企画・制作・運営してきた過去の公演を取り上げた、プレスリリース配信サイト・メディアの記事をまとめています。",
+    "archpress.aria": "過去公演のメディア掲載一覧",
     "guide.title": "注意事項・ガイドライン",
     "guide.lead": "以下はプラスウイン主催公演に共通するルールです。公演ごとに内容が異なる場合がありますので、各公演の案内もあわせてご確認ください。",
     "events.ticket": "チケット",
@@ -322,6 +326,10 @@ const T = {
     "events.pastLess": "접기",
     "events.pastShows": "공연",
     "archive.totalNote": "전체 공연 {total} (K-LOVERS FES {kl}회·정기 공연 포함)",
+    "archpress.eyebrow": "MEDIA / PRESS",
+    "archpress.title": "지난 공연 언론 보도",
+    "archpress.desc": "플러스윈이 기획·제작·운영한 지난 공연을 소개한 보도자료 배포 사이트·미디어 기사를 모았습니다.",
+    "archpress.aria": "지난 공연 언론 보도 목록",
     "guide.title": "공연·특전회 주의사항",
     "guide.lead": "아래는 플러스윈 주최 공연의 공통 규칙입니다. 공연마다 내용이 다를 수 있으니 각 공연 안내도 함께 확인해 주세요.",
     "events.ticket": "예매하기",
@@ -592,6 +600,10 @@ const T = {
     "events.pastLess": "Show less",
     "events.pastShows": "shows",
     "archive.totalNote": "All shows: {total} (incl. {kl} K-LOVERS FES editions and the monthly series)",
+    "archpress.eyebrow": "MEDIA / PRESS",
+    "archpress.title": "Past Shows in the Media",
+    "archpress.desc": "Press releases and media articles featuring past shows PLUSWIN has planned, produced and operated.",
+    "archpress.aria": "Past show media coverage",
     "guide.title": "Guidelines & precautions",
     "guide.lead": "These rules apply to PLUSWIN-produced shows. Details can differ by event, so please also check each show's own notice.",
     "events.ticket": "Tickets",
@@ -1331,6 +1343,7 @@ const PRESS = [
   {
     id: "ehjm-pressnow-2026-12-19",
     artist: "EHJM",
+    showEnd: "2027-02-14",
     date: "2026-12-19",
     dateLabel: "2026.12.19",
     source: "PRESSNOW プレスリリース",
@@ -1349,6 +1362,7 @@ const PRESS = [
   {
     id: "ehjm-korepo-2026-12-19",
     artist: "EHJM",
+    showEnd: "2027-02-14",
     date: "2026-12-19",
     dateLabel: "2026.12.19",
     source: "Korepo",
@@ -1367,6 +1381,7 @@ const PRESS = [
   {
     id: "ehjm-prerele-2026-12-18",
     artist: "EHJM",
+    showEnd: "2027-02-14",
     date: "2026-12-18",
     dateLabel: "2026.12.18",
     source: "ぷれりり プレスリリース",
@@ -1385,6 +1400,7 @@ const PRESS = [
   {
     id: "ehjm-zero-press-2026-12-19",
     artist: "EHJM",
+    showEnd: "2027-02-14",
     date: "2026-12-19",
     dateLabel: "2026.12.19",
     source: "Zero Press",
@@ -1405,6 +1421,7 @@ const PRESS = [
   {
     id: "hanse-tsunagugu-2026-12-18",
     artist: "HANSE",
+    showEnd: "2027-02-27",
     date: "2026-12-18",
     dateLabel: "2026.12.18",
     source: "ツナググ プレスリリース",
@@ -1423,6 +1440,7 @@ const PRESS = [
   {
     id: "hanse-poda-2027",
     artist: "HANSE",
+    showEnd: "2027-02-27",
     date: "",
     dateLabel: "",
     source: "PODA",
@@ -1441,6 +1459,7 @@ const PRESS = [
   {
     id: "hanse-asianhana-2026-11-09",
     artist: "HANSE",
+    showEnd: "2027-02-27",
     date: "2026-11-09",
     dateLabel: "2026.11.09",
     source: "アジアンハナ",
@@ -1461,6 +1480,7 @@ const PRESS = [
   {
     id: "ken-prerele-2026-12-11",
     artist: "KEN",
+    showEnd: "2026-12-20",
     date: "2026-12-11",
     dateLabel: "2026.12.11",
     source: "ぷれりり プレスリリース",
@@ -1479,6 +1499,7 @@ const PRESS = [
   {
     id: "ken-korepo-2026-12-13",
     artist: "KEN",
+    showEnd: "2026-12-20",
     date: "2026-12-13",
     dateLabel: "2026.12.13",
     source: "Korepo",
@@ -1497,6 +1518,7 @@ const PRESS = [
   {
     id: "ken-asianhana-2026-12-12",
     artist: "KEN",
+    showEnd: "2026-12-20",
     date: "2026-12-12",
     dateLabel: "2026.12.12",
     source: "アジアンハナ",
@@ -1515,6 +1537,7 @@ const PRESS = [
   {
     id: "ken-mainichikpop-2026-12-01",
     artist: "KEN",
+    showEnd: "2026-12-20",
     date: "2026-12-01",
     dateLabel: "2026.12.01",
     source: "まいにちKポ",
@@ -1533,6 +1556,7 @@ const PRESS = [
   {
     id: "ken-kanpen",
     artist: "KEN",
+    showEnd: "2026-12-20",
     date: "",
     dateLabel: "",
     source: "韓ペン（Kanpen）",
@@ -1551,6 +1575,7 @@ const PRESS = [
   {
     id: "ken-poda-2026",
     artist: "KEN",
+    showEnd: "2026-12-20",
     date: "",
     dateLabel: "",
     source: "PODA",
@@ -1571,6 +1596,7 @@ const PRESS = [
   {
     id: "hyuk-korepo-2026-11-11",
     artist: "HYUK",
+    showEnd: "2026-12-27",
     date: "2026-11-11",
     dateLabel: "2026.11.11",
     source: "Korepo",
@@ -1589,6 +1615,7 @@ const PRESS = [
   {
     id: "hyuk-asianhana-2026-11-11",
     artist: "HYUK",
+    showEnd: "2026-12-27",
     date: "2026-11-11",
     dateLabel: "2026.11.11",
     source: "アジアンハナ",
@@ -1607,6 +1634,7 @@ const PRESS = [
   {
     id: "hyuk-wowkorea-2026-11-12",
     artist: "HYUK",
+    showEnd: "2026-12-27",
     date: "2026-11-12",
     dateLabel: "2026.11.12",
     source: "Wow!Korea（Infoseek）",
@@ -1625,6 +1653,7 @@ const PRESS = [
   {
     id: "hyuk-poda-2026",
     artist: "HYUK",
+    showEnd: "2026-12-27",
     date: "",
     dateLabel: "",
     source: "PODA",
@@ -1645,6 +1674,7 @@ const PRESS = [
   {
     id: "daehan-atpress-2026-03-04",
     artist: "DAEHAN",
+    showEnd: "2026-12-27",
     date: "2026-03-04",
     dateLabel: "2026.03.04",
     source: "@Press",
@@ -1663,6 +1693,7 @@ const PRESS = [
   {
     id: "daehan-zaikei-2026-03-04",
     artist: "DAEHAN",
+    showEnd: "2026-12-27",
     date: "2026-03-04",
     dateLabel: "2026.03.04",
     source: "財経新聞 プレスリリース",
@@ -1681,6 +1712,7 @@ const PRESS = [
   {
     id: "daehan-3rdnews-2026-03-04",
     artist: "DAEHAN",
+    showEnd: "2026-12-27",
     date: "2026-03-04",
     dateLabel: "2026.03.04",
     source: "サードニュース",
@@ -1699,6 +1731,7 @@ const PRESS = [
   {
     id: "daehan-poda-2026-11",
     artist: "DAEHAN",
+    showEnd: "2026-12-27",
     date: "",
     dateLabel: "",
     source: "PODA",
@@ -1719,6 +1752,7 @@ const PRESS = [
   {
     id: "eru-korepo-2026-11-09",
     artist: "ERU",
+    showEnd: "2026-12-12",
     date: "2026-11-09",
     dateLabel: "2026.11.09",
     source: "Korepo",
@@ -1737,6 +1771,7 @@ const PRESS = [
   {
     id: "eru-asianhana-2026-11-09",
     artist: "ERU",
+    showEnd: "2026-12-12",
     date: "2026-11-09",
     dateLabel: "2026.11.09",
     source: "アジアンハナ",
@@ -1755,6 +1790,7 @@ const PRESS = [
   {
     id: "eru-prerele-2026-12-10",
     artist: "ERU",
+    showEnd: "2026-12-12",
     date: "2026-12-10",
     dateLabel: "2026.12.10",
     source: "ぷれりり プレスリリース",
@@ -1773,6 +1809,7 @@ const PRESS = [
   {
     id: "eru-poda-2026",
     artist: "ERU",
+    showEnd: "2026-12-12",
     date: "",
     dateLabel: "",
     source: "PODA",
@@ -1793,6 +1830,7 @@ const PRESS = [
   {
     id: "jinho-korepo-2026-11-24",
     artist: "JINHO",
+    showEnd: "2027-01-17",
     date: "2026-11-24",
     dateLabel: "2026.11.24",
     source: "Korepo",
@@ -1811,6 +1849,7 @@ const PRESS = [
   {
     id: "jinho-asianhana-2026-11-25",
     artist: "JINHO",
+    showEnd: "2027-01-17",
     date: "2026-11-25",
     dateLabel: "2026.11.25",
     source: "アジアンハナ",
@@ -1829,6 +1868,7 @@ const PRESS = [
   {
     id: "jinho-wowkorea-2026-11-24",
     artist: "JINHO",
+    showEnd: "2027-01-17",
     date: "2026-11-24",
     dateLabel: "2026.11.24",
     source: "Wow!Korea（Infoseek）",
@@ -1847,6 +1887,7 @@ const PRESS = [
   {
     id: "jinho-kanpen",
     artist: "JINHO",
+    showEnd: "2027-01-17",
     date: "",
     dateLabel: "",
     source: "韓ペン（Kanpen）",
@@ -1865,6 +1906,7 @@ const PRESS = [
   {
     id: "jinho-tocpress-2026-11-28",
     artist: "JINHO",
+    showEnd: "2027-01-17",
     date: "2026-11-28",
     dateLabel: "2026.11.28",
     source: "TOCpress",
@@ -1883,6 +1925,7 @@ const PRESS = [
   {
     id: "jinho-poda-2026-12-10",
     artist: "JINHO",
+    showEnd: "2027-01-17",
     date: "2026-12-10",
     dateLabel: "2026.12.10",
     source: "PODA",
@@ -1903,6 +1946,7 @@ const PRESS = [
   {
     id: "frame-the-x-poda-2026",
     artist: "FRAME THE X",
+    showEnd: "2026-12-30",
     date: "",
     dateLabel: "",
     source: "PODA",
@@ -1916,6 +1960,496 @@ const PRESS = [
       ja: "公演情報サイトPODAに、12月20日〜30日のPLUSWIN HALL OSAKA公演と名古屋公演を掲載。",
       ko: "공연 정보 사이트 PODA에 12월 20일~30일 PLUSWIN HALL OSAKA 공연과 나고야 공연이 게재.",
       en: "Event guide PODA lists the 20–30 December shows at PLUSWIN HALL OSAKA and the Nagoya dates."
+    }
+  }
+];
+
+/* ---------- past-show media coverage (archive.html) ----------
+   Articles about PLUSWIN shows up to 2025, kept off the home page so
+   its MEDIA / PRESS tabs stay focused on the current runs. Every URL was
+   checked on 2026-12-20: it opens (HTTP 200) and carries the show article.
+   These have no showEnd, so they live on archive.html only. Home PRESS
+   articles join this list automatically after showEnd + 7 days (site.js). */
+const ARCHIVE_PRESS = [
+  {
+    id: "jinho-winter-bloom-atpress-2025-12-24",
+    artist: "JINHO",
+    date: "2025-12-24",
+    dateLabel: "2025.12.24",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/565760",
+    title: {
+      ja: "PENTAGON JINHO日本ファンコンサート「2026 JINHO FAN-CON “WINTER BLOOM” IN JAPAN」開催決定！",
+      ko: "PENTAGON JINHO 일본 팬콘서트 「2026 JINHO FAN-CON “WINTER BLOOM” IN JAPAN」 개최 결정!",
+      en: "PENTAGON's JINHO Announces Japan Fan Concert '2026 JINHO FAN-CON WINTER BLOOM IN JAPAN'"
+    }
+  },
+  {
+    id: "hayeon-korepo-2025-11-21",
+    artist: "HAYEON",
+    date: "2025-11-21",
+    dateLabel: "2025.11.21",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1610273",
+    title: {
+      ja: "HAYEON、日本で初の大阪単独公演開催決定！ “HAYEON – The First Bloom in Osaka”",
+      ko: "HAYEON, 일본 첫 오사카 단독 공연 개최 결정! “HAYEON – The First Bloom in Osaka”",
+      en: "HAYEON to Hold First Solo Show in Osaka — 'HAYEON – The First Bloom in Osaka'"
+    }
+  },
+  {
+    id: "lim-seul-ong-korepo-2025-11-12",
+    artist: "LIM SEUL-ONG",
+    date: "2025-11-12",
+    dateLabel: "2025.11.12",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1607134",
+    title: {
+      ja: "『2AM』イム・スロン、2025年ソロアジアツアー開催中！ 東京＆大阪は12月に合計4回公演「ONGBOARDING」",
+      ko: "『2AM』임슬옹, 2025년 솔로 아시아 투어 개최 중! 도쿄·오사카 12월 총 4회 공연 「ONGBOARDING」",
+      en: "2AM's Lim Seul-ong on His 2025 Asia Tour — Four Shows in Tokyo and Osaka in December"
+    }
+  },
+  {
+    id: "lim-seul-ong-atpress-2025-11-06",
+    artist: "LIM SEUL-ONG",
+    date: "2025-11-06",
+    dateLabel: "2025.11.06",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/555722",
+    title: {
+      ja: "『2AM』イム・スロンが2025年ソロアジアツアー開催中！ 東京＆大阪は12月に合計4回の公演を開催予定",
+      ko: "『2AM』임슬옹, 2025년 솔로 아시아 투어 개최 중! 도쿄·오사카 12월 총 4회 공연 예정",
+      en: "2AM's Lim Seul-ong Continues 2025 Asia Tour with Four December Shows in Tokyo and Osaka"
+    }
+  },
+  {
+    id: "hanse-autumn-korepo-2025-10-24",
+    artist: "HANSE",
+    date: "2025-10-24",
+    dateLabel: "2025.10.24",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1601045",
+    title: {
+      ja: "VICTON出身HANSE（ハンセ）、10月に大阪で「HANSE JAPAN LIVE 2025 AUTUMN」開催決定！",
+      ko: "VICTON 출신 HANSE(한세), 10월 오사카에서 「HANSE JAPAN LIVE 2025 AUTUMN」 개최 결정!",
+      en: "VICTON's HANSE to Bring 'HANSE JAPAN LIVE 2025 AUTUMN' to Osaka in October"
+    }
+  },
+  {
+    id: "hanse-autumn-prtimes-2025-10-23",
+    artist: "HANSE",
+    date: "2025-10-23",
+    dateLabel: "2025.10.23",
+    source: "PR TIMES",
+    url: "https://prtimes.jp/main/html/rd/p/000000004.000058279.html",
+    title: {
+      ja: "VICTON出身HANSE（ハンセ）、10月に大阪にてライブ開催決定！「HANSE JAPAN LIVE 2025 AUTUMN」",
+      ko: "VICTON 출신 HANSE(한세), 10월 오사카 라이브 개최 결정! 「HANSE JAPAN LIVE 2025 AUTUMN」",
+      en: "VICTON's HANSE Announces Osaka Live 'HANSE JAPAN LIVE 2025 AUTUMN' for October"
+    }
+  },
+  {
+    id: "crazangel-korepo-2025-08-28",
+    artist: "CRAZANGEL",
+    date: "2025-08-28",
+    dateLabel: "2025.08.28",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1583542",
+    title: {
+      ja: "韓国出身4人組ガールズグループ「CRAZANGEL」初来日、入場無料の「CRAZANGEL JAPAN PRE-DEBUT SHOWCASE」開催",
+      ko: "한국 출신 4인조 걸그룹 「CRAZANGEL」 첫 방일, 입장 무료 「CRAZANGEL JAPAN PRE-DEBUT SHOWCASE」 개최",
+      en: "CRAZANGEL to Make Their Japan Debut with Free 'CRAZANGEL JAPAN PRE-DEBUT SHOWCASE'"
+    }
+  },
+  {
+    id: "crazangel-kstyle-2025-08-28",
+    artist: "CRAZANGEL",
+    date: "2025-08-28",
+    dateLabel: "2025.08.28",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2267041",
+    title: {
+      ja: "CrazAngelが初来日！入場無料のショーケースライブを8月30日＆31日に開催",
+      ko: "CrazAngel 첫 방일! 입장 무료 쇼케이스 라이브를 8월 30일·31일 개최",
+      en: "CrazAngel Visits Japan for the First Time — Free Showcase Live on 30–31 August"
+    }
+  },
+  {
+    id: "ken-tokyo-atpress-2025-07-02",
+    artist: "KEN",
+    date: "2025-07-02",
+    dateLabel: "2025.07.02",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/441345",
+    title: {
+      ja: "VIXX KEN 大阪に続き東京公演開催が決定！「2025 KEN MEET&GREET in Tokyo」",
+      ko: "VIXX KEN, 오사카에 이어 도쿄 공연 개최 결정! 「2025 KEN MEET&GREET in Tokyo」",
+      en: "VIXX's KEN Adds Tokyo Dates to '2025 KEN MEET&GREET in Tokyo' After Osaka"
+    }
+  },
+  {
+    id: "epts-ookini-korepo-2025-06-13",
+    artist: "EPIC TRAVELS",
+    date: "2025-06-13",
+    dateLabel: "2025.06.13",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1558857",
+    title: {
+      ja: "EPIC TRAVELS（EPTS）スペシャルライブ＆ファンミーティングが大阪で開催決定！“2025 EPTS SPECIAL LIVE & FANMEETING ‘OOKINI′”",
+      ko: "EPIC TRAVELS(EPTS) 스페셜 라이브 & 팬미팅 오사카 개최 결정! “2025 EPTS SPECIAL LIVE & FANMEETING ‘OOKINI′”",
+      en: "EPIC TRAVELS (EPTS) to Hold Special Live & Fan Meeting in Osaka"
+    }
+  },
+  {
+    id: "epts-ookini-atpress-2025-06-13",
+    artist: "EPIC TRAVELS",
+    date: "2025-06-13",
+    dateLabel: "2025.06.13",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/439296",
+    title: {
+      ja: "EPIC TRAVELS（EPTS）スペシャルライブ＆ファンミーティングが大阪で開催決定！「2025 EPTS SPECIAL LIVE & FANMEETING 'OOKINI'」",
+      ko: "EPIC TRAVELS(EPTS) 스페셜 라이브 & 팬미팅 오사카 개최 결정! 「2025 EPTS SPECIAL LIVE & FANMEETING 'OOKINI'」",
+      en: "EPIC TRAVELS (EPTS) Announce Osaka Special Live & Fan Meeting '2025 EPTS SPECIAL LIVE & FANMEETING OOKINI'"
+    }
+  },
+  {
+    id: "hanse-june-zaikei-2025-06-02",
+    artist: "HANSE",
+    date: "2025-06-02",
+    dateLabel: "2025.06.02",
+    source: "財経新聞",
+    url: "https://www.zaikei.co.jp/releases/2950314/",
+    title: {
+      ja: "VICTON出身 HANSE（ハンセ）、6月にファンイベントの開催が決定！",
+      ko: "VICTON 출신 HANSE(한세), 6월 팬 이벤트 개최 결정!",
+      en: "VICTON's HANSE to Hold Fan Events in June"
+    }
+  },
+  {
+    id: "choi-sung-yun-atpress-2025-05-27",
+    artist: "CHOI SUNG YUN",
+    date: "2025-05-27",
+    dateLabel: "2025.05.27",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/437288",
+    title: {
+      ja: "CHOI SUNG YUN（チェ・ソンユン）THE 1ST FAN MEETING “ALL about Yun in OSAKA”と“TOKYO”開催が決定！",
+      ko: "CHOI SUNG YUN(최성윤) THE 1ST FAN MEETING “ALL about Yun in OSAKA”·“TOKYO” 개최 결정!",
+      en: "CHOI SUNG YUN to Hold 'THE 1ST FAN MEETING ALL about Yun' in Osaka and Tokyo"
+    }
+  },
+  {
+    id: "ehyuk-atpress-2025-03-31",
+    artist: "E.HYUK",
+    date: "2025-03-31",
+    dateLabel: "2025.03.31",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/431563",
+    title: {
+      ja: "NORAZO出身のE.HYUK、大阪で単独公演が確定！「E.HYUK JAPAN LIVE 2025」",
+      ko: "NORAZO 출신 E.HYUK, 오사카 단독 공연 확정! 「E.HYUK JAPAN LIVE 2025」",
+      en: "NORAZO's E.HYUK Confirms Solo Show in Osaka — 'E.HYUK JAPAN LIVE 2025'"
+    }
+  },
+  {
+    id: "wooseok-korepo-2025-03-30",
+    artist: "WOOSEOK",
+    date: "2025-03-30",
+    dateLabel: "2025.03.30",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1533311",
+    title: {
+      ja: "PENTAGON出身WOOSEOK（ウソク）、フルバンド公演'火(花)'が大阪で4月5日・6日に開催決定！",
+      ko: "PENTAGON 출신 WOOSEOK(우석), 풀밴드 공연 '火(花)' 오사카 4월 5일·6일 개최 결정!",
+      en: "PENTAGON's WOOSEOK Brings Full-Band Show 'Hwa' to Osaka on 5–6 April"
+    }
+  },
+  {
+    id: "wooseok-atpress-2025-03-29",
+    artist: "WOOSEOK",
+    date: "2025-03-29",
+    dateLabel: "2025.03.29",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/431307",
+    title: {
+      ja: "PENTAGON出身のWOOSEOK、フルバンド公演'火(花)'が大阪で4月5日・6日に開催決定！",
+      ko: "PENTAGON 출신 WOOSEOK, 풀밴드 공연 '火(花)' 오사카 4월 5일·6일 개최 결정!",
+      en: "PENTAGON's WOOSEOK to Perform Full-Band Show 'Hwa' in Osaka on 5–6 April"
+    }
+  },
+  {
+    id: "ken-osaka-korepo-2025-03-22",
+    artist: "KEN",
+    date: "2025-03-22",
+    dateLabel: "2025.03.22",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1530743",
+    title: {
+      ja: "VIXX KEN（ケン）、4月に大阪で単独イベント開催決定!!“2025 KEN MEET&GREET in Osaka”",
+      ko: "VIXX KEN, 4월 오사카 단독 이벤트 개최 결정!! “2025 KEN MEET&GREET in Osaka”",
+      en: "VIXX's KEN to Hold Solo Event in Osaka in April — '2025 KEN MEET&GREET in Osaka'"
+    }
+  },
+  {
+    id: "ken-osaka-atpress-2025-03-21",
+    artist: "KEN",
+    date: "2025-03-21",
+    dateLabel: "2025.03.21",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/430341",
+    title: {
+      ja: "VIXX KEN、4月に大阪で単独イベント開催決定!!“2025 KEN MEET&GREET in Osaka”",
+      ko: "VIXX KEN, 4월 오사카 단독 이벤트 개최 결정!! “2025 KEN MEET&GREET in Osaka”",
+      en: "VIXX's KEN Announces April Solo Event in Osaka — '2025 KEN MEET&GREET in Osaka'"
+    }
+  },
+  {
+    id: "jung-seungwon-atpress-2025-02-21",
+    artist: "JUNG SEUNGWON",
+    date: "2025-02-21",
+    dateLabel: "2025.02.21",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/427015",
+    title: {
+      ja: "チョン・スンウォン、2025年3月に日本公演が確定！",
+      ko: "정승원(チョン・スンウォン), 2025년 3월 일본 공연 확정!",
+      en: "JUNG SEUNGWON Confirms Japan Shows in March 2025"
+    }
+  },
+  {
+    id: "sion-atpress-2025-01-08",
+    artist: "SION",
+    date: "2025-01-08",
+    dateLabel: "2025.01.08",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/421970",
+    title: {
+      ja: "シオン（Sion）、2025年2月に初の日本単独公演が確定！",
+      ko: "시온(Sion), 2025년 2월 첫 일본 단독 공연 확정!",
+      en: "SION Confirms First Solo Show in Japan for February 2025"
+    }
+  },
+  {
+    id: "zior-park-atpress-2024-12-23",
+    artist: "ZIOR PARK",
+    date: "2024-12-23",
+    dateLabel: "2024.12.23",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/421384",
+    title: {
+      ja: "ZIOR PARK、2025年2月に大阪で初の日本公演が確定！「REST IN PEACE ZIOR PARK IN JAPAN」",
+      ko: "ZIOR PARK, 2025년 2월 오사카 첫 일본 공연 확정! 「REST IN PEACE ZIOR PARK IN JAPAN」",
+      en: "ZIOR PARK Sets First Japan Show in Osaka for February 2025 — 'REST IN PEACE ZIOR PARK IN JAPAN'"
+    }
+  },
+  {
+    id: "kr-train-ballad-korepo-2024-12-19",
+    artist: "KR TRAIN",
+    date: "2024-12-19",
+    dateLabel: "2024.12.19",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1501465",
+    title: {
+      ja: "ボムジン、ジェイミー、パク・ヒョンギュ、イ・バダ出演「KR TRAIN」バラード公演を2025年1月に開催",
+      ko: "범진, 제이미, 박현규, 이바다 출연 「KR TRAIN」 발라드 공연 2025년 1월 개최",
+      en: "BUMJIN, Jamie, Park Hyun-kyu and Lee Bada to Headline 'KR TRAIN' Ballad Shows in January 2025"
+    }
+  },
+  {
+    id: "high4-atpress-2024-11-27",
+    artist: "HIGH4",
+    date: "2024-11-27",
+    dateLabel: "2024.11.27",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/418427",
+    title: {
+      ja: "HIGH4（ハイフォー）待望の復活「HIGH4 WAVE」JAPAN LIVE in OSAKA",
+      ko: "HIGH4의 복귀 「HIGH4 WAVE」 JAPAN LIVE in OSAKA",
+      en: "HIGH4 Return with 'HIGH4 WAVE' Japan Live in Osaka"
+    }
+  },
+  {
+    id: "unicode-korepo-2024-10-30",
+    artist: "UNICODE",
+    date: "2024-10-30",
+    dateLabel: "2024.10.30",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1483765",
+    title: {
+      ja: "全員日本人の新人K-POPアイドル「UNICODE」初の東京・大阪ツアー『TOGETHER UNICODE』が決定！",
+      ko: "전원 일본인 신인 K-POP 아이돌 「UNICODE」 첫 도쿄·오사카 투어 『TOGETHER UNICODE』 개최 결정!",
+      en: "All-Japanese K-POP Group UNICODE Announce First Tokyo–Osaka Tour 'TOGETHER UNICODE'"
+    }
+  },
+  {
+    id: "kr-train-hiphop-korepo-2024-10-03",
+    artist: "KR TRAIN",
+    date: "2024-10-03",
+    dateLabel: "2024.10.03",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1474199",
+    title: {
+      ja: "SLEEPY、U-Kwon、Brown Tigger出演『KR TRAIN FOR OSAKA, HIPHOP STATION VOL.1』を11/15・11/17に開催",
+      ko: "SLEEPY, U-Kwon, Brown Tigger 출연 『KR TRAIN FOR OSAKA, HIPHOP STATION VOL.1』 11/15·11/17 개최",
+      en: "SLEEPY, U-Kwon and Brown Tigger to Headline 'KR TRAIN FOR OSAKA, HIPHOP STATION VOL.1' on 15 & 17 November"
+    }
+  },
+  {
+    id: "friends-atpress-2024-09-26",
+    artist: "WOOSEOK",
+    date: "2024-09-26",
+    dateLabel: "2024.09.26",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/411553",
+    title: {
+      ja: "PENTAGON出身のウソクが手掛ける『FRIENDS Vol.1 Presented by WOOSEOK』、10月22日東京で開催決定！",
+      ko: "PENTAGON 출신 우석이 기획하는 『FRIENDS Vol.1 Presented by WOOSEOK』, 10월 22일 도쿄 개최 결정!",
+      en: "WOOSEOK Presents 'FRIENDS Vol.1 Presented by WOOSEOK' in Tokyo on 22 October"
+    }
+  },
+  {
+    id: "lee-seong-jong-atpress-2024-08-20",
+    artist: "LEE SEONG JONG",
+    date: "2024-08-20",
+    dateLabel: "2024.08.20",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/406276",
+    title: {
+      ja: "INFINITEのマンネ、ソンジョン待望の来日公演が決定！「2024 LEE SEONG JONG ASIA TOUR ＜もう一度＞ IN OSAKA」",
+      ko: "INFINITE 막내 성종, 기다리던 방일 공연 결정! 「2024 LEE SEONG JONG ASIA TOUR ＜もう一度＞ IN OSAKA」",
+      en: "INFINITE's LEE SEONG JONG Announces Japan Show '2024 LEE SEONG JONG ASIA TOUR: Once Again in Osaka'"
+    }
+  },
+  {
+    id: "choi-seon-atpress-2024-08-06",
+    artist: "CHOI SE-ON",
+    date: "2024-08-06",
+    dateLabel: "2024.08.06",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/405458",
+    title: {
+      ja: "【I-LAND SEASON1】出演のCHOI SE-ON来日決定！「2024 CHOI SE-ON 1st JAPAN FANMEETING」",
+      ko: "【I-LAND SEASON1】 출연 CHOI SE-ON 방일 결정! 「2024 CHOI SE-ON 1st JAPAN FANMEETING」",
+      en: "I-LAND Season 1's CHOI SE-ON to Visit Japan for '2024 CHOI SE-ON 1st JAPAN FANMEETING'"
+    }
+  },
+  {
+    id: "moon-hee-ok-korepo-2024-08-06",
+    artist: "MOON HEE OK",
+    date: "2024-08-06",
+    dateLabel: "2024.08.06",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1452804",
+    title: {
+      ja: "韓国トロット界の女四天王ムン・ヒオク、大阪での来日公演が決定！「MOON HEE OK JAPAN LIVE 2024」",
+      ko: "한국 트로트계 여성 4대 천왕 문희옥, 오사카 방일 공연 결정! 「MOON HEE OK JAPAN LIVE 2024」",
+      en: "Trot Star MOON HEE OK to Make Her Japan Debut in Osaka — 'MOON HEE OK JAPAN LIVE 2024'"
+    }
+  },
+  {
+    id: "wooseok-bulmung-korepo-2024-02-10",
+    artist: "WOOSEOK",
+    date: "2024-02-10",
+    dateLabel: "2024.02.10",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1390007",
+    title: {
+      ja: "PENTAGON出身ウソク、日本初の単独ファンミーティング『WOOSEOK 2024 JAPAN FAN MEETING “BULMUNG”』",
+      ko: "PENTAGON 출신 우석, 일본 첫 단독 팬미팅 『WOOSEOK 2024 JAPAN FAN MEETING “BULMUNG”』",
+      en: "PENTAGON's WOOSEOK to Hold First Solo Fan Meeting in Japan — 'WOOSEOK 2024 JAPAN FAN MEETING BULMUNG'"
+    }
+  },
+  {
+    id: "lim-youngmin-xmas-atpress-2023-12-25",
+    artist: "LIM YOUNG MIN",
+    date: "2023-12-25",
+    dateLabel: "2023.12.25",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/380285",
+    title: {
+      ja: "LIM YOUNG MIN、日本で誕生日にファンミーティング＆コンサート『2023 #LIMYOUNGMIN BIRTHDAY & CHRISTMAS』が開催決定！",
+      ko: "LIM YOUNG MIN, 일본에서 생일에 팬미팅 & 콘서트 『2023 #LIMYOUNGMIN BIRTHDAY & CHRISTMAS』 개최 결정!",
+      en: "LIM YOUNG MIN to Celebrate His Birthday with '2023 #LIMYOUNGMIN BIRTHDAY & CHRISTMAS' in Japan"
+    }
+  },
+  {
+    id: "lee-youngji-atpress-2023-12-15",
+    artist: "LEE YOUNGJI",
+    date: "2023-12-15",
+    dateLabel: "2023.12.15",
+    source: "@Press",
+    url: "https://www.atpress.ne.jp/news/379459",
+    title: {
+      ja: "MZ世代を代表するアーティスト“LEE YOUNGJI（イ・ヨンジ）”、LEE YOUNGJI 1st ASIA TOUR \"THE MAIN CHARACTER\"-TOKYO開催決定！",
+      ko: "MZ세대를 대표하는 아티스트 “LEE YOUNGJI(이영지)”, LEE YOUNGJI 1st ASIA TOUR \"THE MAIN CHARACTER\"-TOKYO 개최 결정!",
+      en: "LEE YOUNGJI Announces 'LEE YOUNGJI 1st ASIA TOUR THE MAIN CHARACTER – Tokyo'"
+    }
+  },
+  {
+    id: "lim-youngmin-kstyle-2023-10-18",
+    artist: "LIM YOUNG MIN",
+    date: "2023-10-18",
+    dateLabel: "2023.10.18",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2227458",
+    title: {
+      ja: "元AB6IX イム・ヨンミン、ソロとして初！日本で単独ファンミーティング＆コンサートを11月に開催",
+      ko: "전 AB6IX 임영민, 솔로로서 첫! 일본 단독 팬미팅 & 콘서트 11월 개최",
+      en: "Ex-AB6IX LIM YOUNG MIN to Hold First Solo Fan Meeting & Concert in Japan in November"
+    }
+  },
+  {
+    id: "lim-youngmin-korepo-2023-10-18",
+    artist: "LIM YOUNG MIN",
+    date: "2023-10-18",
+    dateLabel: "2023.10.18",
+    source: "Korepo",
+    url: "https://korepo.com/archives/1350395",
+    title: {
+      ja: "LIM YOUNG MINが、ソロとして日本で初の単独ファンミーティング＆コンサートを11月に開催！",
+      ko: "LIM YOUNG MIN, 솔로로서 일본 첫 단독 팬미팅 & 콘서트 11월 개최!",
+      en: "LIM YOUNG MIN Announces First Solo Fan Meeting & Concert in Japan for November"
+    }
+  },
+  {
+    id: "xenot-2018-kstyle-2018-11-02",
+    artist: "XENO-T",
+    date: "2018-11-02",
+    dateLabel: "2018.11.02",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2104145",
+    title: {
+      ja: "XENO-T、12月東京・大阪にてライブ＆ファンミーティング開催決定！今年のクリスマスは彼らと一緒に",
+      ko: "XENO-T, 12월 도쿄·오사카 라이브 & 팬미팅 개최 결정! 올 크리스마스는 그들과 함께",
+      en: "XENO-T to Hold Live & Fan Meeting in Tokyo and Osaka in December — Christmas with XENO-T"
+    }
+  },
+  {
+    id: "romeo-2018-korepo-2018-10-30",
+    artist: "ROMEO",
+    date: "2018-10-30",
+    dateLabel: "2018.10.30",
+    source: "Korepo",
+    url: "https://korepo.com/archives/517229",
+    title: {
+      ja: "「ROMEO 2018 LIVE -Christmas Time！-」開催のお知らせ",
+      ko: "「ROMEO 2018 LIVE -Christmas Time!-」 개최 안내",
+      en: "ROMEO Announce 'ROMEO 2018 LIVE -Christmas Time!-'"
+    }
+  },
+  {
+    id: "klovers-fes-2018-kstyle-2018-08-27",
+    artist: "K-LOVERS FES",
+    date: "2018-08-27",
+    dateLabel: "2018.08.27",
+    source: "Kstyle",
+    url: "https://kstyle.com/article.ksn?articleNo=2099815",
+    title: {
+      ja: "MR.MR＆ROMEO、大阪で開催される「K-LOVERS FES 2018」出演が決定！",
+      ko: "MR.MR & ROMEO, 오사카에서 열리는 「K-LOVERS FES 2018」 출연 결정!",
+      en: "MR.MR & ROMEO Confirmed for 'K-LOVERS FES 2018' in Osaka"
     }
   }
 ];

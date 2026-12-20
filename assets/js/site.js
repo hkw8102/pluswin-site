@@ -343,9 +343,45 @@ function renderPillars() {
    newest articles; each artist tab shows only that artist's articles. In the
    "all" tab every row carries the artist badge; an artist tab leaves it out
    because it would only repeat the tab. PRESSNOW (EHJM) and ツナググ (HANSE)
-   must stay within the newest six so both are on screen from the start. */
+   must stay within the newest six so both are on screen from the start.
+
+   Each home PRESS item carries showEnd (the last day of its artist's current
+   run). While today (Asia/Tokyo) is on or before showEnd + 7 days it stays
+   on the home page; from the next day it leaves the home tabs and list (a
+   tab with no articles left disappears) and joins the archive.html media
+   section automatically. An item without showEnd is archive-only. */
 const PRESS_TAB_ALL = "all";
 let pressTab = PRESS_TAB_ALL;
+const PRESS_MIGRATE_DAYS = 7;
+
+/* YYYY-MM-DD in Asia/Tokyo (the site's own calendar day) */
+function tokyoToday(now) {
+  const d = now || new Date();
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+    const g = (t) => (parts.find((x) => x.type === t) || {}).value || "";
+    return g("year") + "-" + g("month") + "-" + g("day");
+  } catch (e) {
+    return new Date(d.getTime() + 9 * 3600000).toISOString().slice(0, 10);
+  }
+}
+
+/* last day a home article still shows: showEnd + PRESS_MIGRATE_DAYS */
+function pressCutoff(showEnd) {
+  const ms = Date.parse(String(showEnd) + "T00:00:00Z");
+  return isNaN(ms) ? "" : new Date(ms + PRESS_MIGRATE_DAYS * 86400000).toISOString().slice(0, 10);
+}
+
+function pressIsArchived(p, today) {
+  if (!p || !p.showEnd) return true;
+  const cut = pressCutoff(p.showEnd);
+  return !cut || (today || tokyoToday()) > cut;
+}
+
+/* PRESS articles that are still on the home page */
+function homePress(today) {
+  return (typeof PRESS === "undefined" ? [] : PRESS).filter((p) => !pressIsArchived(p, today));
+}
 
 function pressSlug(name) {
   return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -367,22 +403,24 @@ function pressSorted(items) {
     .map((x) => x.p);
 }
 
-function pressGroups() {
+function pressGroups(today) {
+  const live = homePress(today);
   const named = (typeof PRESS_ARTISTS !== "undefined" && PRESS_ARTISTS.length) ? PRESS_ARTISTS : [];
   const known = new Set(named);
-  const order = named.concat([...new Set(PRESS.map((p) => p.artist))].filter((a) => !known.has(a)));
+  const order = named.concat([...new Set(live.map((p) => p.artist))].filter((a) => !known.has(a)));
   return order
-    .map((name) => ({ name, slug: pressSlug(name), items: PRESS.filter((p) => p.artist === name) }))
+    .map((name) => ({ name, slug: pressSlug(name), items: live.filter((p) => p.artist === name) }))
     .filter((g) => g.items.length);
 }
 
 function renderPressList() {
   const wrap = $("#pressList");
   if (!wrap || typeof PRESS === "undefined") return;
+  const live = homePress();
   const all = pressTab === PRESS_TAB_ALL;
   const items = all
-    ? pressSorted(PRESS).slice(0, 6)
-    : pressSorted(PRESS.filter((p) => pressSlug(p.artist) === pressTab));
+    ? pressSorted(live).slice(0, 6)
+    : pressSorted(live.filter((p) => pressSlug(p.artist) === pressTab));
   const row = (p) => `
     <li class="press-item">
       <a class="press-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-ga="press_click">
@@ -460,6 +498,47 @@ function renderPress() {
     bindPressTabs(nav);
   }
   renderPressList();
+}
+
+/* ---------- archive media coverage (archive.html #archivePressList) ----------
+   ARCHIVE_PRESS (fixed links for shows up to 2025, no showEnd) plus the home
+   PRESS articles whose show ended more than 7 days ago; newest date first. */
+function archivePressItems(today) {
+  const day = today || tokyoToday();
+  const fixed = (typeof ARCHIVE_PRESS !== "undefined") ? ARCHIVE_PRESS : [];
+  const moved = (typeof PRESS === "undefined") ? [] : PRESS.filter((p) => pressIsArchived(p, day));
+  return pressSorted(fixed.concat(moved));
+}
+
+function renderArchivePress() {
+  const wrap = $("#archivePressList");
+  if (!wrap) return;
+  const items = archivePressItems();
+  const row = (p) => {
+    const year = p.date ? String(p.date).slice(0, 4) : "";
+    const label = p.dateLabel || (p.date ? p.date.replace(/-/g, ".") : "");
+    return `
+    <li class="press-item">
+      <a class="press-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-ga="archive_press_click">
+        <span class="press-meta">
+          <span class="press-badges">
+            <span class="press-source">${esc(p.source)}</span>
+            ${year ? `<span class="press-year">${esc(year)}</span>` : ""}
+            <span class="press-artist">${esc(p.artist)}</span>
+          </span>
+          ${label
+            ? `<time class="press-date" datetime="${esc(p.date)}">${esc(label)}</time>`
+            : `<span class="press-date is-empty" aria-hidden="true"></span>`}
+        </span>
+        <span class="press-row">
+          <strong class="press-title">${esc(p.title[lang] || p.title.ja)}</strong>
+          <span class="press-ext" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </span>
+        <span class="press-sr">${esc(t("press.newTab"))}</span>
+      </a>
+    </li>`;
+  };
+  wrap.innerHTML = `<ul class="press-list">${items.map(row).join("")}</ul>`;
 }
 
 /* ---------- artists (under the pillars) ---------- */
@@ -1147,6 +1226,7 @@ function renderPage() {
   renderShowCount();
   renderPillars();
   renderPress();
+  renderArchivePress();
   renderArtists();
   renderNextChip();
   renderStandRules();
