@@ -510,12 +510,68 @@ function archivePressItems(today) {
   return pressSorted(fixed.concat(moved));
 }
 
-function renderArchivePress() {
+/* year an archive article belongs to: the article's own date year, else the
+   show's end year (or an explicit year) — undated listings (PODA, 韓ペン …)
+   still fall under the year of the show they covered */
+function archivePressYearOf(p) {
+  const d = String((p && (p.date || p.showEnd || p.year)) || "");
+  return d ? d.slice(0, 4) : "";
+}
+
+/* the year chips are tabs like the home artist chips: "all" shows every
+   article, a year shows only that year (years are counted from the list,
+   so a year with no articles never gets a chip) */
+const ARCHIVE_PRESS_TAB_ALL = "all";
+let archivePressYear = ARCHIVE_PRESS_TAB_ALL;
+
+function selectArchivePressTab(id) {
+  archivePressYear = id;
+  const nav = $("#archivePressNav");
+  if (nav) {
+    $$('[role="tab"]', nav).forEach((b) => {
+      const on = b.getAttribute("data-archive-press-tab") === id;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("tabindex", on ? "0" : "-1");
+      b.classList.toggle("is-active", on);
+    });
+  }
+  renderArchivePressList();
+}
+
+function bindArchivePressTabs(nav) {
+  if (nav._archPressBound) return;
+  nav._archPressBound = true;
+  nav.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-archive-press-tab]");
+    if (btn) selectArchivePressTab(btn.getAttribute("data-archive-press-tab"));
+  });
+  nav.addEventListener("keydown", (e) => {
+    const btns = $$('[role="tab"]', nav);
+    const i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    let n = -1;
+    if (e.key === "ArrowRight") n = (i + 1) % btns.length;
+    else if (e.key === "ArrowLeft") n = (i - 1 + btns.length) % btns.length;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = btns.length - 1;
+    if (n < 0) return;
+    e.preventDefault();
+    btns[n].focus();
+    selectArchivePressTab(btns[n].getAttribute("data-archive-press-tab"));
+  });
+}
+
+function renderArchivePressList() {
   const wrap = $("#archivePressList");
   if (!wrap) return;
-  const items = archivePressItems();
+  const all = archivePressItems();
+  if (archivePressYear !== ARCHIVE_PRESS_TAB_ALL && !all.some((p) => archivePressYearOf(p) === archivePressYear)) {
+    archivePressYear = ARCHIVE_PRESS_TAB_ALL;
+  }
+  const items = archivePressYear === ARCHIVE_PRESS_TAB_ALL
+    ? all
+    : all.filter((p) => archivePressYearOf(p) === archivePressYear);
   const row = (p) => {
-    const year = p.date ? String(p.date).slice(0, 4) : "";
     const label = p.dateLabel || (p.date ? p.date.replace(/-/g, ".") : "");
     return `
     <li class="press-item">
@@ -523,7 +579,6 @@ function renderArchivePress() {
         <span class="press-meta">
           <span class="press-badges">
             <span class="press-source">${esc(p.source)}</span>
-            ${year ? `<span class="press-year">${esc(year)}</span>` : ""}
             <span class="press-artist">${esc(p.artist)}</span>
           </span>
           ${label
@@ -539,6 +594,42 @@ function renderArchivePress() {
     </li>`;
   };
   wrap.innerHTML = `<ul class="press-list">${items.map(row).join("")}</ul>`;
+  wrap.setAttribute("role", "tabpanel");
+  wrap.setAttribute("aria-labelledby", "archpress-tab-" + archivePressYear);
+}
+
+function renderArchivePress() {
+  const wrap = $("#archivePressList");
+  if (!wrap) return;
+  const items = archivePressItems();
+  const years = [];
+  const counts = {};
+  items.forEach((p) => {
+    const y = archivePressYearOf(p);
+    if (!y) return;
+    if (!counts[y]) {
+      counts[y] = 0;
+      years.push(y);
+    }
+    counts[y] += 1;
+  });
+  years.sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+  if (archivePressYear !== ARCHIVE_PRESS_TAB_ALL && years.indexOf(archivePressYear) === -1) {
+    archivePressYear = ARCHIVE_PRESS_TAB_ALL;
+  }
+  const nav = $("#archivePressNav");
+  if (nav) {
+    const tab = (id, label, count) => {
+      const on = id === archivePressYear;
+      return `<button type="button" class="press-chip${on ? " is-active" : ""}" role="tab" id="archpress-tab-${id}" aria-selected="${on ? "true" : "false"}" aria-controls="archivePressList" tabindex="${on ? "0" : "-1"}" data-archive-press-tab="${id}"><span>${esc(label)}</span><b>${count}</b></button>`;
+    };
+    nav.innerHTML = [
+      tab(ARCHIVE_PRESS_TAB_ALL, t("archpress.tabAll"), items.length),
+      ...years.map((y) => tab(y, y, counts[y]))
+    ].join("");
+    bindArchivePressTabs(nav);
+  }
+  renderArchivePressList();
 }
 
 /* ---------- artists (under the pillars) ---------- */

@@ -2439,19 +2439,20 @@ section[id]{scroll-margin-top:80px}
 }
 /* ============================================================
    2026-12-20 archive media coverage (archive.html #archivePress)
-   Reuses the home .press-list / .press-row slim rows; adds a year
-   badge beside the source and artist badges. Articles whose show
-   ended over 7 days ago move here from the home #press list.
+   Reuses the home .press-list / .press-row slim rows and .press-nav
+   year tabs (All + every year that has an article). Badges are the
+   source and artist only — the date sits on the right. Articles whose
+   show ended over 7 days ago move here from the home #press list.
    ============================================================ */
 .arch-press-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(14px,3vw,48px);align-items:end;margin-bottom:clamp(20px,2.8vw,32px)}
 .arch-press-head .sec-title{font-size:clamp(1.5rem,2.8vw,2.2rem)}
 .arch-press-head .sec-desc{max-width:62ch}
+.arch-press-toolbar{min-width:0}
 .arch-press-panel{min-width:0}
-.press-year{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;line-height:1.3;color:var(--dim);border:1px solid var(--line-2);padding:3px 8px;border-radius:100px;white-space:nowrap}
 @media (max-width:760px){
   .arch-press-head{grid-template-columns:1fr;gap:10px;align-items:start}
 }
 @media (max-width:360px){
   .arch-press-panel .press-badges{gap:4px}
-  .arch-press-panel .press-source,.arch-press-panel .press-year,.arch-press-panel .press-artist{font-size:9px;padding:2px 6px}
+  .arch-press-panel .press-source,.arch-press-panel .press-artist{font-size:9px;padding:2px 6px}
 }

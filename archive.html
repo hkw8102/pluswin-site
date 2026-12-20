@@ -30,7 +30,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261220d">
+<link rel="stylesheet" href="styles.css?v=20261220e">
 </head>
 <body data-page="archive">
 <div class="grain" aria-hidden="true"></div>
@@ -102,7 +102,7 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
   </section>
 
   <!-- ============ PAST SHOWS / MEDIA COVERAGE ============ -->
-  <section class="section section-tight arch-press" id="archivePress">
+  <section class="section section-tight arch-press" id="archivePress" aria-label="過去公演のメディア掲載一覧" data-i18n-aria="archpress.aria">
     <div class="wrap">
       <div class="arch-press-head">
         <div>
@@ -111,7 +111,11 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
         </div>
         <p class="sec-desc" data-i18n="archpress.desc">プラスウインが企画・制作・運営してきた過去の公演を取り上げた、プレスリリース配信サイト・メディアの記事をまとめています。</p>
       </div>
-      <div class="press-panel arch-press-panel" id="archivePressList" role="region" aria-label="過去公演のメディア掲載一覧" data-i18n-aria="archpress.aria"><!-- ARCHIVE_PRESS + home PRESS articles whose show ended over 7 days ago, rendered by site.js --></div>
+      <div class="press-toolbar arch-press-toolbar">
+        <span class="press-nav-lab" data-i18n="archpress.navLabel">YEAR</span>
+        <nav class="press-nav" id="archivePressNav" role="tablist" aria-label="掲載年で絞り込み" data-i18n-aria="archpress.navAria"><!-- year filter tabs rendered by site.js from the archive press list --></nav>
+      </div>
+      <div class="press-panel arch-press-panel" id="archivePressList" role="tabpanel" aria-labelledby="archpress-tab-all"><!-- ARCHIVE_PRESS + home PRESS articles whose show ended over 7 days ago, rendered by site.js --></div>
     </div>
   </section>
 
@@ -176,8 +180,8 @@ gtag("js",new Date());gtag("config","G-80L7MBMH2J");</script>
 
 <script src="assets/js/analytics.js?v=20261201a"></script>
 <script src="assets/js/theme.js?v=20261216b"></script>
-<script src="assets/js/data.js?v=20261220d"></script>
+<script src="assets/js/data.js?v=20261220e"></script>
 <script src="assets/js/i18n-extra.js?v=20261218a"></script>
-<script src="assets/js/site.js?v=20261220d"></script>
+<script src="assets/js/site.js?v=20261220e"></script>
 </body>
 </html>
