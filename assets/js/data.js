@@ -2062,58 +2062,6 @@ const ARCHIVE_PRESS = [
     }
   },
   {
-    id: "junhee-asianhana-2026-08-25",
-    artist: "JUNHEE",
-    date: "2026-08-25",
-    dateLabel: "2026.08.25",
-    source: "アジアンハナ",
-    url: "https://asian-hana2023.com/diary/245766",
-    title: {
-      ja: "ソロアーティストJUNHEE、最新ソロアルバムを携え 日本のファンのもとへ！ 「LOVE METHOD」開催決定！ 進化した音楽と共に最高の時間をお届け!!",
-      ko: "솔로 아티스트 JUNHEE, 최신 솔로 앨범을 들고 일본 팬 곁으로! 「LOVE METHOD」 개최 결정! 진화한 음악과 함께 최고의 시간을!!",
-      en: "Solo Artist JUNHEE Brings 'LOVE METHOD' Fan Meeting to Japan with His Latest Solo Album"
-    }
-  },
-  {
-    id: "junhee-tocpress-2026-08-25",
-    artist: "JUNHEE",
-    date: "2026-08-25",
-    dateLabel: "2026.08.25",
-    source: "TOCpress",
-    url: "https://tocpress.tokyo/?p=23050",
-    title: {
-      ja: "ソロアーティストJUNHEE、最新ソロアルバムを携え 日本のファンのもとへ！ 「LOVE METHOD」開催決定！ 進化した音楽と共に最高の時間をお届け!!",
-      ko: "솔로 아티스트 JUNHEE, 최신 솔로 앨범을 들고 일본 팬 곁으로! 「LOVE METHOD」 개최 결정! 진화한 음악과 함께 최고의 시간을!!",
-      en: "Solo Artist JUNHEE Brings 'LOVE METHOD' Fan Meeting to Japan with His Latest Solo Album"
-    }
-  },
-  {
-    id: "junhee-kanpen-2026-08-25",
-    artist: "JUNHEE",
-    date: "2026-08-25",
-    dateLabel: "2026.08.25",
-    source: "韓ペン（Kanpen）",
-    url: "https://kanpen.asia/archives/106538",
-    title: {
-      ja: "【JUNHEE（ジュンヒ）】A.C.E 出身のソロアーティスト JUNHEE が９月・大阪＆ 11月・東京にてファンミーティング開催！進化した音楽と共に最高の時間をお届け!!",
-      ko: "【JUNHEE】A.C.E 출신 솔로 아티스트 JUNHEE가 9월 오사카 & 11월 도쿄에서 팬미팅 개최! 진화한 음악과 함께 최고의 시간을!!",
-      en: "[JUNHEE] A.C.E's JUNHEE to Hold Fan Meetings in Osaka in September and Tokyo in November"
-    }
-  },
-  {
-    id: "junhee-korepo-2026-08-24",
-    artist: "JUNHEE",
-    date: "2026-08-24",
-    dateLabel: "2026.08.24",
-    source: "Korepo",
-    url: "https://korepo.com/archives/1702146",
-    title: {
-      ja: "ソロアーティストJUNHEE、最新ソロアルバムを携え 日本のファンのもとへ！ 「LOVE METHOD」開催決定！ 進化した音楽と共に最高の時間をお届け!!",
-      ko: "솔로 아티스트 JUNHEE, 최신 솔로 앨범을 들고 일본 팬 곁으로! 「LOVE METHOD」 개최 결정! 진화한 음악과 함께 최고의 시간을!!",
-      en: "Solo Artist JUNHEE Brings 'LOVE METHOD' Fan Meeting to Japan with His Latest Solo Album"
-    }
-  },
-  {
     id: "bae-jinyoung-korepo-2026-08-08",
     artist: "BAE JINYOUNG",
     date: "2026-08-08",
