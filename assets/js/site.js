@@ -706,9 +706,10 @@ function archiveYears() {
   return years.sort((a, b) => b.localeCompare(a));
 }
 
-/* entries marked `archive: false` (e.g. a monthly series that is still running)
-   still count toward the show total in the hero, but are not listed in the archive */
-const ARCHIVE_LIST = ARCHIVE.filter((p) => p.archive !== false && p.series !== "klovers");
+/* 2026-12-21 (owner's decision): the archive lists every past show — K-LOVERS FES
+   and the monthly series included — so its count matches the hero total.
+   Cancelled shows are simply never entered in PAST/EVENTS. */
+const ARCHIVE_LIST = ARCHIVE.slice();
 
 /* a poster box takes the poster's own shape: portrait posters stay 3:4, a wide
    (landscape) poster gets its ratio instead of two blurred grey bands above and
