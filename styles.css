@@ -211,7 +211,8 @@ ul,ol,dl{margin:0;padding:0;list-style:none}
 .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
 .ticker::before{left:0;background:linear-gradient(90deg,var(--bg-2),transparent)}
 .ticker::after{right:0;background:linear-gradient(270deg,var(--bg-2),transparent)}
-.ticker-track{display:flex;align-items:center;gap:34px;width:max-content;animation:marquee 46s linear infinite}
+.ticker-track{display:flex;align-items:center;gap:34px;width:max-content;animation:marquee 92s linear infinite}
+/* 2026-12-21: each half of the track holds the list twice so a 1920px screen never sees the end; 92s keeps the old speed */
 .ticker-track span{font-size:10.5px;font-weight:700;letter-spacing:.26em;color:var(--dim);white-space:nowrap}
 .ticker-track i{width:4px;height:4px;background:var(--accent);border-radius:50%;flex-shrink:0}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
