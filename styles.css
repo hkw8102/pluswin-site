@@ -2294,6 +2294,9 @@ html[data-theme="dark"] .artist-role,html[data-theme="dark"] .artist-works dt{co
 .dr-kana{font-size:.45em;font-weight:600;color:var(--dim);letter-spacing:.08em;margin-left:6px;vertical-align:middle}
 .dr-artist-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .dr-artist-gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--bg-2)}
+.dr-artist-gallery-wide{align-items:start}
+.dr-artist-gallery-wide img{aspect-ratio:auto}
+@media (max-width:600px){.dr-artist-gallery-wide{grid-template-columns:1fr}}
 .drawer .dr-list li{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:600px){.artist-actions .btn{flex:1 1 100%;justify-content:center;min-width:0}}
 .artist-sns{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--txt);text-decoration:none;opacity:.8}

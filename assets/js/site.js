@@ -1096,7 +1096,7 @@ function openArtist(id) {
       ${pics.length > 1 ? `
       <div class="dr-section">
         <h4>PHOTO</h4>
-        <div class="dr-artist-gallery">${pics.slice(1).map((src) => `<img src="${vurl(src)}" alt="${esc(a.name)}" loading="lazy" decoding="async">`).join("")}</div>
+        <div class="dr-artist-gallery${a.galleryWide ? " dr-artist-gallery-wide" : ""}">${pics.slice(1).map((src) => `<img src="${vurl(src)}" alt="${esc(a.name)}" loading="lazy" decoding="async">`).join("")}</div>
       </div>` : ""}
       <div class="dr-actions">
         ${igLink(a, "btn btn-line")}
