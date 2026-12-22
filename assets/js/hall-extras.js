@@ -141,6 +141,7 @@ function renderFaq() {
     btn.setAttribute("aria-expanded", faqOpenAll ? "true" : "false");
     const lab = btn.querySelector("span");
     if (lab) lab.textContent = faqToggleLabel();
+    btn.setAttribute("aria-label", faqToggleLabel());
   }
 }
 

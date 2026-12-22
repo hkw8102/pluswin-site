@@ -19,7 +19,7 @@ const T = {
     "nav.rental": "レンタル",
         "nav.about": "会社概要",
     "nav.contactCta": "お問い合わせ",
-    "hero.eyebrow": "LIVE ENTERTAINMENT COMPANY ・ OSAKA",
+    "hero.eyebrow": "LIVE ENTERTAINMENT COMPANY · OSAKA",
     "hero.title": "舞台から、<br>エンターテインメントを<br class=\"only-m\"><span class=\"hl\">動かす</span>。",
     "hero.sub": "大阪・心斎橋のライブホール PLUSWIN HALL OSAKA を拠点に、ホールの運営・レンタルと、イベントの企画・制作・運営を一社で手がけています。",
     "hero.cta1": "公演情報を見る",
@@ -164,7 +164,7 @@ const T = {
     "rental.title": "ホールレンタル",
     "rental.lead": "心斎橋・宗右衛門町。ライブ、ファンミーティング、ショーケース、撮影、リハーサルまで。常設の音響・照明・高精細LEDを備えたホールを、1日単位でご利用いただけます。見学も随時受け付けています。",
     "rental.point1": "音響・照明・高精細LED（W600 × H250cm）を常設",
-    "rental.point2": "着席220名／スタンディング350名、ステージ W762 × D500 × H50cm",
+    "rental.point2": "着席220名／スタンディング350名、ステージ W762.5 × D500 × H50cm",
     "rental.point4": "レンタルは PLUSWIN HALL OSAKA のみ（他会場の貸出は行っていません）",
     "rental.contactLabel": "レンタル窓口",
     "rental.priceNote": "ご希望の日程は下のフォームからお知らせください。見学のご希望もこちらから承ります。レンタルは PLUSWIN HALL OSAKA のみです<span class=\"nw\">（他会場の貸出は行っていません）</span>。",
@@ -296,7 +296,7 @@ const T = {
     "nav.rental": "대관",
         "nav.about": "회사 개요",
     "nav.contactCta": "문의하기",
-    "hero.eyebrow": "LIVE ENTERTAINMENT COMPANY ・ OSAKA",
+    "hero.eyebrow": "LIVE ENTERTAINMENT COMPANY · OSAKA",
     "hero.title": "무대에서,<br>엔터테인먼트를<br class=\"only-m\"> <span class=\"hl\">움직입니다</span>.",
     "hero.sub": "오사카 신사이바시의 라이브홀 PLUSWIN HALL OSAKA를 거점으로, 홀 운영·대관과 이벤트 <span class=\"nw\">기획·제작·운영을</span> 한 회사가 맡습니다.",
     "hero.cta1": "공연 정보 보기",
@@ -441,7 +441,7 @@ const T = {
     "rental.title": "홀 대관",
     "rental.lead": "신사이바시 소에몬초. 라이브, 팬미팅, 쇼케이스, 촬영, 리허설까지. 상설 음향·조명·고정밀 LED를 갖춘 홀을 일 단위로 이용하실 수 있습니다. 사전 답사도 언제든 환영합니다.",
     "rental.point1": "음향·조명·고정밀 LED(W600 × H250cm) 상설",
-    "rental.point2": "지정석 220석 / 스탠딩 350명, 무대 W762 × D500 × H50cm",
+    "rental.point2": "지정석 220석 / 스탠딩 350명, 무대 W762.5 × D500 × H50cm",
     "rental.point4": "대관은 PLUSWIN HALL OSAKA만 진행합니다(타 공연장 임대는 하지 않습니다)",
     "rental.contactLabel": "대관 문의",
     "rental.priceNote": "희망 일시는 아래 폼으로 보내 주세요. 답사 희망도 여기서 받습니다. 대관은 PLUSWIN HALL OSAKA만 진행합니다<span class=\"nw\">(타 공연장 임대 없음)</span>.",
@@ -573,7 +573,7 @@ const T = {
     "nav.rental": "Rental",
         "nav.about": "Company",
     "nav.contactCta": "Contact",
-    "hero.eyebrow": "LIVE ENTERTAINMENT COMPANY ・ OSAKA",
+    "hero.eyebrow": "LIVE ENTERTAINMENT COMPANY · OSAKA",
     "hero.title": "We move<br>entertainment from<br class=\"only-m\"> <span class=\"hl\">the stage</span>.",
     "hero.sub": "A live hall and rental venue in Shinsaibashi, Osaka — PLUSWIN HALL OSAKA — with event production in house, from first plan to show night.",
     "hero.cta1": "See upcoming shows",
@@ -718,7 +718,7 @@ const T = {
     "rental.title": "Hall rental",
     "rental.lead": "Soemoncho, Shinsaibashi. Live shows, fan meetings, showcases, filming, rehearsals. A hall with permanent sound, lighting and high-definition LED, available by the day. Site visits are welcome any time.",
     "rental.point1": "Permanent sound, lighting and high-definition LED (600 × 250 cm)",
-    "rental.point2": "220 seated / 350 standing; stage W762 × D500 × H50 cm",
+    "rental.point2": "220 seated / 350 standing; stage W762.5 × D500 × H50 cm",
     "rental.point4": "Rental is only at PLUSWIN HALL OSAKA — we do not rent other venues",
     "rental.contactLabel": "Rental desk",
     "rental.priceNote": "Send your preferred dates through the form below — site visits too. Rental is only at PLUSWIN HALL OSAKA (we do not rent other venues).",
@@ -784,7 +784,7 @@ const T = {
     "about.hqAddress": "B1 Mimatsu Building, 2-3 Soemoncho, Chuo-ku, Osaka 542-0084",
     "about.mapLink": "Open in Google Maps",
     "about.rowNameK": "Company",
-    "about.rowNameV": "PLUSWIN Co., Ltd. (プラスウイン株式会社)",
+    "about.rowNameV": "PLUSWIN Co., Ltd.",
     "about.rowFoundedK": "Founded",
     "about.rowFoundedV": "31 March 2005",
     "about.rowCapitalK": "Capital",
@@ -880,9 +880,7 @@ const EVENTS = [
     sort: "2026-12-20",
     archiveDate: "2026.12.05 - 12.20",
     archiveVenue: "PLUSWIN HALL OSAKA / P.O. Minamiaoyama Hall",
-    status: "onsale",
-    ticket: "https://eplus.jp/ken-japanlive/",
-    ticketGlobal: "https://eplus.tickets/ken-japanlive/",   // e+ page for buyers outside Japan
+    status: "ended",   // run finished 2026-12-20: no ticket links (the e+ page is gone)
     venueShort: { ja: "P.O. Minamiaoyama Hall", ko: "P.O. Minamiaoyama Hall", en: "P.O. Minamiaoyama Hall" },
     sub: {
       ja: "VIXXのメインボーカル、KEN。ミュージカル俳優としても活躍する彼と過ごす、冬のひととき。",
@@ -925,8 +923,7 @@ const EVENTS = [
     sort: "2026-12-12",
     archiveDate: "2026.12.11 - 12.12",
     archiveVenue: "PLUSWIN HALL OSAKA",
-    status: "onsale",
-    ticket: "https://livepocket.jp/t/pluswin_eru",
+    status: "ended",   // run finished 2026-12-12
     venueShort: { ja: "PLUSWIN HALL OSAKA", ko: "PLUSWIN HALL OSAKA", en: "PLUSWIN HALL OSAKA" },
     sub: {
       ja: "韓国の実力派バラード歌手・ERU、日本初のファンミーティング。",
@@ -1095,7 +1092,7 @@ const EVENTS = [
     priceFrom: "¥5,000",
     venues: [SONORRA, HALL_OSAKA],
     dates: [
-      { ja: "2027.01.10 (日)・01.11 (月祝) — SONORRA（東京）", ko: "2027.01.10 (일)·01.11 (월·공휴일) — SONORRA (도쿄)", en: "10–11 Jan 2027 (Sun–Mon holiday) — SONORRA, Tokyo" },
+      { ja: "2027.01.10 (日)・01.11 (月・祝) — SONORRA（東京）", ko: "2027.01.10 (일)·01.11 (월·공휴일) — SONORRA (도쿄)", en: "10–11 Jan 2027 (Sun–Mon holiday) — SONORRA, Tokyo" },
       { ja: "2027.01.16 (土)・01.17 (日) — PLUSWIN HALL OSAKA", ko: "2027.01.16 (토)·01.17 (일) — PLUSWIN HALL OSAKA", en: "16–17 Jan 2027 (Sat–Sun) — PLUSWIN HALL OSAKA" }
     ],
     sessions: [
@@ -1305,7 +1302,7 @@ const PAST = [
   { key: "klovers-2024-spring", series: "klovers", artist: "K-LOVERS FES", title: "Vol.20 2024 SPRING", date: "2024.03.22", sort: "2024-03-22", year: "2024", venue: "Namba Hatch", poster: "assets/img/past/klovers-2024-spring.jpg", url: "https://www.pluswin.net/news-1-1/k-lovers-fes-2024-spring" },
   { key: "lim-youngmin-hanami", artist: "LIM YOUNGMIN", title: "花見ん会 -OSAKA", date: "2024.03.21 - 03.23", sort: "2024-03-21", year: "2024", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/lim-youngmin-hanami.jpg", url: "https://www.pluswin.net/news-1-1/lim-youngmin-%E3%81%8A%E8%8A%B1%E8%A6%8B%E3%82%93%E4%BC%9A-osaka-%E9%96%8B%E5%82%AC!" },
   { key: "wooseok-bulmung", artist: "WOOSEOK", title: "2024 JAPAN FAN MEETING 'BULMUNG'", date: "2024.03.01 - 03.15", sort: "2024-03-01", year: "2024", venue: "OSAKA / TOKYO", poster: "assets/img/past/wooseok-bulmung.jpg", url: "https://www.pluswin.net/news-1-1/wooseok%E3%80%88%E3%82%A6%E3%82%BD%E3%82%AF%E3%80%89-2024-japan-fan-meeting-%E2%80%9Cbulmung%E2%80%9D%E9%96%8B%E5%82%AC!" },
-  { key: "go-wooseok", artist: "WOOSEOK", title: "Go WOOSEOK in JAPAN 2024", date: "2024", sort: "2024-06-01", year: "2024", venue: "OSAKA / TOKYO", poster: "assets/img/past/go-wooseok.jpg", url: "https://www.pluswin.net/news-1-1/go-wooseok-in-japan-%E5%A4%A7%E9%98%AA%E5%85%AC%E6%BC%94%E3%81%8C%E6%B1%BA%E5%AE%9A%EF%BC%81" },
+  { key: "go-wooseok", artist: "WOOSEOK", title: "Go WOOSEOK in JAPAN 2024", date: "2024.06.22 - 08.11", sort: "2024-06-22", year: "2024", venue: "OSAKA / TOKYO", poster: "assets/img/past/go-wooseok.jpg", url: "https://www.pluswin.net/news-1-1/go-wooseok-in-japan-%E5%A4%A7%E9%98%AA%E5%85%AC%E6%BC%94%E3%81%8C%E6%B1%BA%E5%AE%9A%EF%BC%81" },
   { key: "lee-youngji", artist: "LEE YOUNGJI", title: "1st ASIA TOUR 'THE MAIN CHARACTER' -TOKYO", date: "2024.01.30", sort: "2024-01-30", year: "2024", venue: "TOYOSU PIT", poster: "assets/img/past/lee-youngji.jpg", url: "https://www.pluswin.net/news-1-1/lee-youngji-%E3%80%88%E3%82%A4%EF%BD%A5%E3%83%A8%E3%83%B3%E3%82%B8%E3%80%891st-asia-tour-%22the-main-character%22-tokyo-%E9%96%8B%E5%82%AC!" },
   { key: "lim-youngmin-xmas", artist: "LIM YOUNGMIN", title: "BIRTHDAY & CHRISTMAS FAN CONCERT", date: "2023.12.25 - 12.26", sort: "2023-12-25", year: "2023", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/lim-youngmin-xmas.jpg", url: "https://www.pluswin.net/news-1-1/lim-youngmin--birthday-%EF%BC%86-christmas---fan-concert-%E9%96%8B%E5%82%AC!" },
   { key: "choi-seon-fm-2024", artist: "CHOI SEON", title: "1st JAPAN FANMEETING", date: "2024.10.12 - 10.13", sort: "2024-10-12", year: "2024", venue: "PLUSWIN HALL OSAKA", poster: "assets/img/past/choi-seon-fm-2024.jpg" },
@@ -3270,3 +3267,6 @@ const PILLARS = [
     tags: { ja: ["企画", "制作", "運営", "ブッキング"], ko: ["기획", "제작", "운영", "섭외"], en: ["Planning", "Production", "Operation", "Booking"] }
   },
 ];
+
+/* intrinsic size of every poster (WebP build), so <img width height> reserves the box (no layout shift) */
+const POSTER_SIZE = {"assets/img/event-daehan.jpg":[900,1321],"assets/img/event-ehjm.jpg":[900,1272],"assets/img/event-eru.jpg":[900,1189],"assets/img/event-ftx.jpg":[765,1023],"assets/img/event-hanse.jpg":[900,1260],"assets/img/event-hyuk.jpg":[900,1192],"assets/img/event-jinho.jpg":[900,1118],"assets/img/event-ken.jpg":[900,1084],"assets/img/past/2face-showcase.jpg":[700,700],"assets/img/past/2face-tour.jpg":[700,370],"assets/img/past/3way-2024.jpg":[800,561],"assets/img/past/bae-jinyoung.jpg":[572,800],"assets/img/past/bumjin.jpg":[567,800],"assets/img/past/cho-byeong-kyu.jpg":[563,800],"assets/img/past/choi-seon-fm-2024.jpg":[536,800],"assets/img/past/choi-seon.jpg":[595,595],"assets/img/past/choi-sung-yun.jpg":[700,632],"assets/img/past/crazangel.jpg":[641,800],"assets/img/past/daehan-2026.jpg":[640,800],"assets/img/past/eastshine-2025.jpg":[637,800],"assets/img/past/eastshine.jpg":[800,528],"assets/img/past/ehjm.jpg":[565,800],"assets/img/past/ehyuk-2025.jpg":[800,800],"assets/img/past/epts-ookini.jpg":[641,800],"assets/img/past/epts-story100.jpg":[533,800],"assets/img/past/epts-story50.jpg":[434,632],"assets/img/past/everglow.jpg":[568,800],"assets/img/past/frame-the-x-2026.jpg":[640,800],"assets/img/past/friends.jpg":[700,700],"assets/img/past/go-wooseok.jpg":[700,700],"assets/img/past/han.jpg":[700,700],"assets/img/past/hanse-2026.jpg":[548,800],"assets/img/past/hanse-winter.jpg":[600,600],"assets/img/past/hayeon.jpg":[561,800],"assets/img/past/high4.jpg":[700,700],"assets/img/past/jeon-woong.jpg":[640,800],"assets/img/past/jinho-dear-you.jpg":[579,800],"assets/img/past/jinho-winter-bloom.jpg":[558,800],"assets/img/past/jung-dae-hyun.jpg":[531,800],"assets/img/past/jung-seungwon.jpg":[700,700],"assets/img/past/junggigo-2019.jpg":[585,800],"assets/img/past/ken-tokyo.jpg":[700,635],"assets/img/past/kik.jpg":[565,800],"assets/img/past/kik5o-2025.jpg":[640,800],"assets/img/past/kik5o-2026.jpg":[645,800],"assets/img/past/kim-donghan-2018.jpg":[800,568],"assets/img/past/kim-kwon-2026.jpg":[576,800],"assets/img/past/klovers-2024-spring.jpg":[700,585],"assets/img/past/klovers-2024-summer.jpg":[700,530],"assets/img/past/klovers-2025.jpg":[635,800],"assets/img/past/klovers-2026-newyear.jpg":[442,625],"assets/img/past/klovers-2026-spring.jpg":[800,494],"assets/img/past/klovers-2026-summer.jpg":[800,561],"assets/img/past/ko-taewoon.jpg":[566,800],"assets/img/past/kr-train-vol1.jpg":[565,800],"assets/img/past/kwon-shokudo-2024.jpg":[559,800],"assets/img/past/lee-jinsol.jpg":[558,800],"assets/img/past/lee-seong-jong.jpg":[565,800],"assets/img/past/lee-youngji.jpg":[800,572],"assets/img/past/lim-seul-ong.jpg":[581,800],"assets/img/past/lim-youngmin-hanami.jpg":[700,495],"assets/img/past/lim-youngmin-valentine.jpg":[700,701],"assets/img/past/lim-youngmin-xmas.jpg":[573,800],"assets/img/past/oshimem-2021.jpg":[563,800],"assets/img/past/riri-2025.jpg":[800,800],"assets/img/past/romeo-hanabi.jpg":[800,568],"assets/img/past/romeo-xmas.jpg":[800,568],"assets/img/past/sion.jpg":[700,700],"assets/img/past/sunnyhill-2020.jpg":[800,541],"assets/img/past/the-hidden-2018.jpg":[800,544],"assets/img/past/unicode-aing.jpg":[700,580],"assets/img/past/unicode-together.jpg":[699,699],"assets/img/past/wooseok-bulmung.jpg":[700,693],"assets/img/past/wooseung.jpg":[556,800],"assets/img/past/xeno-t-2018.jpg":[800,777],"assets/img/past/xin.jpg":[638,800],"assets/img/past/yeeun.jpg":[593,800],"assets/img/past/zelo.jpg":[566,800],"assets/img/past/zior-park.jpg":[640,800],"assets/img/klovers/2018-vol1.jpg":[567,800],"assets/img/klovers/2018-vol2.jpg":[563,800],"assets/img/klovers/2019-vol10.jpg":[800,711],"assets/img/klovers/2019-vol3.jpg":[800,440],"assets/img/klovers/2019-vol4.jpg":[545,800],"assets/img/klovers/2019-vol5.jpg":[626,800],"assets/img/klovers/2019-vol6.jpg":[553,800],"assets/img/klovers/2019-vol7.jpg":[622,800],"assets/img/klovers/2019-vol8.jpg":[633,800],"assets/img/klovers/2019-vol9.jpg":[579,800],"assets/img/klovers/2022-vol13.jpg":[573,800],"assets/img/klovers/2022-vol14.jpg":[578,800],"assets/img/klovers/2022-vol15.jpg":[570,800],"assets/img/klovers/2023-vol18.jpg":[563,800],"assets/img/klovers/2023-vol19.jpg":[484,800]};

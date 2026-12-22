@@ -63,10 +63,10 @@
       company: "御社名", person: "ご担当者名", addr: "ご住所", tel: "TEL／FAX",
       mobile: "ご担当携帯電話", email: "e-mail", pay: "ご精算方法",
       pay1: "1. 事前お振込み（請求書をお出しします）", pay2: "2. 当日現金精算", issued: "申込日",
-      previewHint: "A4・1枚（印刷プレビュー）", paperLabel: "PLUSWINHALL 大阪 ご利用申込書",
+      previewHint: "A4・1枚（印刷プレビュー）", paperLabel: "PLUSWIN HALL OSAKA ご利用申込書",
       zoomOn: "拡大して見る", zoomOff: "全体を表示",
       resetConfirm: "入力内容をすべて消去します。よろしいですか？",
-      printTitle: "PLUSWINHALL大阪_ご利用申込書"
+      printTitle: "PLUSWIN HALL OSAKA_ご利用申込書"
     },
     ko: {
       back: "요금표로 돌아가기", eyebrow: "ESTIMATE SHEET", title: "견적서·이용신청서",
@@ -108,10 +108,10 @@
       company: "회사명", person: "담당자명", addr: "주소", tel: "TEL／FAX",
       mobile: "담당자 휴대전화", email: "e-mail", pay: "결제 방법",
       pay1: "1. 사전 송금 (청구서를 발행합니다)", pay2: "2. 당일 현금 정산", issued: "신청일",
-      previewHint: "A4 1장 (인쇄 미리보기)", paperLabel: "PLUSWINHALL 오사카 이용신청서 (일본어 양식)",
+      previewHint: "A4 1장 (인쇄 미리보기)", paperLabel: "PLUSWIN HALL OSAKA 이용신청서 (일본어 양식)",
       zoomOn: "크게 보기", zoomOff: "전체 보기",
       resetConfirm: "입력한 내용을 모두 지웁니다. 계속할까요?",
-      printTitle: "PLUSWINHALL오사카_이용신청서"
+      printTitle: "PLUSWIN HALL OSAKA_이용신청서"
     },
     en: {
       back: "Back to rate card", eyebrow: "ESTIMATE SHEET", title: "Quote & Application",
@@ -153,10 +153,10 @@
       company: "Company", person: "Contact name", addr: "Address", tel: "TEL／FAX",
       mobile: "Mobile", email: "e-mail", pay: "Payment",
       pay1: "1. Bank transfer in advance (we issue an invoice)", pay2: "2. Cash on the day", issued: "Date issued",
-      previewHint: "One A4 page (print preview)", paperLabel: "PLUSWINHALL Osaka application (Japanese form)",
+      previewHint: "One A4 page (print preview)", paperLabel: "PLUSWIN HALL OSAKA application (Japanese form)",
       zoomOn: "View larger", zoomOff: "Fit to screen",
       resetConfirm: "Clear everything you entered?",
-      printTitle: "PLUSWINHALL_Osaka_application"
+      printTitle: "PLUSWIN HALL OSAKA_application"
     }
   };
 
@@ -647,7 +647,7 @@
   }
 
 
-  /* ---------- email the quote (FormSubmit → hallrental@, copy to the customer) ---------- */
+  /* ---------- email the quote (Apps Script → hallrental@, copy to the customer) ---------- */
   function cellText(td) { return (td.textContent || "").replace(/\s+/g, " ").trim(); }
   function quoteSummary() {
     var lines = [];
@@ -728,32 +728,11 @@
       });
       return;
     }
-    var f = document.createElement("form");
-    f.method = "POST";
-    f.action = "https://formsubmit.co/hallrental@pluswin.jp";
-    f.target = "_blank";
-    f.style.display = "none";
-    var fields = {
-      _subject: "【見積依頼】PLUSWIN HALL OSAKA " + (val("f-date") || "日程未定") + " / " + (val("f-company") || person),
-      _template: "box",
-      _captcha: "false",
-      _next: location.origin + base + "assets/sent.html?from=estimate",
-      _autoresponse: "PLUSWIN HALL OSAKA へのお見積りのご依頼ありがとうございます。以下の内容で承りました。担当者より2〜3営業日以内にご連絡いたします。\n\n" + summary + "\n\nプラスウイン株式会社 PLUSWIN HALL OSAKA\nTEL 06-6536-2002（受付 平日 10:00–18:00）／ hallrental@pluswin.jp",
-      "お名前 / Name": person,
-      email: email,
-      "見積内容 / Quote": summary,
-      "プライバシーポリシー同意 / Privacy consent": "同意"
-    };
-    Object.keys(fields).forEach(function (k) {
-      var i = document.createElement(k === "見積内容 / Quote" || k === "_autoresponse" ? "textarea" : "input");
-      if (i.tagName === "INPUT") i.type = "hidden";
-      i.name = k;
-      i.value = fields[k];
-      f.appendChild(i);
-    });
-    document.body.appendChild(f);
-    f.submit();
-    setTimeout(function () { f.remove(); }, 1000);
+    /* site.js always provides the endpoint; if it is missing, open the
+       visitor's mail app with the same subject and summary filled in */
+    var subject = "【見積依頼】PLUSWIN HALL OSAKA " + (val("f-date") || "日程未定") + " / " + (val("f-company") || person);
+    var body = summary + "\n\nプラスウイン株式会社 PLUSWIN HALL OSAKA\nTEL 06-6536-2002（受付 平日 10:00–18:00）／ hallrental@pluswin.jp";
+    location.href = "mailto:hallrental@pluswin.jp?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     mailNote(L.mailSent, true);
   }
 

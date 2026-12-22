@@ -27,7 +27,7 @@ Object.assign(T.ja, {
   "nav.estimate": "見積書作成",
   "nav.rentalCta": "レンタル相談",
 
-  "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY ・ OSAKA / SHINSAIBASHI",
+  "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY · OSAKA / SHINSAIBASHI",
   "hero.ctaHall": "ホール・レンタル",
   "hero.stat3": "公演実績",
 
@@ -115,7 +115,7 @@ Object.assign(T.ko, {
   "nav.estimate": "견적서 작성",
   "nav.rentalCta": "대관 상담",
 
-  "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY ・ OSAKA / SHINSAIBASHI",
+  "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY · OSAKA / SHINSAIBASHI",
   "hero.ctaHall": "홀·대관",
   "hero.stat3": "공연 실적",
 
@@ -203,7 +203,7 @@ Object.assign(T.en, {
   "nav.estimate": "Quote",
   "nav.rentalCta": "Rental",
 
-  "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY ・ OSAKA / SHINSAIBASHI",
+  "hero.eyebrow2": "LIVE ENTERTAINMENT COMPANY · OSAKA / SHINSAIBASHI",
   "hero.ctaHall": "Hall & rental",
   "hero.stat3": "shows produced",
 
@@ -1205,4 +1205,30 @@ Object.assign(T.en, {
   "a11y.zoomOut": "Zoom out",
   "a11y.zoomIn": "Zoom in",
   "a11y.posterSuffix": "concert poster"
+});
+
+/* 2026-12-23: press contact line on the home page and the privacy revision history */
+Object.assign(T.ja, {
+  "contact.press": "取材・プレス・メディア掲載のご依頼は <a href=\"mailto:contact@pluswin.jp\">contact@pluswin.jp</a> まで。公演の取材・掲載のお問い合わせもこちらで承ります。",
+  "privacy.revTitle": "改訂履歴",
+  "privacy.revRow1Date": "2026年12月1日",
+  "privacy.revRow1Text": "制定",
+  "privacy.revRow2Date": "2026年12月23日",
+  "privacy.revRow2Text": "お問い合わせフォームの送信経路の記載を、実際の仕組み（Google Apps Script）に合わせて整理し、取材・プレス窓口の案内を追加しました。"
+});
+Object.assign(T.ko, {
+  "contact.press": "취재·프레스·매체 게재 의뢰는 <a href=\"mailto:contact@pluswin.jp\">contact@pluswin.jp</a>로 보내 주세요. 공연 취재·게재 문의도 이곳에서 받습니다.",
+  "privacy.revTitle": "개정 이력",
+  "privacy.revRow1Date": "2026년 12월 1일",
+  "privacy.revRow1Text": "제정",
+  "privacy.revRow2Date": "2026년 12월 23일",
+  "privacy.revRow2Text": "문의 폼의 전송 경로 표기를 실제 구조(Google Apps Script)에 맞게 정리하고, 취재·프레스 창구 안내를 추가했습니다."
+});
+Object.assign(T.en, {
+  "contact.press": "For press, media and interview requests, email <a href=\"mailto:contact@pluswin.jp\">contact@pluswin.jp</a>. Show coverage enquiries are welcome there too.",
+  "privacy.revTitle": "Revision history",
+  "privacy.revRow1Date": "December 1, 2026",
+  "privacy.revRow1Text": "Established",
+  "privacy.revRow2Date": "December 23, 2026",
+  "privacy.revRow2Text": "Aligned the description of how the enquiry forms are delivered with the actual mechanism (Google Apps Script) and added the press contact."
 });

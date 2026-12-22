@@ -50,6 +50,24 @@ function sessionTime(s) {
 const ASSET_V = "20261221a";
 const vurl = (u) => (u ? u + (u.indexOf("?") === -1 ? "?" : "&") + "v=" + ASSET_V : u);
 
+/* every poster has a WebP sibling (<=80KB each). <picture> serves that with
+   the JPEG as the fallback, and width/height (POSTER_SIZE in data.js) reserve
+   the box so the picture never shifts while it loads. */
+function posterWebp(u) {
+  return /\.jpe?g$/i.test(u) && /^assets\/img\/(event-|past\/|klovers\/)/.test(u) ? u.replace(/\.jpe?g$/i, ".webp") : "";
+}
+function posterBg(u) {
+  const w = posterWebp(u);
+  return vurl(w || u);
+}
+function posterPic(u, alt, attr) {
+  const dim = (typeof POSTER_SIZE !== "undefined" && POSTER_SIZE[u]) || null;
+  const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+  const img = `<img src="${vurl(u)}" alt="${esc(alt)}"${size}${attr ? " " + attr : ""}>`;
+  const webp = posterWebp(u);
+  return webp ? `<picture><source type="image/webp" srcset="${vurl(webp)}">${img}</picture>` : img;
+}
+
 function monthName(m) {
   return ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][m - 1];
 }
@@ -82,6 +100,19 @@ function tokyoToday() {
   return jst.toISOString().slice(0, 10);
 }
 
+/* a show is over once its last date has passed (Japan time) or the data marks
+   it "ended". A finished show must never show a ticket button or keep a link
+   to a closed sales page, whatever ticket field the data still carries. */
+function isPastShow(e) {
+  if (!e) return true;
+  if (e.status === "ended") return true;
+  return !!(e.endDate && e.endDate < tokyoToday());
+}
+
+function canShowTicket(e) {
+  return !isPastShow(e) && ((e.tickets || []).length > 0 || !!e.ticket);
+}
+
 function toArchiveItem(e) {
   const end = e.endDate || "";
   return {
@@ -93,7 +124,7 @@ function toArchiveItem(e) {
     year: end.slice(0, 4),
     venue: e.archiveVenue || (e.venues || []).map((v) => v.name).join(" / "),
     poster: e.poster || "",
-    url: e.ticket || "",
+    url: isPastShow(e) ? "" : (e.ticket || ""),
     archive: e.archive
   };
 }
@@ -210,6 +241,12 @@ function applyStatic() {
   if (ogT) ogT.setAttribute("content", document.title);
   const ogD = $('meta[property="og:description"]');
   if (ogD) ogD.setAttribute("content", t("meta." + key + "Desc"));
+  const twT = $('meta[name="twitter:title"]');
+  if (twT) twT.setAttribute("content", document.title);
+  const twD = $('meta[name="twitter:description"]');
+  if (twD) twD.setAttribute("content", t("meta." + key + "Desc"));
+  const ogL = $('meta[property="og:locale"]');
+  if (ogL) ogL.setAttribute("content", lang === "ko" ? "ko_KR" : lang === "en" ? "en_US" : "ja_JP");
 
   $$("[data-lang-btn]").forEach((b) => {
     b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === lang ? "true" : "false");
@@ -219,11 +256,11 @@ function applyStatic() {
   renderArchiveFilters();
 }
 
-/* ---------- internal links keep the selected language ----------
-   The chosen language is kept in localStorage, so links and the address bar
-   stay clean (no ?lang=). Only when the browser cannot store anything (some
-   private modes) do links carry ?lang= so the next page opens in the same
-   language. Old links with ?lang= still open in that language (initialLang). */
+/* ---------- internal links carry the selected language ----------
+   The chosen language lives in the address (?lang=ko / ?lang=en; Japanese is
+   the clean default), so a reload, a bookmark or a shared link opens in that
+   language. Every page link carries the same ?lang= (and localStorage still
+   remembers the choice), and ?lang=ja / no parameter means Japanese. */
 const LANG_STORE_OK = (() => {
   try { localStorage.setItem("pluswin.t", "1"); localStorage.removeItem("pluswin.t"); return true; }
   catch (e) { return false; }
@@ -232,11 +269,11 @@ const LANG_STORE_OK = (() => {
 function langHref(href) {
   if (!href || /^(mailto:|tel:|https?:|javascript:|#)/i.test(href)) return null;
   if (!/^[a-z0-9_-]+\.html([?#]|$)/i.test(href) && !/^\.?\/?(index\.html)?([?#]|$)/i.test(href)) return null;
-  if (LANG_STORE_OK) {
-    if (!/[?&]lang=/.test(href)) return null;
-    return href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1");
+  if (/[?&]lang=/.test(href)) {
+    if (lang === "ja") return href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1");
+    return href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang);
   }
-  if (/[?&]lang=/.test(href)) return href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang);
+  if (lang === "ja") return null;
   const hashAt = href.indexOf("#");
   const hash = hashAt === -1 ? "" : href.slice(hashAt);
   let path = hashAt === -1 ? href : href.slice(0, hashAt);
@@ -274,10 +311,13 @@ function eventCard(e) {
      and over a bright poster it could all but disappear. In the body it is
      always in the same place and always readable. */
   const status = `<span class="evc-status${inBody ? " is-inline" : ""}${soon ? " is-soon" : ""}">${soon ? t("events.soon") : t("events.onsale")}</span>`;
+  const ticketBtn = !canShowTicket(e) ? ""
+    : (e.tickets || []).length > 1 ? `<button class="evc-btn is-solid" type="button" data-open="${e.id}">${t("events.ticket")}</button>`
+    : `<a class="evc-btn is-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}</a>`;
   return `
     <article class="evc" data-id="${e.id}">
-      <button class="evc-media${e.stampPos && !inBody ? " is-stamp-" + e.stampPos : ""}" type="button" data-open="${e.id}" style="--poster:url('${vurl(e.poster)}');aspect-ratio:4/5" aria-label="${esc(e.title)} — ${t("events.detail")}">
-        <img src="${vurl(e.poster)}" alt="${esc(e.title)}" loading="lazy" decoding="async" style="object-fit:contain">
+      <button class="evc-media${e.stampPos && !inBody ? " is-stamp-" + e.stampPos : ""}" type="button" data-open="${e.id}" style="--poster:url('${posterBg(e.poster)}');aspect-ratio:4/5" aria-label="${esc(e.title)} — ${t("events.detail")}">
+        ${posterPic(e.poster, e.title, 'loading="lazy" decoding="async" style="object-fit:contain"')}
         ${inBody ? "" : status}
         ${cancel}
         ${inBody ? "" : stamp}
@@ -290,7 +330,7 @@ function eventCard(e) {
         ${evcAddr(e)}
         <p class="evc-price">${esc(e.priceLabel[lang])}</p>
         <div class="evc-actions">
-          ${(e.tickets || []).length > 1 ? `<button class="evc-btn is-solid" type="button" data-open="${e.id}">${t("events.ticket")}</button>` : `<a class="evc-btn is-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}</a>`}
+          ${ticketBtn}
           <button class="evc-btn" type="button" data-open="${e.id}">${t("events.detail")}</button>
         </div>
       </div>
@@ -322,7 +362,7 @@ function renderArchiveStrip() {
     .sort((a, b) => (a.sort < b.sort ? 1 : a.sort > b.sort ? -1 : 0))
     .slice(0, 5);
   wrap.innerHTML = newest
-    .map((p) => `<img src="${vurl(p.poster)}" alt="${esc(p.artist)} — ${esc(p.title)}" title="${esc(p.artist)} — ${esc(p.title)}" loading="lazy" decoding="async">`)
+    .map((p) => posterPic(p.poster, p.artist + " — " + p.title, `title="${esc(p.artist)} — ${esc(p.title)}" loading="lazy" decoding="async"`))
     .join("");
 }
 
@@ -387,6 +427,23 @@ function pressSlug(name) {
   return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
+/* outlet names for the English page (the data keeps the Japanese outlet name) */
+const PRESS_SOURCE_EN = {
+  "ぷれりり プレスリリース": "Pureriri Press Release",
+  "ツナググ プレスリリース": "Tsunagugu Press Release",
+  "財経新聞 プレスリリース": "Zaikei Shimbun Press Release",
+  "財経新聞": "Zaikei Shimbun",
+  "アジアンハナ": "Asian Hana",
+  "韓ペン（Kanpen）": "Kanpen",
+  "サードニュース": "Third News",
+  "まいにちKポ": "Mainichi K-Po",
+  "PRESSNOW プレスリリース": "PRESSNOW Press Release"
+};
+function pressSource(p) {
+  if (lang === "en" && PRESS_SOURCE_EN[p.source]) return PRESS_SOURCE_EN[p.source];
+  return p.source;
+}
+
 /* newest date first; undated listings (PODA, 韓ペン …) go last; same-day
    ties keep the order they have in PRESS */
 function pressSorted(items) {
@@ -426,7 +483,7 @@ function renderPressList() {
       <a class="press-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-ga="press_click">
         <span class="press-meta">
           <span class="press-badges">
-            <span class="press-source">${esc(p.source)}</span>
+            <span class="press-source">${esc(pressSource(p))}</span>
             ${all ? `<span class="press-artist">${esc(p.artist)}</span>` : ""}
           </span>
           ${p.dateLabel
@@ -578,7 +635,7 @@ function renderArchivePressList() {
       <a class="press-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-ga="archive_press_click">
         <span class="press-meta">
           <span class="press-badges">
-            <span class="press-source">${esc(p.source)}</span>
+            <span class="press-source">${esc(pressSource(p))}</span>
             <span class="press-artist">${esc(p.artist)}</span>
           </span>
           ${label
@@ -693,7 +750,41 @@ function renderNextChip() {
    on its own as soon as a show has finished (86 → 87 → …) */
 function renderShowCount() {
   const el = $("#heroShows");
-  if (el) el.textContent = ARCHIVE.length + "+";
+  if (el) el.textContent = String(ARCHIVE.length);
+}
+
+/* ---------- structured data: the MusicEvent list follows the shows on screen ----------
+   index.html carries a static copy; this refreshes it when a show has ended
+   or a new one opens, so search engines never keep a finished show forever. */
+function renderEventJsonLd() {
+  const el = document.getElementById("ldEvents");
+  if (!el || typeof EVENTS === "undefined") return;
+  const today = tokyoToday();
+  const origin = "https://www.pluswin.net/";
+  const priceOf = (e) => String(e.priceFrom || "").replace(/[^0-9]/g, "");
+  const graph = ACTIVE_EVENTS.filter((e) => !isPastShow(e)).map((e) => {
+    const days = (e.showDates || []).filter((d) => d >= today).sort();
+    const start = days.length ? days[0] : (e.startDate || "");
+    const venues = (e.venues || []).map((v) => ({ "@type": "Place", name: v.name, address: v.addrJa || "", sameAs: v.map || "" }));
+    const ticket = e.ticket || ((e.tickets || [])[0] || {}).url || "";
+    const ev = {
+      "@type": "MusicEvent",
+      "@id": origin + "#event-" + e.id,
+      name: e.title,
+      startDate: start,
+      endDate: e.endDate || start,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: venues.length === 1 ? venues[0] : venues,
+      image: e.poster ? origin + e.poster.replace(/^\.?\//, "") : "",
+      description: (e.sub && e.sub.ja) || "",
+      performer: { "@type": "MusicGroup", name: e.artist || e.title },
+      organizer: { "@type": "Organization", "@id": origin + "#org" }
+    };
+    if (ticket) ev.offers = { "@type": "Offer", url: ticket, price: priceOf(e), priceCurrency: "JPY", availability: "https://schema.org/InStock" };
+    return ev;
+  });
+  el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 }
 
 /* ---------- renderers: archive ---------- */
@@ -716,10 +807,13 @@ const ARCHIVE_LIST = ARCHIVE.slice();
    below it. The blurred backdrop is painted once the file has loaded, so the
    box never shows as an empty black rectangle in the meantime. */
 function setPosterBackdrop(img) {
-  const box = img.parentNode;
+  const box = img.closest(".arch-poster") || img.parentNode;
   const paint = () => {
     if (!box || !box.getAttribute || !box.getAttribute("data-poster")) return;
-    box.style.setProperty("--poster", "url('" + box.getAttribute("data-poster") + "')");
+    /* the blurred backdrop reuses the WebP the card has already loaded (data-poster
+       keeps the JPEG for the full-size viewer, so the JPEG is not fetched twice) */
+    const raw = box.getAttribute("data-poster").replace(/\?.*$/, "");
+    box.style.setProperty("--poster", "url('" + posterBg(raw) + "')");
     const w = img.naturalWidth, h = img.naturalHeight;
     if (w && h && w / h > 1.08) {
       box.style.setProperty("--arch-ratio", w + " / " + h);
@@ -741,7 +835,7 @@ function renderKlovers() {
   if (!grid) return;
   grid.innerHTML = list.map((p, i) => `
       <article class="arch-card" id="p-${esc(p.key)}">
-        <div class="arch-poster" data-poster="${vurl(p.poster)}" style="--poster:url('${vurl(p.poster)}')"><img src="${vurl(p.poster)}" alt="K-LOVERS FES ${esc(p.title)}" loading="${i < 8 ? "eager" : "lazy"}" decoding="async"></div>
+        <div class="arch-poster" data-poster="${vurl(p.poster)}">${posterPic(p.poster, "K-LOVERS FES " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</div>
         <div class="arch-info">
           <h4 class="arch-artist">${esc(p.title)}</h4>
           <p class="arch-meta"><span>${esc(p.date)}</span><span class="arch-venue">${esc(p.venue)}</span></p>
@@ -787,7 +881,7 @@ function renderArchive() {
   }
   grid.innerHTML = all.map((p, i) => {
     const poster = p.poster
-      ? `<div class="arch-poster" data-poster="${vurl(p.poster)}" style="--poster:url('${vurl(p.poster)}')"><img src="${vurl(p.poster)}" alt="${esc(p.artist)} — ${esc(p.title)}" loading="${i < 8 ? "eager" : "lazy"}" decoding="async"></div>`
+      ? `<div class="arch-poster" data-poster="${vurl(p.poster)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</div>`
       : `<div class="arch-poster"><span class="arch-typo-inner"><span class="arch-typo-mark" aria-hidden="true"></span><span class="arch-typo-name">${esc(p.artist)}</span><span class="arch-typo-year">${esc(p.year)}</span></span></div>`;
     return `
       <article class="arch-card${p.poster ? "" : " is-typo"}" id="p-${esc(p.key)}">
@@ -1013,8 +1107,12 @@ function openDrawer(id) {
   state.openId = id;
   const addrKey = lang === "ko" ? "addrKo" : lang === "en" ? "addrEn" : "addrJa";
   const cancel = e.cancelBadge ? `<span class="dr-cancel">${esc(e.cancelBadge[lang])}</span>` : "";
+  const buy = canShowTicket(e);
+  const ticketsMarkup = !buy ? "" : ((e.tickets || []).length > 1 ? e.tickets : [{ url: e.ticket }]).map((k) => `<a class="btn btn-solid" href="${k.url}" target="_blank" rel="noopener">${k.label ? `<span class="nw">${esc(k.label[lang])}</span> ` : ""}${t("events.ticket")}
+          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>`).join("");
   content.innerHTML = `
-    <div class="dr-hero" style="--poster:url('${vurl(e.poster)}')"><figure class="dr-hero-frame"><img src="${vurl(e.poster)}" alt="${esc(e.title)}"></figure>${cancel}</div>
+    <div class="dr-hero" style="--poster:url('${posterBg(e.poster)}')"><figure class="dr-hero-frame">${posterPic(e.poster, e.title, "")}</figure>${cancel}</div>
     <div class="dr-body">
       <div class="dr-kicker">
         <span class="ev-city">${esc(e.cityLabel)}</span>
@@ -1061,13 +1159,11 @@ function openDrawer(id) {
       ${e.dmjk ? standHintMarkup(e.id) : ""}
 
       <div class="dr-actions">
-        ${((e.tickets || []).length > 1 ? e.tickets : [{ url: e.ticket }]).map((k) => `<a class="btn btn-solid" href="${k.url}" target="_blank" rel="noopener">${k.label ? `<span class="nw">${esc(k.label[lang])}</span> ` : ""}${t("events.ticket")}
-          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>`).join("")}
-        ${e.ticketGlobal ? `<a class="btn btn-line" href="${e.ticketGlobal}" target="_blank" rel="noopener">${GLOBAL_TICKET_TXT[lang]}</a>` : ""}
+        ${ticketsMarkup}
+        ${buy && e.ticketGlobal ? `<a class="btn btn-line" href="${e.ticketGlobal}" target="_blank" rel="noopener">${GLOBAL_TICKET_TXT[lang]}</a>` : ""}
         <a class="btn btn-line" href="${e.venues[0].map}" target="_blank" rel="noopener">${t("events.access")}</a>
       </div>
-      <p class="dr-note">${esc(e.ticketNote[lang])}　—　${esc(e.priceLabel[lang])}</p>
+      <p class="dr-note">${buy && e.ticketNote ? esc(e.ticketNote[lang]) + "　—　" : ""}${esc(e.priceLabel[lang])}</p>
     </div>`;
 
   openRoot("#drawerRoot");
@@ -1298,13 +1394,11 @@ function updateUrl() {
   if (window.location.protocol === "file:") return;
   try {
     const url = new URL(window.location.href);
-    if (LANG_STORE_OK) {
-      /* the language lives in localStorage: keep the address clean */
-      url.searchParams.delete("lang");
-      url.searchParams.delete("theme");
-    } else {
-      url.searchParams.set("lang", lang);
-    }
+    /* the language stays in the address: ?lang=ko / ?lang=en, and Japanese
+       is the clean default without a parameter (an old ?lang=ja is dropped) */
+    if (lang && lang !== "ja") url.searchParams.set("lang", lang);
+    else url.searchParams.delete("lang");
+    url.searchParams.delete("theme");
     const q = url.searchParams.toString();
     history.replaceState(history.state, "", url.pathname + (q ? "?" + q : "") + url.hash);
   } catch (err) { /* ignore */ }
@@ -1316,6 +1410,7 @@ function renderPage() {
   renderKlovers();
   renderArchiveStrip();
   renderShowCount();
+  renderEventJsonLd();
   renderPillars();
   renderPress();
   renderArchivePress();
@@ -1374,28 +1469,12 @@ function initialLang() {
 }
 
 /* ---------- forms ----------
-   Both enquiries are sent by a real HTML form POST to FormSubmit in a new tab
-   (hall rental → https://formsubmit.co/hallrental@pluswin.jp,
-    stand flowers → https://formsubmit.co/contact@pluswin.jp):
-     · FormSubmit's AJAX endpoint answers without CORS headers, so fetch()
-       from the page cannot read the result;
-     · its confirmation page is sent with X-Frame-Options: SAMEORIGIN, so a
-       hidden iframe cannot show the outcome;
-     · the POST is handled behind Cloudflare's verification, which needs a
-       top-level page.
-   A new tab lets the visitor see the real result ("thank you", or the
-   activation notice) while the site stays put. A pre-filled mailto: link is
-   always offered as a fallback.
-
-   NOTE: the first submission to an address makes FormSubmit send a one-time
-   activation email to that address (hallrental@pluswin.jp, contact@pluswin.jp);
-   mail flows after each link has been opened once. ------------------------ */
-const FORM_ACTION = "https://formsubmit.co/" + MAIL_RENTAL;
-
-/* Google Apps Script web app (run by info@pluswin.jp) that mails the desk as
-   hallrental@pluswin.jp / contact@pluswin.jp, replies to the visitor from the
-   same address and logs every enquiry to a Google sheet.
-   While this is empty the forms keep using FormSubmit as before. */
+   Every enquiry (hall rental, stand flowers, the quote request) is sent to
+   one Google Apps Script web app run by pluswin.jp, which mails the desk
+   (hallrental@ / contact@), replies to the visitor from the same address and
+   logs the row to a Google sheet. This is the only form-delivery route — the
+   same one the privacy policy describes. A pre-filled mailto: link is always
+   offered as a fallback when the request fails. */
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyMo3iymX4kmf8_NSc44t8HKnFEEO60MFJCpA0qTf2I9lH2WmE3HGLT-1kgi8t5mFFa/exec";
 window.PLUSWIN_FORM_ENDPOINT = FORM_ENDPOINT;
 
@@ -1444,9 +1523,6 @@ function bindMailForm(form, opts) {
   const msg = document.getElementById(opts.msgId);
   const btn = form.querySelector('button[type="submit"]');
   const label = btn ? btn.querySelector("span") : null;
-  const subjectField = form.querySelector('input[name="_subject"]');
-  const nextField = form.querySelector('input[name="_next"]');
-  const fallback = form.querySelector("[data-fallback]");
 
   const subjectNow = () => {
     const fd = new FormData(form);
@@ -1456,54 +1532,31 @@ function bindMailForm(form, opts) {
   };
 
   form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
     const subject = subjectNow();
-    if (FORM_ENDPOINT) {
-      ev.preventDefault();
-      const data = { _form: opts.formKey, _subject: subject };
-      new FormData(form).forEach((v, k) => {
-        if (k.charAt(0) === "_" && k !== "_honey") return;
-        data[k] = String(v);
-      });
-      // the desk mail should read the venue in words, not the select's code
-      // ("hall" / "other"); "other" shows the venue name the visitor typed
-      if (data["会場 / Venue"] === "hall") data["会場 / Venue"] = "PLUSWIN HALL OSAKA";
-      else if (data["会場 / Venue"] === "other") {
-        data["会場 / Venue"] = (data["会場名 / Venue name"] || "").trim() || "その他 / Other";
-      }
-      if (btn) { btn.disabled = true; btn.classList.add("is-loading"); btn.classList.remove("is-done"); }
-      if (label) label.textContent = t("form.sending");
-      form.setAttribute("aria-busy", "true");
-      if (msg) msg.classList.remove("is-on");
-      postToEndpoint(data)
-        .then(() => { window.location.href = sentPageUrl(document.body.getAttribute("data-page") || "hall"); })
-        .catch(() => {
-          if (btn) { btn.disabled = false; btn.classList.remove("is-loading"); }
-          form.removeAttribute("aria-busy");
-          if (label) label.textContent = t(opts.submitKey);
-          showFormMsg(msg, "err", t("form.fail"), mailtoFrom(form, subject, mail), mail);
-        });
-      return;
+    const data = { _form: opts.formKey, _subject: subject };
+    new FormData(form).forEach((v, k) => {
+      if (k.charAt(0) === "_" && k !== "_honey") return;
+      data[k] = String(v);
+    });
+    // the desk mail should read the venue in words, not the select's code
+    // ("hall" / "other"); "other" shows the venue name the visitor typed
+    if (data["会場 / Venue"] === "hall") data["会場 / Venue"] = "PLUSWIN HALL OSAKA";
+    else if (data["会場 / Venue"] === "other") {
+      data["会場 / Venue"] = (data["会場名 / Venue name"] || "").trim() || "その他 / Other";
     }
-    if (subjectField) subjectField.value = subject;
-    if (nextField) {
-      const base = window.location.pathname.replace(/[^/]*$/, "");
-      nextField.value = window.location.origin + base + "assets/sent.html?from=" + (document.body.getAttribute("data-page") || "hall");
-    }
-    if (fallback) fallback.setAttribute("href", mailtoFrom(form, subject, mail));
     if (btn) { btn.disabled = true; btn.classList.add("is-loading"); btn.classList.remove("is-done"); }
     if (label) label.textContent = t("form.sending");
     form.setAttribute("aria-busy", "true");
     if (msg) msg.classList.remove("is-on");
-
-    // the tab opens on its own; report on this page right after the hand-off
-    window.setTimeout(() => {
-      if (btn) { btn.disabled = false; btn.classList.remove("is-loading"); btn.classList.add("is-done"); }
-      form.removeAttribute("aria-busy");
-      if (label) label.textContent = t(opts.submitKey);
-      showFormMsg(msg, "ok", t("form.sentTab"), mailtoFrom(form, subject, mail), mail);
-      form.reset();
-      if (fallback) fallback.setAttribute("href", `mailto:${mail}`);
-    }, 1400);
+    postToEndpoint(data)
+      .then(() => { window.location.href = sentPageUrl(document.body.getAttribute("data-page") || "hall"); })
+      .catch(() => {
+        if (btn) { btn.disabled = false; btn.classList.remove("is-loading"); }
+        form.removeAttribute("aria-busy");
+        if (label) label.textContent = t(opts.submitKey);
+        showFormMsg(msg, "err", t("form.fail"), mailtoFrom(form, subject, mail), mail);
+      });
   });
 }
 

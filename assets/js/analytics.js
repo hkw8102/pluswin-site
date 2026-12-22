@@ -98,8 +98,8 @@
     }
   }, true);
 
-  /* the two enquiry forms post to FormSubmit in a new tab, so the submit
-     itself is the only reliable moment to count them */
+  /* the enquiry forms send through the Apps Script endpoint, so the submit
+     itself is the moment to count them (the survey log records the result) */
   document.addEventListener("submit", function (ev) {
     var form = ev.target;
     if (!form || !form.id) return;
