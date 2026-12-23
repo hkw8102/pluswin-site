@@ -3248,6 +3248,7 @@ const ARTISTS = [
     name: "Bell",
     kana: { ja: "ベル", ko: "벨", en: "" },
     role: { ja: "練習生", ko: "연습생", en: "Trainee" },
+    instagram: "https://www.instagram.com/bell_official00/",
     photo: "assets/img/artists/bell-main.webp",
     shots: [],
     lead: {
