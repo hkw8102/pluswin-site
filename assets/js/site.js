@@ -944,7 +944,8 @@ function bindPosterZoom() {
   if (!$("#pastGrid") && !$("#kloversGrid")) return;
   const style = document.createElement("style");
   style.textContent = ZOOM_SEL + "{cursor:zoom-in}" +
-    "#pwZoom{z-index:200}#pwZoom .galbox-img{max-height:80vh;height:auto;width:auto;max-width:100%;border:0;background:transparent;box-shadow:none}" +
+    "#pwZoom{z-index:200}#pwZoom .galbox-img{max-height:80vh;height:auto;width:auto;max-width:100%;border:0;background:transparent;box-shadow:none;opacity:0;transition:opacity .18s ease}" +
+    "#pwZoom .galbox-img.is-ready{opacity:1}" +
     "#pwZoom .galbox-cap b{color:#fff}#pwZoom .galbox-cap i{color:#c4c4cd}";
   document.head.appendChild(style);
 
@@ -962,13 +963,25 @@ function bindPosterZoom() {
   document.body.appendChild(box);
 
   const q = (s) => box.querySelector(s);
-  let list = [], at = 0, back = null, touchX = null;
+  let list = [], at = 0, back = null, touchX = null, imgSeq = 0;
   const isOpen = () => box.classList.contains("is-open");
   const text = (card, s) => { const el = card.querySelector(s); return el ? el.textContent.trim() : ""; };
+  /* the viewer reuses one <img>, so the previous poster's pixels would stay on
+     screen until the next file arrives. Hide it first, load the new source,
+     and reveal it only once that load has decoded. imgSeq drops any late
+     callback from a poster the visitor has already moved away from. */
   const paint = () => {
-    const poster = list[at], card = poster.closest(".arch-card"), img = poster.querySelector("img");
-    q(".galbox-img").src = poster.getAttribute("data-poster");
-    q(".galbox-img").alt = img.alt;
+    const poster = list[at], card = poster.closest(".arch-card"), cardImg = poster.querySelector("img"), im = q(".galbox-img");
+    const seq = ++imgSeq;
+    im.classList.remove("is-ready");
+    im.removeAttribute("src");
+    im.alt = cardImg.alt;
+    im.onload = () => {
+      if (seq !== imgSeq) return;
+      const reveal = () => { if (seq === imgSeq) im.classList.add("is-ready"); };
+      if (im.decode) im.decode().then(reveal, reveal); else reveal();
+    };
+    im.src = poster.getAttribute("data-poster");
     q(".galbox-cap b").textContent = [text(card, ".arch-artist"), text(card, ".arch-title")].filter(Boolean).join(" — ");
     q(".galbox-cap i").textContent = Array.from(card.querySelectorAll(".arch-meta span")).map((s) => s.textContent).join(" · ");
     q(".galbox-count").textContent = (at + 1) + " / " + list.length;
@@ -986,8 +999,13 @@ function bindPosterZoom() {
     window.setTimeout(() => q(".galbox-close").focus(), 60);
   };
   const close = () => {
+    imgSeq++;
     box.classList.remove("is-open");
     document.body.classList.remove("is-locked");
+    /* fade the picture out with the backdrop, then leave no poster behind so
+       the next open never shows this one (reopening sooner is handled by paint) */
+    q(".galbox-img").classList.remove("is-ready");
+    window.setTimeout(() => { if (!isOpen()) q(".galbox-img").removeAttribute("src"); }, 320);
     if (back) back.focus({ preventScroll: true });
   };
 
