@@ -762,6 +762,10 @@ function renderEventJsonLd() {
   const today = tokyoToday();
   const origin = "https://www.pluswin.net/";
   const priceOf = (e) => String(e.priceFrom || "").replace(/[^0-9]/g, "");
+  /* Offer.validFrom (Google Search Console: offers.validFrom missing): the day sales
+     opened when the event records it (saleStart); otherwise today in Japan, the day the
+     on-sale offer is confirmed. Never a made-up sale date. */
+  const validFromDefault = today + "T00:00:00+09:00";
   const graph = ACTIVE_EVENTS.filter((e) => !isPastShow(e)).map((e) => {
     const days = (e.showDates || []).filter((d) => d >= today).sort();
     const start = days.length ? days[0] : (e.startDate || "");
@@ -781,7 +785,7 @@ function renderEventJsonLd() {
       performer: { "@type": "MusicGroup", name: e.artist || e.title },
       organizer: { "@type": "Organization", "@id": origin + "#org" }
     };
-    if (ticket) ev.offers = { "@type": "Offer", url: ticket, price: priceOf(e), priceCurrency: "JPY", availability: "https://schema.org/InStock" };
+    if (ticket) ev.offers = { "@type": "Offer", url: ticket, price: priceOf(e), priceCurrency: "JPY", availability: "https://schema.org/InStock", validFrom: e.saleStart || validFromDefault };
     return ev;
   });
   el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });

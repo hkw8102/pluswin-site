@@ -971,6 +971,7 @@ const EVENTS = [
     archiveVenue: "PLUSWIN HALL OSAKA",
     status: "onsale",
     ticket: "https://livepocket.jp/t/hanse-",
+    saleStart: "2026-12-14T18:00:00+09:00",   // Jan/Feb shows went on sale 12.14 18:00 JST (shown in dates/ticketNote); used as Offer.validFrom
     venueShort: { ja: "PLUSWIN HALL OSAKA（毎月公演）", ko: "PLUSWIN HALL OSAKA (매달 공연)", en: "PLUSWIN HALL OSAKA (monthly)" },
     sub: {
       ja: "VICTON出身・HANSEの大阪定期ライブ。12月・1月・2月、毎月開催。",
