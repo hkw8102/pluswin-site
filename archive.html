@@ -45,7 +45,7 @@ if(q==="kr")q="ko";
 if(q!=="ko"&&q!=="en"&&q!=="ja"){try{if(localStorage.getItem("pluswin.lang.chosen")==="1")q=localStorage.getItem("pluswin.lang")||""}catch(e){}}
 var b=q==="ko"?"kr":"jp";
 ["400","700"].forEach(function(w){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="assets/fonts/"+b+"-"+w+".woff2";document.head.appendChild(l);});})();</script>
-<link rel="stylesheet" href="styles.css?v=20261223b">
+<link rel="stylesheet" href="styles.css?v=20261224a">
 </head>
 <body data-page="archive">
 <div class="grain" aria-hidden="true"></div>
@@ -53,7 +53,8 @@ var b=q==="ko"?"kr":"jp";
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="PLUSWIN ENTERTAINMENT">
-      <img class="brand-logo" src="assets/img/pluswin-logo.png" alt="PLUSWIN ENTERTAINMENT" width="297" height="68">
+      <img class="brand-logo brand-logo-dark" src="assets/img/pluswin-logo.png" alt="PLUSWIN ENTERTAINMENT" width="594" height="136">
+      <img class="brand-logo brand-logo-light" src="assets/img/pluswin-logo-dark.png" alt="PLUSWIN ENTERTAINMENT" width="594" height="136">
     </a>
 
     <nav class="nav" id="mainNav" aria-label="Main" data-i18n-aria="a11y.main">
@@ -140,7 +141,7 @@ var b=q==="ko"?"kr":"jp";
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img class="footer-logo" src="assets/img/pluswin-logo.png" alt="PLUSWIN ENTERTAINMENT" width="297" height="68">
+        <img class="footer-logo" src="assets/img/pluswin-logo.png" alt="PLUSWIN ENTERTAINMENT" width="594" height="136">
         <p data-i18n="footer.tagline">舞台から、エンターテインメントを動かす。</p>
         <div class="sns-links sns-links-footer">
           <a class="sns-icon" href="https://x.com/mh_klovers" target="_blank" rel="noopener noreferrer" aria-label="X — @mh_klovers"><svg class="sns-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -195,8 +196,8 @@ var b=q==="ko"?"kr":"jp";
 
 <script src="assets/js/analytics.js?v=20261201a"></script>
 <script src="assets/js/theme.js?v=20261216b"></script>
-<script src="assets/js/data.js?v=20261223f"></script>
+<script src="assets/js/data.js?v=20261224a"></script>
 <script src="assets/js/i18n-extra.js?v=20261223a"></script>
-<script src="assets/js/site.js?v=20261223c"></script>
+<script src="assets/js/site.js?v=20261224a"></script>
 </body>
 </html>

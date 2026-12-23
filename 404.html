@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!-- the show list, so an old address can be sent to the right artist -->
-<script src="/assets/js/data.js?v=20261223f"></script>
+<script src="/assets/js/data.js?v=20261224a"></script>
 <script>
 /* Old Wix addresses (Google still lists many of them, like /news-1-1/ken-japanlive).
    The page stays blank and moves at once, so no "not found" screen is ever drawn.
@@ -42,7 +42,7 @@
     var active=EVENTS.filter(function(e){return !(e.endDate&&e.endDate<today)})
       .sort(function(a,b){return (a.startDate||"")<(b.startDate||"")?-1:1});
     var finished=EVENTS.filter(function(e){return e.endDate&&e.endDate<today})
-      .map(function(e){return {key:"auto-"+e.id,artist:e.artist||e.title,sort:e.sort||e.endDate||"",archive:e.archive}});
+      .map(function(e){return {key:"auto-"+e.id,artist:e.artist||e.title,sort:e.sort||e.endDate||"",archive:e.archive,page:e.page||""}});
     var archive=PAST.concat(finished.filter(function(f){return !PAST.some(function(q){return q.key===f.key})}));
     var artists=typeof ARTISTS!=="undefined"?ARTISTS:[];
 
@@ -72,7 +72,7 @@
     if(!who)return "";
 
     /* 2. where to send them */
-    for(var j=0;j<active.length;j++)if(norm(active[j].artist)===who)return "/#event-"+active[j].id;
+    for(var j=0;j<active.length;j++)if(norm(active[j].artist)===who)return active[j].page?("/"+active[j].page):("/#event-"+active[j].id);
     for(var k=0;k<artists.length;k++)if(norm(artists[k].name)===who)return "/#artist-"+artists[k].id;
     var card=hit;
     if(!card){
@@ -81,6 +81,7 @@
       card=mine[0]||null;
     }
     if(!card)return "";
+    if(card.page)return "/"+card.page;
     if(card.series==="klovers")return "/klovers.html#p-"+card.key;
     if(card.archive===false)return "/archive.html";
     return "/archive.html#p-"+card.key;

@@ -1,0 +1,331 @@
+/* ============================================================
+   PLUSWIN — event detail page (/events/<slug>/)
+
+   One page per DMJK show. The page's own copy (title, perks menu,
+   X greeting video) is written in the HTML in all three languages
+   (ja / ko / en) as .l-ja / .l-ko / .l-en blocks; this file switches
+   them with <html data-lang>, and renders the parts that already
+   live in data.js — schedule, notes, venues, DMJK guidelines, the
+   flower/gift link and the press list — in the current language.
+
+   Needs data.js and i18n-extra.js loaded before it (same as the
+   home page), so T (UI strings), EVENTS, GUIDES and PRESS are shared.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var LANGS = ["ja", "ko", "en"];
+  var LANG_KEY = "pluswin.lang";
+  var lang = "ja";
+  var pageId = (document.body && document.body.dataset.event) || "";
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function dictLookup(dict, key) {
+    if (dict[key] !== undefined) return dict[key];
+    if (key.indexOf(".") !== -1) {
+      var parts = key.split("."), cur = dict;
+      for (var i = 0; i < parts.length; i++) {
+        if (cur == null) return undefined;
+        cur = cur[parts[i]];
+      }
+      if (cur !== undefined) return cur;
+    }
+    return undefined;
+  }
+  function t(key) {
+    var v = dictLookup(T[lang], key);
+    if (v !== undefined) return v;
+    var f = dictLookup(T.ja, key);
+    return f !== undefined ? f : key;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function escNw(s) {
+    return esc(s)
+      .replace(/(\d{1,4}[:\/.]\d{1,2}(?:[:\/.]\d{1,2})?(?:\s?[（(][^()（）]{1,10}[)）])?(?:\s\d{1,2}:\d{2})?(?:\s?[~〜–-](?:\s?\d{1,2}:\d{2})?)?|【[^【】]{1,24}】|[（(][^()（）]{1,16}[)）])/g, '<span class="nw">$1</span>')
+      .replace(/([·・])(?=<span class="nw">)/g, "$1<wbr>");
+  }
+  function sessionTime(s) {
+    var o = String(s.open).split(/\s*\/\s*/), st = String(s.start).split(/\s*\/\s*/);
+    return st.map(function (v, i) {
+      return '<span class="nw"><b>' + esc(v) + "</b> " + t("labels.start") + "<i>" + t("labels.open") + " " + esc(o[i] || o[0]) + "</i></span>";
+    }).join("");
+  }
+  function addrNw(a) {
+    return String(a).split(/\s+/).map(function (w) { return '<span class="nw">' + esc(w) + "</span>"; }).join(" ");
+  }
+  function tokyoToday() {
+    try {
+      var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(f)) return f;
+    } catch (e) { /* ignore */ }
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  function isPastShow(e) {
+    if (!e) return true;
+    if (e.status === "ended") return true;
+    return !!(e.endDate && e.endDate < tokyoToday());
+  }
+  function canShowTicket(e) {
+    return !isPastShow(e) && ((e.tickets || []).length > 0 || !!e.ticket);
+  }
+
+  /* same self-switching as site.js: saleStart turns "soon" into "on sale",
+     `later` swaps the dates/sessions when a second sale opens */
+  function applySales() {
+    var now = Date.now();
+    EVENTS.forEach(function (e) {
+      if (e.status !== "soon" || !e.saleStart || !(now >= Date.parse(e.saleStart))) return;
+      e.status = "onsale";
+      if (e.onSaleNote && now >= Date.parse(e.saleNoteFrom || e.saleStart)) e.ticketNote = e.onSaleNote;
+    });
+    EVENTS.forEach(function (e) {
+      (e.later || []).forEach(function (u) { if (now >= Date.parse(u.from)) Object.assign(e, u.set); });
+    });
+  }
+  function currentEvent() {
+    var list = (typeof EVENTS !== "undefined" ? EVENTS : []);
+    return list.filter(function (e) { return e.id === pageId; })[0] || null;
+  }
+
+  /* ---------- language ---------- */
+  function initialLang() {
+    var rawQ = new URLSearchParams(window.location.search).get("lang");
+    var alias = { kr: "ko", jp: "ja" };
+    var q = rawQ ? (alias[rawQ.toLowerCase()] || rawQ.toLowerCase()) : "";
+    if (q && LANGS.indexOf(q) !== -1) return q;
+    if (!rawQ) {
+      try {
+        if (localStorage.getItem(LANG_KEY + ".chosen") === "1") {
+          var s = localStorage.getItem(LANG_KEY);
+          if (s && LANGS.indexOf(s) !== -1) return s;
+        }
+      } catch (e) { /* private mode */ }
+    }
+    return "ja";
+  }
+  function updateUrl() {
+    if (window.location.protocol === "file:") return;
+    try {
+      var url = new URL(window.location.href);
+      if (lang && lang !== "ja") url.searchParams.set("lang", lang);
+      else url.searchParams.delete("lang");
+      url.searchParams.delete("theme");
+      var q = url.searchParams.toString();
+      history.replaceState(history.state, "", url.pathname + (q ? "?" + q : "") + url.hash);
+    } catch (e) { /* ignore */ }
+  }
+  function localizeLinks() {
+    $$("a[href]").forEach(function (a) {
+      var href = a.getAttribute("href");
+      if (!href || /^(mailto:|tel:|https?:|javascript:|#)/i.test(href)) return;
+      if (!/^\.\.\/\.\.\//.test(href)) return;
+      if (/[?&]lang=/.test(href)) {
+        a.setAttribute("href", lang === "ja" ? href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1") : href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang));
+        return;
+      }
+      if (lang === "ja") return;
+      var hashAt = href.indexOf("#");
+      var hash = hashAt === -1 ? "" : href.slice(hashAt);
+      var path = hashAt === -1 ? href : href.slice(0, hashAt);
+      var sep = path.indexOf("?") === -1 ? "?" : "&";
+      a.setAttribute("href", path + sep + "lang=" + lang + hash);
+    });
+  }
+  function applyStatic() {
+    $$("[data-i18n]").forEach(function (el) {
+      var val = dictLookup(T[lang], el.getAttribute("data-i18n"));
+      if (val === undefined) return;
+      if (val.indexOf("<") !== -1) el.innerHTML = val; else el.textContent = val;
+    });
+    $$("[data-i18n-ph]").forEach(function (el) {
+      var val = dictLookup(T[lang], el.getAttribute("data-i18n-ph"));
+      if (val !== undefined) el.setAttribute("placeholder", val);
+    });
+    $$("[data-i18n-aria]").forEach(function (el) {
+      var val = dictLookup(T[lang], el.getAttribute("data-i18n-aria"));
+      if (val !== undefined) el.setAttribute("aria-label", val);
+    });
+    $$("[data-i18n-title]").forEach(function (el) {
+      var val = dictLookup(T[lang], el.getAttribute("data-i18n-title"));
+      if (val !== undefined) el.setAttribute("title", val);
+    });
+    var body = document.body;
+    var title = body.getAttribute("data-title-" + lang) || body.getAttribute("data-title-ja");
+    var desc = body.getAttribute("data-desc-" + lang) || body.getAttribute("data-desc-ja");
+    if (title) {
+      document.title = title;
+      ["og:title", "twitter:title"].forEach(function (k) { var m = $('meta[property="' + k + '"], meta[name="' + k + '"]'); if (m) m.setAttribute("content", title); });
+    }
+    if (desc) {
+      var md = $('meta[name="description"]'); if (md) md.setAttribute("content", desc);
+      ["og:description", "twitter:description"].forEach(function (k) { var m = $('meta[property="' + k + '"], meta[name="' + k + '"]'); if (m) m.setAttribute("content", desc); });
+    }
+    var ogL = $('meta[property="og:locale"]');
+    if (ogL) ogL.setAttribute("content", lang === "ko" ? "ko_KR" : lang === "en" ? "en_US" : "ja_JP");
+    $$("[data-lang-btn]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === lang ? "true" : "false");
+    });
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("data-lang", lang);
+  }
+
+  /* ---------- event details (schedule, notes, access) from EVENTS ---------- */
+  function renderDetails() {
+    var wrap = $("#evpDetails");
+    var e = currentEvent();
+    if (!wrap || !e) return;
+    var addrKey = lang === "ko" ? "addrKo" : lang === "en" ? "addrEn" : "addrJa";
+    var past = isPastShow(e);
+    var statusTxt = past ? (lang === "ko" ? "종료" : lang === "en" ? "Ended" : "終了") : (e.status === "soon" ? t("events.soon") : t("events.onsale"));
+    wrap.innerHTML =
+      '<div class="evp-d-status' + (past ? " is-ended" : e.status === "soon" ? " is-soon" : "") + '"><span class="evp-dot" aria-hidden="true"></span>' + esc(statusTxt) + "</div>" +
+      '<div class="evp-d-grid">' +
+        '<div class="evp-d-col">' +
+          "<h3>" + esc(t("labels.sessions")) + "</h3>" +
+          '<ul class="dr-list evp-dates">' + e.dates.map(function (d) { return "<li>" + escNw(d[lang]) + "</li>"; }).join("") + "</ul>" +
+          "<h3>" + esc(t("labels.tickets")) + "</h3>" +
+          '<div class="dr-sessions">' + e.sessions.map(function (s) {
+            return '<div class="dr-session">' +
+              '<div class="dr-session-top"><span class="dr-session-name">' + esc(s.name[lang]) + '</span><span class="dr-session-price">' + esc(s.price) + "</span></div>" +
+              '<div class="dr-session-time">' + sessionTime(s) + "</div>" +
+              '<div class="dr-session-note">' + escNw(s.seat[lang]) + (s.note ? " — " + escNw(s.note[lang]) : "") + "</div>" +
+            "</div>";
+          }).join("") + "</div>" +
+        "</div>" +
+        '<div class="evp-d-col">' +
+          "<h3>" + esc(t("labels.notes")) + "</h3>" +
+          '<ul class="dr-list">' + e.notes.map(function (n) { return "<li>" + escNw(n[lang]) + "</li>"; }).join("") + "</ul>" +
+          "<h3>" + esc(t("labels.access")) + "</h3>" +
+          '<ul class="dr-list">' + e.venues.map(function (v) {
+            return '<li class="dr-venue"><span><b>' + esc(v.name) + '</b><span class="dr-addr">' + addrNw(v[addrKey]) + "</span></span>" +
+              '<a class="dr-map" href="' + esc(v.map) + '" target="_blank" rel="noopener">MAP</a></li>';
+          }).join("") + "</ul>" +
+        "</div>" +
+      "</div>" +
+      '<p class="evp-d-foot">' + (canShowTicket(e) && e.ticketNote ? esc(e.ticketNote[lang]) + " ・ " : "") + esc(e.priceLabel[lang]) + "</p>";
+  }
+
+  /* ---------- DMJK common guidelines + flower/gift hint ---------- */
+  function renderGuides() {
+    var wrap = $("#evpGuides");
+    if (!wrap || typeof GUIDES === "undefined") return;
+    wrap.innerHTML =
+      '<p class="evp-guide-lead">' + esc(t("guide.lead")) + "</p>" +
+      '<div class="guide-list">' + GUIDES.map(function (g, i) {
+        return '<details class="guide-item"><summary><span class="guide-num">' + String(i + 1).padStart(2, "0") + "</span><b>" + esc(g[lang].t) + '</b><i aria-hidden="true"></i></summary><ul>' +
+          g[lang].li.map(function (x) { return "<li>" + escNw(x) + "</li>"; }).join("") + "</ul></details>";
+      }).join("") + "</div>";
+  }
+  function renderStandHint() {
+    var link = $("#evpStandLink");
+    var e = currentEvent();
+    if (!link || !e || !e.dmjk) return;
+    link.setAttribute("href", "../../stand.html?event=" + encodeURIComponent(e.id) + (lang !== "ja" ? "&lang=" + lang : ""));
+  }
+
+  /* ---------- press list for this artist (from PRESS in data.js) ---------- */
+  var PRESS_SOURCE_EN = {
+    "ぷれりり プレスリリース": "Pureriri Press Release",
+    "ツナググ プレスリリース": "Tsunagugu Press Release",
+    "財経新聞 プレスリリース": "Zaikei Shimbun Press Release",
+    "財経新聞": "Zaikei Shimbun",
+    "アジアンハナ": "Asian Hana",
+    "韓ペン（Kanpen）": "Kanpen",
+    "サードニュース": "Third News",
+    "まいにちKポ": "Mainichi K-Po",
+    "PRESSNOW プレスリリース": "PRESSNOW Press Release"
+  };
+  function pressSource(p) {
+    if (lang === "en" && PRESS_SOURCE_EN[p.source]) return PRESS_SOURCE_EN[p.source];
+    return p.source;
+  }
+  function renderPress() {
+    var sec = $("#evpPress");
+    var wrap = $("#evpPressList");
+    var e = currentEvent();
+    if (!sec || !wrap || !e || typeof PRESS === "undefined") return;
+    var items = PRESS.filter(function (p) { return p.artist === e.artist; })
+      .map(function (p, i) { return { p: p, i: i }; })
+      .sort(function (a, b) {
+        if (a.p.date !== b.p.date) { if (!a.p.date) return 1; if (!b.p.date) return -1; return a.p.date < b.p.date ? 1 : -1; }
+        return a.i - b.i;
+      })
+      .map(function (x) { return x.p; });
+    if (!items.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    var cnt = $("#evpPressCount");
+    if (cnt) cnt.textContent = String(items.length);
+    wrap.innerHTML = '<ul class="press-list evp-press-list">' + items.map(function (p) {
+      return '<li class="press-item"><a class="press-link" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" data-ga="press_click">' +
+        '<span class="press-meta"><span class="press-badges"><span class="press-source">' + esc(pressSource(p)) + "</span></span>" +
+        (p.dateLabel ? '<time class="press-date" datetime="' + esc(p.date) + '">' + esc(p.dateLabel) + "</time>" : '<span class="press-date is-empty" aria-hidden="true"></span>') +
+        "</span>" +
+        '<span class="press-row"><strong class="press-title">' + esc((p.title && (p.title[lang] || p.title.ja)) || "") + '</strong><span class="press-ext" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>' +
+        "</a></li>";
+    }).join("") + "</ul>";
+  }
+
+  function renderPage() {
+    applyStatic();
+    renderDetails();
+    renderGuides();
+    renderStandHint();
+    renderPress();
+  }
+
+  function setLang(next) {
+    if (LANGS.indexOf(next) === -1) next = "ja";
+    lang = next;
+    try { localStorage.setItem(LANG_KEY, lang); localStorage.setItem(LANG_KEY + ".chosen", "1"); } catch (e) { /* ignore */ }
+    renderPage();
+    localizeLinks();
+    updateUrl();
+  }
+
+  /* ---------- header behaviour (same as the home page) ---------- */
+  function bind() {
+    $$("[data-lang-btn]").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn")); });
+    });
+    var header = $("#siteHeader");
+    var onScroll = function () { if (header) header.classList.toggle("is-scrolled", window.scrollY > 24); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    var toggle = $("#menuToggle");
+    var nav = $("#mainNav");
+    function toggleMenu(force) {
+      if (!nav || !toggle) return;
+      var open = force !== undefined ? force : !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("is-locked", open);
+    }
+    if (toggle) toggle.addEventListener("click", function () { toggleMenu(); });
+    $$("#mainNav a").forEach(function (a) { a.addEventListener("click", function () { toggleMenu(false); }); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") toggleMenu(false); });
+    /* .reveal fades in when it enters the screen, same as the home page */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      $$(".reveal").forEach(function (el) { io.observe(el); });
+    } else {
+      $$(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    lang = initialLang();
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+    applySales();
+    renderPage();
+    localizeLinks();
+    bind();
+    updateUrl();
+  });
+})();

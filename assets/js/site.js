@@ -125,7 +125,8 @@ function toArchiveItem(e) {
     venue: e.archiveVenue || (e.venues || []).map((v) => v.name).join(" / "),
     poster: e.poster || "",
     url: isPastShow(e) ? "" : (e.ticket || ""),
-    archive: e.archive
+    archive: e.archive,
+    page: e.page || ""
   };
 }
 
@@ -268,7 +269,7 @@ const LANG_STORE_OK = (() => {
 
 function langHref(href) {
   if (!href || /^(mailto:|tel:|https?:|javascript:|#)/i.test(href)) return null;
-  if (!/^[a-z0-9_-]+\.html([?#]|$)/i.test(href) && !/^\.?\/?(index\.html)?([?#]|$)/i.test(href)) return null;
+  if (!/^[a-z0-9_-]+\.html([?#]|$)/i.test(href) && !/^events\/[a-z0-9_-]+\/([?#]|$)/i.test(href) && !/^\.?\/?(index\.html)?([?#]|$)/i.test(href)) return null;
   if (/[?&]lang=/.test(href)) {
     if (lang === "ja") return href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1");
     return href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang);
@@ -314,24 +315,33 @@ function eventCard(e) {
   const ticketBtn = !canShowTicket(e) ? ""
     : (e.tickets || []).length > 1 ? `<button class="evc-btn is-solid" type="button" data-open="${e.id}">${t("events.ticket")}</button>`
     : `<a class="evc-btn is-solid" href="${e.ticket}" target="_blank" rel="noopener">${t("events.ticket")}</a>`;
+  /* DMJK shows have their own page (/events/<slug>/): the card, the poster and
+     the 詳細 button go straight to it. Other shows keep the in-page drawer. */
+  const pg = e.page || "";
+  const mediaTag = pg ? "a" : "button";
+  const mediaAttrs = pg ? `href="${esc(pg)}"` : `type="button" data-open="${e.id}"`;
+  const titleInner = pg ? `<a href="${esc(pg)}">${esc(e.title)}</a>` : `<button type="button" data-open="${e.id}">${esc(e.title)}</button>`;
+  const detailBtn = pg
+    ? `<a class="evc-btn" href="${esc(pg)}">${t("events.detail")}</a>`
+    : `<button class="evc-btn" type="button" data-open="${e.id}">${t("events.detail")}</button>`;
   return `
     <article class="evc" data-id="${e.id}">
-      <button class="evc-media${e.stampPos && !inBody ? " is-stamp-" + e.stampPos : ""}" type="button" data-open="${e.id}" style="--poster:url('${posterBg(e.poster)}');aspect-ratio:4/5" aria-label="${esc(e.title)} — ${t("events.detail")}">
+      <${mediaTag} class="evc-media${e.stampPos && !inBody ? " is-stamp-" + e.stampPos : ""}" ${mediaAttrs} style="--poster:url('${posterBg(e.poster)}');aspect-ratio:4/5" aria-label="${esc(e.title)} — ${t("events.detail")}">
         ${posterPic(e.poster, e.title, 'loading="lazy" decoding="async" style="object-fit:contain"')}
         ${inBody ? "" : status}
         ${cancel}
         ${inBody ? "" : stamp}
-      </button>
+      </${mediaTag}>
       <div class="evc-body">
         ${inBody ? `<div class="evc-meta">${stamp}${status}</div>` : ""}
         <p class="evc-city">${esc(e.cityLabel)}</p>
-        <h3 class="evc-title"><button type="button" data-open="${e.id}">${esc(e.title)}</button></h3>
+        <h3 class="evc-title">${titleInner}</h3>
         ${(e.venues || []).length > 1 ? "" : `<p class="evc-venue">${esc(e.venueShort[lang])}</p>`}
         ${evcAddr(e)}
         <p class="evc-price">${esc(e.priceLabel[lang])}</p>
         <div class="evc-actions">
           ${ticketBtn}
-          <button class="evc-btn" type="button" data-open="${e.id}">${t("events.detail")}</button>
+          ${detailBtn}
         </div>
       </div>
     </article>`;
@@ -884,15 +894,21 @@ function renderArchive() {
     return;
   }
   grid.innerHTML = all.map((p, i) => {
+    /* DMJK shows have a detail page: the poster (and the title) is a link to it,
+       and the poster viewer skips these cards (class is-link) */
+    const pg = p.page || "";
     const poster = p.poster
-      ? `<div class="arch-poster" data-poster="${vurl(p.poster)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</div>`
+      ? (pg
+        ? `<a class="arch-poster is-link" href="${esc(pg)}" data-poster="${vurl(p.poster)}" aria-label="${esc(p.artist + " — " + p.title)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</a>`
+        : `<div class="arch-poster" data-poster="${vurl(p.poster)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</div>`)
       : `<div class="arch-poster"><span class="arch-typo-inner"><span class="arch-typo-mark" aria-hidden="true"></span><span class="arch-typo-name">${esc(p.artist)}</span><span class="arch-typo-year">${esc(p.year)}</span></span></div>`;
+    const archTitle = pg ? `<a class="arch-title-link" href="${esc(pg)}">${esc(p.title)}</a>` : esc(p.title);
     return `
       <article class="arch-card${p.poster ? "" : " is-typo"}" id="p-${esc(p.key)}">
         ${poster}
         <div class="arch-info">
           <h4 class="arch-artist">${esc(p.artist)}</h4>
-          <p class="arch-title">${esc(p.title)}</p>
+          <p class="arch-title">${archTitle}</p>
           <p class="arch-meta"><span>${esc(p.date)}</span><span class="arch-venue">${esc(p.venue)}</span></p>
         </div>
       </article>`;
@@ -914,7 +930,7 @@ const ZOOM_TXT = {
   ko: { open: "크게 보기", close: "닫기", prev: "이전 사진", next: "다음 사진" },
   en: { open: "View larger", close: "Close", prev: "Previous photo", next: "Next photo" }
 };
-const ZOOM_SEL = "#pastGrid .arch-poster[data-poster], #kloversGrid .arch-poster[data-poster]";
+const ZOOM_SEL = "#pastGrid .arch-poster[data-poster]:not(.is-link), #kloversGrid .arch-poster[data-poster]";
 
 function markZoomPosters() {
   $$(ZOOM_SEL).forEach((el) => {
