@@ -1347,6 +1347,25 @@ const PRESS_ARTISTS = ["EHJM", "HANSE", "KEN", "HYUK", "DAEHAN", "ERU", "JINHO",
 const PRESS = [
   /* ---------- EHJM ---------- */
   {
+    id: "ehjm-tsunagugu-2026-12-23",
+    artist: "EHJM",
+    showEnd: "2027-02-14",
+    date: "2026-12-23",
+    dateLabel: "2026.12.23",
+    source: "ツナググ プレスリリース",
+    url: "https://press.portal-th.com/archives/55594",
+    title: {
+      ja: "E.HYUK × JUNGMO「EHJM」、2027年2月バレンタイン大阪公演開催決定！4人編成フルバンドで贈る『2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜』",
+      ko: "E.HYUK × JUNGMO 「EHJM」, 2027년 2월 발렌타인 오사카 공연 개최 결정! 4인 편성 풀밴드가 전하는 『2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜』",
+      en: "E.HYUK × JUNGMO's EHJM Announce a Valentine Show in Osaka for February 2027 with a Four-Piece Full Band"
+    },
+    desc: {
+      ja: "無料プレスリリース配信サイト「ツナググ」に、プラスウイン株式会社のリリースとして掲載。2027年2月13日(土)・14日(日)に PLUSWIN HALL OSAKA で開催します。",
+      ko: "무료 보도자료 배포 사이트 「ツナググ」에 플러스윈 주식회사의 릴리스로 게재. 2027년 2월 13일(토)·14일(일) PLUSWIN HALL OSAKA에서 개최합니다.",
+      en: "Posted on free press-release site Tsunagugu as a PLUSWIN release. The shows take place at PLUSWIN HALL OSAKA on 13–14 February 2027."
+    }
+  },
+  {
     id: "ehjm-pressnow-2026-12-19",
     artist: "EHJM",
     showEnd: "2027-02-14",
