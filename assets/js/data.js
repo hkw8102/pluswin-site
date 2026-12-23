@@ -3239,6 +3239,22 @@ const ARTISTS = [
       { k: { ja: "ラジオ", ko: "라디오", en: "Radio" }, v: { ja: "ラジオ大阪「namiがナミなみ！K-POP」アシスタント、「buzz K Go Go キッチンカー」メインパーソナリティーほか", ko: "라디오 오사카 「nami가 나미나미! K-POP」 어시스턴트, 「buzz K Go Go 키친카」 메인 퍼스낼리티 외", en: "Radio Osaka “nami ga Naminami! K-POP” (assistant), “buzz K Go Go Kitchen Car” (host) and more" } },
       { k: { ja: "映像", ko: "영상", en: "Screen" }, v: { ja: "映画「めぐる」「囲む食卓」、TBS「レンタルの恋」、大塚製薬「ポカリスエット」WEB CM", ko: "영화 「메구루」 「둘러앉은 식탁」, TBS 「렌탈의 사랑」, 오츠카제약 「포카리스웨트」 WEB CM", en: "Films “Meguru” and “Kakomu Shokutaku”, TBS “Rental no Koi”, Pocari Sweat web ad (Otsuka)" } }
     ]
+  },
+  {
+    detail: [{"h": {"ja": "プロフィール", "ko": "프로필", "en": "Profile"}, "li": {"ja": ["出身地：高知県四万十市", "特技：LOCKダンス・運転・球技", "趣味：スポーツ観戦・モータースポーツ観戦・ゲーム", "2027年のデビューを目指し、練習生として活動中"], "ko": ["출신지: 고치현 시만토시", "특기: 락킹(LOCK) 댄스·운전·구기 종목", "취미: 스포츠 관람·모터스포츠 관람·게임", "2027년 데뷔를 목표로 연습생으로 활동 중"], "en": ["From: Shimanto, Kochi, Japan", "Skills: locking dance, driving, ball sports", "Hobbies: watching sports and motorsport, gaming", "Training toward a debut in 2027"]}}, {"h": {"ja": "出演", "ko": "출연", "en": "Appearances"}, "li": {"ja": ["2025年 K-LOVERS FES Vol.22（なんばHatch）", "2025年 K-LOVERS FES Vol.23（なんばHatch）", "2025年 第49回 村岡ふる里祭り", "2026年 K-LOVERS FES Vol.25（TEMPO HARBOR THEATER）"], "ko": ["2025년 K-LOVERS FES Vol.22 (난바 Hatch)", "2025년 K-LOVERS FES Vol.23 (난바 Hatch)", "2025년 제49회 무라오카 후루사토 마쓰리", "2026년 K-LOVERS FES Vol.25 (TEMPO HARBOR THEATER)"], "en": ["2025 — K-LOVERS FES Vol.22 (Namba Hatch)", "2025 — K-LOVERS FES Vol.23 (Namba Hatch)", "2025 — 49th Muraoka Furusato Festival", "2026 — K-LOVERS FES Vol.25 (TEMPO HARBOR THEATER)"]}}],
+    gallery: ["assets/img/artists/bell-g1.webp", "assets/img/artists/bell-g2.webp", "assets/img/artists/bell-g3.webp", "assets/img/artists/bell-g4.webp"],
+    galleryLead: true,
+    id: "bell",
+    name: "Bell",
+    kana: { ja: "ベル", ko: "벨", en: "" },
+    role: { ja: "練習生", ko: "연습생", en: "Trainee" },
+    photo: "assets/img/artists/bell-main.webp",
+    shots: [],
+    lead: {
+      ja: "高知県四万十市出身。クールなビジュアルと凛とした雰囲気、そしてふとした瞬間に見せる可愛らしい一面。そのギャップが魅力。2027年のデビューを目指し、練習生として活動中。一つひとつの経験を大切にしながら、自分らしい魅力を磨いている。ステージを通して多くの人に想いを届けられるアーティストを目指し、夢に向かって歩み続けている。",
+      ko: "고치현 시만토시 출신. 쿨한 비주얼과 기품 있는 분위기, 그리고 문득문득 보여 주는 귀여운 모습. 그 반전이 매력입니다. 2027년 데뷔를 목표로 연습생으로 활동하고 있습니다. 하나하나의 경험을 소중히 여기며 자신만의 매력을 갈고닦고 있습니다. 무대를 통해 많은 사람에게 마음을 전할 수 있는 아티스트를 목표로, 꿈을 향해 계속 걸어가고 있습니다.",
+      en: "From Shimanto, Kochi. A cool look and a poised, dignified air, with a cute side that shows in unguarded moments — that contrast is the charm. Now a trainee aiming to debut in 2027, treasuring every experience and polishing a charm that is Bell’s own. Working to become an artist who can reach many people through the stage, and still walking toward that dream."
+    }
   }
 ];
 
