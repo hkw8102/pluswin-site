@@ -3241,13 +3241,13 @@ const ARTISTS = [
     ]
   },
   {
-    detail: [{"h": {"ja": "プロフィール", "ko": "프로필", "en": "Profile"}, "li": {"ja": ["出身地：高知県四万十市", "特技：LOCKダンス・運転・球技", "趣味：スポーツ観戦・モータースポーツ観戦・ゲーム", "2027年のデビューを目指し、練習生として活動中"], "ko": ["출신지: 고치현 시만토시", "특기: 락킹(LOCK) 댄스·운전·구기 종목", "취미: 스포츠 관람·모터스포츠 관람·게임", "2027년 데뷔를 목표로 연습생으로 활동 중"], "en": ["From: Shimanto, Kochi, Japan", "Skills: locking dance, driving, ball sports", "Hobbies: watching sports and motorsport, gaming", "Training toward a debut in 2027"]}}, {"h": {"ja": "出演", "ko": "출연", "en": "Appearances"}, "li": {"ja": ["2025年 K-LOVERS FES Vol.22（なんばHatch）", "2025年 K-LOVERS FES Vol.23（なんばHatch）", "2025年 第49回 村岡ふる里祭り", "2026年 K-LOVERS FES Vol.25（TEMPO HARBOR THEATER）"], "ko": ["2025년 K-LOVERS FES Vol.22 (난바 Hatch)", "2025년 K-LOVERS FES Vol.23 (난바 Hatch)", "2025년 제49회 무라오카 후루사토 마쓰리", "2026년 K-LOVERS FES Vol.25 (TEMPO HARBOR THEATER)"], "en": ["2025 — K-LOVERS FES Vol.22 (Namba Hatch)", "2025 — K-LOVERS FES Vol.23 (Namba Hatch)", "2025 — 49th Muraoka Furusato Festival", "2026 — K-LOVERS FES Vol.25 (TEMPO HARBOR THEATER)"]}}],
+    detail: [{"h": {"ja": "プロフィール", "ko": "프로필", "en": "Profile"}, "li": {"ja": ["出身地：高知県四万十市", "特技：LOCKダンス・運転・球技", "趣味：スポーツ観戦・モータースポーツ観戦・ゲーム"], "ko": ["출신지: 고치현 시만토시", "특기: 락킹(LOCK) 댄스·운전·구기 종목", "취미: 스포츠 관람·모터스포츠 관람·게임"], "en": ["From: Shimanto, Kochi, Japan", "Skills: locking dance, driving, ball sports", "Hobbies: watching sports and motorsport, gaming"]}}, {"h": {"ja": "出演", "ko": "출연", "en": "Appearances"}, "li": {"ja": ["2025年 K-LOVERS FES Vol.22（なんばHatch）", "2025年 K-LOVERS FES Vol.23（なんばHatch）", "2025年 第49回 村岡ふる里祭り", "2026年 K-LOVERS FES Vol.25（TEMPO HARBOR THEATER）"], "ko": ["2025년 K-LOVERS FES Vol.22 (난바 Hatch)", "2025년 K-LOVERS FES Vol.23 (난바 Hatch)", "2025년 제49회 무라오카 후루사토 마쓰리", "2026년 K-LOVERS FES Vol.25 (TEMPO HARBOR THEATER)"], "en": ["2025 — K-LOVERS FES Vol.22 (Namba Hatch)", "2025 — K-LOVERS FES Vol.23 (Namba Hatch)", "2025 — 49th Muraoka Furusato Festival", "2026 — K-LOVERS FES Vol.25 (TEMPO HARBOR THEATER)"]}}],
     gallery: ["assets/img/artists/bell-g1.webp", "assets/img/artists/bell-g2.webp", "assets/img/artists/bell-g3.webp", "assets/img/artists/bell-g4.webp"],
     galleryLead: true,
     id: "bell",
     name: "Bell",
     kana: { ja: "ベル", ko: "벨", en: "" },
-    role: { ja: "練習生", ko: "연습생", en: "Trainee" },
+    role: { ja: "", ko: "", en: "" },
     instagram: "https://www.instagram.com/bell_official00/",
     photo: "assets/img/artists/bell-main.webp",
     shots: [],
