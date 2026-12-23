@@ -816,6 +816,31 @@ function archiveYears() {
    Cancelled shows are simply never entered in PAST/EVENTS. */
 const ARCHIVE_LIST = ARCHIVE.slice();
 
+/* archive shows with their own /events/<slug>/ page (greeting video, press):
+   PAST items carry `detail: "events/<slug>/"` and `videos: <count>`. The card
+   gets a small link badge, and the poster viewer shows the same link under
+   the caption (the poster itself stays zoomable). */
+const ARCH_DETAIL_TXT = {
+  ja: { label: "動画・詳細", open: "動画・詳細ページを見る" },
+  ko: { label: "영상·상세", open: "영상·상세 페이지 보기" },
+  en: { label: "Video & details", open: "Open video & details page" }
+};
+const ARCH_DETAIL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+function archiveDetailBadge(p) {
+  const d = p && p.detail;
+  if (!d) return "";
+  const txt = ARCH_DETAIL_TXT[lang] || ARCH_DETAIL_TXT.ja;
+  const n = p.videos > 1 ? " (" + p.videos + ")" : "";
+  return `<a class="arch-detail-link" href="${esc(d)}" data-ga="archive_detail_click">${ARCH_DETAIL_SVG}<span>${esc(txt.label + n)}</span></a>`;
+}
+function archiveDetailHref(card) {
+  const dl = card && card.querySelector(".arch-detail-link");
+  if (!dl) return "";
+  const h = dl.getAttribute("href") || "";
+  if (!h || lang === "ja") return h;
+  return h + (h.indexOf("?") === -1 ? "?" : "&") + "lang=" + lang;
+}
+
 /* a poster box takes the poster's own shape: portrait posters stay 3:4, a wide
    (landscape) poster gets its ratio instead of two blurred grey bands above and
    below it. The blurred backdrop is painted once the file has loaded, so the
@@ -903,6 +928,7 @@ function renderArchive() {
         : `<div class="arch-poster" data-poster="${vurl(p.poster)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</div>`)
       : `<div class="arch-poster"><span class="arch-typo-inner"><span class="arch-typo-mark" aria-hidden="true"></span><span class="arch-typo-name">${esc(p.artist)}</span><span class="arch-typo-year">${esc(p.year)}</span></span></div>`;
     const archTitle = pg ? `<a class="arch-title-link" href="${esc(pg)}">${esc(p.title)}</a>` : esc(p.title);
+    const detailBadge = archiveDetailBadge(p);
     return `
       <article class="arch-card${p.poster ? "" : " is-typo"}" id="p-${esc(p.key)}">
         ${poster}
@@ -910,6 +936,7 @@ function renderArchive() {
           <h4 class="arch-artist">${esc(p.artist)}</h4>
           <p class="arch-title">${archTitle}</p>
           <p class="arch-meta"><span>${esc(p.date)}</span><span class="arch-venue">${esc(p.venue)}</span></p>
+          ${detailBadge}
         </div>
       </article>`;
   }).join("");
@@ -958,7 +985,7 @@ function bindPosterZoom() {
   box.innerHTML = '<span class="galbox-count"></span>' +
     `<button type="button" class="galbox-btn galbox-close">${arrow("M6 6l12 12M18 6L6 18")}</button>` +
     `<button type="button" class="galbox-btn galbox-prev">${arrow("M15 5l-7 7 7 7")}</button>` +
-    '<figure class="galbox-fig"><img class="galbox-img" alt=""><figcaption class="galbox-cap"><b></b><i></i></figcaption></figure>' +
+    '<figure class="galbox-fig"><img class="galbox-img" alt=""><figcaption class="galbox-cap"><b></b><i></i><a class="galbox-link" href="#" hidden></a></figcaption></figure>' +
     `<button type="button" class="galbox-btn galbox-next">${arrow("M9 5l7 7-7 7")}</button>`;
   document.body.appendChild(box);
 
@@ -984,6 +1011,18 @@ function bindPosterZoom() {
     im.src = poster.getAttribute("data-poster");
     q(".galbox-cap b").textContent = [text(card, ".arch-artist"), text(card, ".arch-title")].filter(Boolean).join(" — ");
     q(".galbox-cap i").textContent = Array.from(card.querySelectorAll(".arch-meta span")).map((s) => s.textContent).join(" · ");
+    /* shows that have their own /events/<slug>/ page (greeting video + press) get
+       the same link inside the viewer */
+    const gl = q(".galbox-link");
+    const dh = archiveDetailHref(card);
+    if (dh) {
+      gl.setAttribute("href", dh);
+      gl.textContent = (ARCH_DETAIL_TXT[lang] || ARCH_DETAIL_TXT.ja).open + " →";
+      gl.hidden = false;
+    } else {
+      gl.hidden = true;
+      gl.removeAttribute("href");
+    }
     q(".galbox-count").textContent = (at + 1) + " / " + list.length;
     q(".galbox-prev").hidden = q(".galbox-next").hidden = list.length < 2;
   };
