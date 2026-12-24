@@ -46,7 +46,7 @@ if(q==="kr")q="ko";
 if(q!=="ko"&&q!=="en"&&q!=="ja"){try{if(localStorage.getItem("pluswin.lang.chosen")==="1")q=localStorage.getItem("pluswin.lang")||""}catch(e){}}
 var b=q==="ko"?"kr":"jp";
 ["400","700"].forEach(function(w){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="../../assets/fonts/"+b+"-"+w+".woff2";document.head.appendChild(l);});})();</script>
-<link rel="stylesheet" href="../../styles.css?v=20261224g">
+<link rel="stylesheet" href="../../styles.css?v=20261224h">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MusicEvent", "@id": "https://www.pluswin.net/events/hanse/#event", "name": "2027 HANSE IN JAPAN THE LIVE", "startDate": "2027-01-08", "endDate": "2027-02-27", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "PLUSWIN HALL OSAKA", "address": "〒542-0084 大阪市中央区宗右衛門町2-3 美松ビル B1", "sameAs": "https://www.google.com/maps/search/?api=1&query=PLUSWIN+HALL+OSAKA+%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%AE%97%E5%8F%B3%E8%A1%9B%E9%96%80%E7%94%BA2-3"}, "image": "https://www.pluswin.net/assets/img/event-hanse.jpg", "description": "VICTON出身・HANSEの大阪定期ライブ。12月・1月・2月、毎月開催。", "performer": {"@type": "MusicGroup", "name": "HANSE"}, "organizer": {"@type": "Organization", "@id": "https://www.pluswin.net/#org"}, "offers": {"@type": "Offer", "url": "https://livepocket.jp/t/hanse-", "price": "6000", "priceCurrency": "JPY", "availability": "https://schema.org/InStock", "validFrom": "2026-12-14T18:00:00+09:00"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PLUSWIN", "item": "https://www.pluswin.net/"}, {"@type": "ListItem", "position": 2, "name": "公演情報", "item": "https://www.pluswin.net/#events"}, {"@type": "ListItem", "position": 3, "name": "2027 HANSE IN JAPAN THE LIVE", "item": "https://www.pluswin.net/events/hanse/"}]}]}</script>
 </head>
 <body data-page="event" data-event="hanse" data-title-ja="2027 HANSE IN JAPAN THE LIVE | PLUSWIN" data-title-ko="2027 HANSE IN JAPAN THE LIVE | PLUSWIN" data-title-en="2027 HANSE IN JAPAN THE LIVE | PLUSWIN" data-desc-ja="VICTON出身・HANSEの大阪定期ライブ。12月・1月・2月、毎月開催。 2026年12月：12.07 (月)・12.08 (火)・12.09 (水) 各19:00 開演【発売中】 / 2027年1月：01.08 (金) 19:00・01.09 (土) 18:00・01.11 (月・祝) 18:00・01.14 (木) 19:00・01.15 (金) 19:00【発売中】 / 2027年2月：02.23 (火・祝) 18:00・02.25 (木) 19:00・02.26 (金) 19:00・02.27 (土) 18:00【発売中】 ｜ 自由席 ¥6,000" data-desc-ko="VICTON 출신 HANSE의 오사카 정기 라이브. 12월·1월·2월 매달 개최. 2026년 12월: 12.07 (월)·12.08 (화)·12.09 (수) 각 19:00 시작 【판매 중】 / 2027년 1월: 01.08 (금) 19:00·01.09 (토) 18:00·01.11 (월·공휴일) 18:00·01.14 (목) 19:00·01.15 (금) 19:00 【판매 중】 / 2027년 2월: 02.23 (화·공휴일) 18:00·02.25 (목) 19:00·02.26 (금) 19:00·02.27 (토) 18:00 【판매 중】 ｜ 자유석 ¥6,000" data-desc-en="HANSE (ex-VICTON) monthly live in Osaka — December, January and February. Dec 2026: 7 (Mon), 8 (Tue), 9 (Wed) — shows 19:00 [on sale] / Jan 2027: 8 (Fri) 19:00, 9 (Sat) 18:00, 11 (Mon, holiday) 18:00, 14 (Thu) 19:00, 15 (Fri) 19:00 [on sale] / Feb 2027: 23 (Tue, holiday) 18:00, 25 (Thu) 19:00, 26 (Fri) 19:00, 27 (Sat) 18:00 [on sale] ｜ Unreserved ¥6,000">
@@ -229,6 +229,69 @@ var b=q==="ko"?"kr":"jp";
       <div id="evpPressList" class="reveal"></div>
     </div>
   </section>
+  <section class="section section-tight section-alt evp-sec evp-past" id="pastShows">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-idx">5</span>
+        <div class="sec-title-wrap">
+          <p class="eyebrow">ARCHIVE</p>
+          <h2 class="sec-title"><span class="l-ja" lang="ja">過去の公演</span><span class="l-ko" lang="ko">지난 공연</span><span class="l-en" lang="en">PAST SHOWS</span></h2>
+        </div>
+        <p class="sec-desc"><span class="l-ja" lang="ja">同じアーティストの過去の公演です。ポスターを押すと、その公演のページまたはアーカイブのカードが開きます。</span><span class="l-ko" lang="ko">같은 아티스트의 지난 공연입니다. 포스터를 누르면 해당 공연 페이지 또는 아카이브 카드로 이동합니다.</span><span class="l-en" lang="en">Earlier shows by the same artist. Press a poster to open the show page or its card in the archive.</span></p>
+      </div>
+      <div class="evp-past-grid reveal">
+        <a class="evp-past-card" href="../../archive.html#p-hanse-2026" aria-label="HANSE — JAPAN LIVE 2026 - Shine Forever (2026.11.24 - 11.26)">
+          <span class="evp-past-poster" style="--poster:url('../../assets/img/past/hanse-2026.webp')">
+            <picture>
+              <source type="image/webp" srcset="../../assets/img/past/hanse-2026.webp">
+              <img src="../../assets/img/past/hanse-2026.jpg" alt="HANSE — JAPAN LIVE 2026 - Shine Forever" width="548" height="800" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="evp-past-info">
+            <b>JAPAN LIVE 2026 - Shine Forever</b>
+            <span class="evp-past-meta"><span>2026.11.24 - 11.26</span><span>PLUSWIN HALL OSAKA</span></span>
+          </span>
+        </a>
+        <a class="evp-past-card" href="../../archive.html#p-hanse-winter" aria-label="HANSE — JAPAN LIVE 2025 WINTER (2025.12.16 - 12.26)">
+          <span class="evp-past-poster" style="--poster:url('../../assets/img/past/hanse-winter.webp')">
+            <picture>
+              <source type="image/webp" srcset="../../assets/img/past/hanse-winter.webp">
+              <img src="../../assets/img/past/hanse-winter.jpg" alt="HANSE — JAPAN LIVE 2025 WINTER" width="600" height="600" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="evp-past-info">
+            <b>JAPAN LIVE 2025 WINTER</b>
+            <span class="evp-past-meta"><span>2025.12.16 - 12.26</span><span>PLUSWIN HALL OSAKA / VILLEBOA</span></span>
+          </span>
+        </a>
+        <a class="evp-past-card" href="../../archive.html#p-hanse-2025-june" aria-label="HANSE — 2025 HANSE LIVE in JAPAN (2025.06.28 - 06.29)">
+          <span class="evp-past-poster" style="--poster:url('../../assets/img/past/hanse-2025-june.webp')">
+            <picture>
+              <source type="image/webp" srcset="../../assets/img/past/hanse-2025-june.webp">
+              <img src="../../assets/img/past/hanse-2025-june.jpg" alt="HANSE — 2025 HANSE LIVE in JAPAN" width="640" height="800" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="evp-past-info">
+            <b>2025 HANSE LIVE in JAPAN</b>
+            <span class="evp-past-meta"><span>2025.06.28 - 06.29</span><span>PLUSWIN HALL OSAKA</span></span>
+          </span>
+        </a>
+        <a class="evp-past-card" href="../../archive.html#p-hanse-2025-may" aria-label="HANSE — 2025 DOHANSE FAN EVENT in JAPAN (2025.05.24 - 05.25)">
+          <span class="evp-past-poster" style="--poster:url('../../assets/img/past/hanse-2025-may.webp')">
+            <picture>
+              <source type="image/webp" srcset="../../assets/img/past/hanse-2025-may.webp">
+              <img src="../../assets/img/past/hanse-2025-may.jpg" alt="HANSE — 2025 DOHANSE FAN EVENT in JAPAN" width="800" height="800" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="evp-past-info">
+            <b>2025 DOHANSE FAN EVENT in JAPAN</b>
+            <span class="evp-past-meta"><span>2025.05.24 - 05.25</span><span>PLUSWIN HALL OSAKA</span></span>
+          </span>
+        </a>
+      </div>
+      <p class="evp-past-more reveal"><a class="link-arrow" href="../../archive.html"><span class="l-ja" lang="ja">過去公演アーカイブをすべて見る</span><span class="l-ko" lang="ko">과거 공연 아카이브 전체 보기</span><span class="l-en" lang="en">View the full past-show archive</span></a></p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -290,7 +353,7 @@ var b=q==="ko"?"kr":"jp";
 
 <script src="../../assets/js/analytics.js?v=20261201a"></script>
 <script src="../../assets/js/theme.js?v=20261216b"></script>
-<script src="../../assets/js/data.js?v=20261224d"></script>
+<script src="../../assets/js/data.js?v=20261224e"></script>
 <script src="../../assets/js/i18n-extra.js?v=20261224c"></script>
 <script src="../../assets/js/event-page.js?v=20261224a"></script>
 

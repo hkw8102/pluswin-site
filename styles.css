@@ -2713,3 +2713,27 @@ html[data-theme="dark"] .kl-video-card:hover{box-shadow:0 12px 26px rgba(0,0,0,.
    — hall / rental links under the show notes
    ============================================================ */
 .evp-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px}
+
+/* ============================================================
+   2026-12-24: past-show posters on active event detail pages
+   (events/ehjm, ken, jinho, hanse) — 過去の公演 / 지난 공연 / PAST SHOWS
+   Poster links go to the past show's /events/<slug>/ page, or to the
+   archive card (#p-<key>) when that show has no page of its own.
+   ============================================================ */
+.evp-past-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,200px));gap:20px 16px;max-width:960px}
+.evp-past-card{display:flex;flex-direction:column;min-width:0;color:inherit;text-decoration:none;border-radius:3px}
+.evp-past-poster{position:relative;display:block;aspect-ratio:3/4;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#0a0a0c;transition:border-color .25s,transform .3s var(--ease),box-shadow .3s var(--ease)}
+.evp-past-poster::before{content:"";position:absolute;inset:-16%;background-image:var(--poster);background-size:cover;background-position:center;filter:blur(20px) brightness(.55) saturate(1.05);opacity:.9}
+.evp-past-poster picture{position:relative;z-index:1;display:block;width:100%;height:100%}
+.evp-past-poster img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .5s var(--ease)}
+.evp-past-card:hover .evp-past-poster{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.evp-past-card:hover .evp-past-poster img{transform:scale(1.03)}
+.evp-past-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.evp-past-info{display:flex;flex-direction:column;gap:5px;padding-top:10px}
+.evp-past-info b{font-size:13.5px;font-weight:800;line-height:1.4;letter-spacing:.01em;color:var(--txt);overflow-wrap:anywhere}
+.evp-past-meta{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;line-height:1.5;color:var(--dim-2)}
+.evp-past-more{margin-top:20px}
+@media (max-width:600px){
+  .evp-past-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px 12px}
+  .evp-past-info b{font-size:12.5px}
+}
