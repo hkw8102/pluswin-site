@@ -920,11 +920,20 @@ function renderArchive() {
   }
   grid.innerHTML = all.map((p, i) => {
     /* DMJK shows have a detail page: the poster (and the title) is a link to it,
-       and the poster viewer skips these cards (class is-link) */
+       and the poster viewer skips these cards (class is-link).
+       2026-12-24: the 27 past shows with `detail` (/events/<slug>/ — greeting
+       videos + press) work the same way: pressing the poster opens that page
+       straight away; the ▶ badge below stays as the visible sign of the link.
+       Only the 59 cards without a page open the poster viewer. */
     const pg = p.page || "";
+    const detail = p.detail || "";
+    const posterHref = pg || detail;
+    const detailTxt = ARCH_DETAIL_TXT[lang] || ARCH_DETAIL_TXT.ja;
+    const isDetail = !!detail && !pg;
+    const posterLabel = isDetail ? p.artist + " — " + p.title + " · " + detailTxt.open : p.artist + " — " + p.title;
     const poster = p.poster
-      ? (pg
-        ? `<a class="arch-poster is-link" href="${esc(pg)}" data-poster="${vurl(p.poster)}" aria-label="${esc(p.artist + " — " + p.title)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</a>`
+      ? (posterHref
+        ? `<a class="arch-poster is-link" href="${esc(posterHref)}" data-poster="${vurl(p.poster)}"${isDetail ? ` data-ga="archive_detail_click" title="${esc(detailTxt.open)}"` : ""} aria-label="${esc(posterLabel)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</a>`
         : `<div class="arch-poster" data-poster="${vurl(p.poster)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</div>`)
       : `<div class="arch-poster"><span class="arch-typo-inner"><span class="arch-typo-mark" aria-hidden="true"></span><span class="arch-typo-name">${esc(p.artist)}</span><span class="arch-typo-year">${esc(p.year)}</span></span></div>`;
     const archTitle = pg ? `<a class="arch-title-link" href="${esc(pg)}">${esc(p.title)}</a>` : esc(p.title);
@@ -945,6 +954,9 @@ function renderArchive() {
   grid.querySelectorAll(".arch-poster[data-poster] img").forEach(setPosterBackdrop);
   counts.forEach((c) => { if (c) c.textContent = String(all.length); });
   markZoomPosters();
+  /* the year filter re-renders the grid, so the links are re-localized here:
+     pressing a year button keeps ?lang=ko / ?lang=en on the poster and badge */
+  localizeLinks();
 }
 
 /* ---------- poster viewer (archive + K-LOVERS FES) ----------

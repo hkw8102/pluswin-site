@@ -1232,3 +1232,20 @@ Object.assign(T.en, {
   "privacy.revRow2Date": "December 23, 2026",
   "privacy.revRow2Text": "Aligned the description of how the enquiry forms are delivered with the actual mechanism (Google Apps Script) and added the press contact."
 });
+
+/* 2026-12-24: K-LOVERS FES page — shortcuts to the 2025 / 2018 video pages */
+Object.assign(T.ja, {
+  "klovers.videoHead": "動画アーカイブ",
+  "klovers.video2025Desc": "アーティストからのコメント動画 15本",
+  "klovers.video2018Desc": "アーティストからのコメント動画 3本"
+});
+Object.assign(T.ko, {
+  "klovers.videoHead": "영상 아카이브",
+  "klovers.video2025Desc": "아티스트 코멘트 영상 15개",
+  "klovers.video2018Desc": "아티스트 코멘트 영상 3개"
+});
+Object.assign(T.en, {
+  "klovers.videoHead": "Video archive",
+  "klovers.video2025Desc": "15 artist greeting videos",
+  "klovers.video2018Desc": "3 artist greeting videos"
+});

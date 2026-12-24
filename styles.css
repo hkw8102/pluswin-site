@@ -2631,3 +2631,30 @@ html[data-theme="dark"] .arch-detail-link:hover{color:var(--accent);border-color
   .evp-video-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px 12px}
   .evp-vcap b{font-size:12.5px}
 }
+
+/* ============================================================
+   2026-12-24: K-LOVERS FES page — shortcuts to the editions
+   that have their own video + press page (2025 / 2018)
+   ============================================================ */
+.kl-video-archive{margin:0 0 28px;padding:16px 18px 18px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.kl-video-lab{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:11.5px;font-weight:800;letter-spacing:.18em;color:var(--accent-ink)}
+.kl-video-lab::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.kl-video-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kl-video-card{display:flex;align-items:center;gap:13px;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:3px;background:var(--card-2);transition:border-color .2s,transform .25s var(--ease),box-shadow .25s var(--ease)}
+.kl-video-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.12)}
+html[data-theme="dark"] .kl-video-card:hover{box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.kl-video-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kl-video-play{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:var(--accent);color:#fff}
+.kl-video-play svg{width:18px;height:18px;fill:currentColor}
+.kl-video-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.kl-video-text b{font-size:14px;font-weight:800;line-height:1.35;letter-spacing:0;color:var(--txt);overflow-wrap:anywhere}
+.kl-video-text i{font-style:normal;font-size:12px;color:var(--dim);line-height:1.5}
+.kl-video-go{flex:none;display:grid;place-items:center;color:var(--dim-2);transition:color .2s,transform .2s}
+.kl-video-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kl-video-card:hover .kl-video-go{color:var(--accent-ink);transform:translateX(2px)}
+@media (max-width:640px){
+  .kl-video-archive{padding:14px 14px 15px}
+  .kl-video-row{grid-template-columns:1fr}
+  .kl-video-card{padding:12px 13px;gap:11px}
+  .kl-video-play{width:34px;height:34px}
+}

@@ -45,7 +45,7 @@ if(q==="kr")q="ko";
 if(q!=="ko"&&q!=="en"&&q!=="ja"){try{if(localStorage.getItem("pluswin.lang.chosen")==="1")q=localStorage.getItem("pluswin.lang")||""}catch(e){}}
 var b=q==="ko"?"kr":"jp";
 ["400","700"].forEach(function(w){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="assets/fonts/"+b+"-"+w+".woff2";document.head.appendChild(l);});})();</script>
-<link rel="stylesheet" href="styles.css?v=20261224c">
+<link rel="stylesheet" href="styles.css?v=20261224d">
 </head>
 <body data-page="klovers">
 <div class="grain" aria-hidden="true"></div>
@@ -109,6 +109,24 @@ var b=q==="ko"?"kr":"jp";
       <div class="archive-toolbar">
         <p class="archive-count"><b id="kloversCount">21</b><span data-i18n="klovers.count">回の開催</span></p>
       </div>
+
+      <!-- 2026-12-24: editions that have their own video + press page -->
+      <div class="kl-video-archive" aria-labelledby="klVideoHead">
+        <p class="kl-video-lab" id="klVideoHead"><span data-i18n="klovers.videoHead">動画アーカイブ</span></p>
+        <div class="kl-video-row">
+          <a class="kl-video-card" href="events/klovers-2025/" data-ga="archive_detail_click">
+            <span class="kl-video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="kl-video-text"><b>K-LOVERS FES Vol.22 / 23 2025</b><i data-i18n="klovers.video2025Desc">アーティストからのコメント動画 15本</i></span>
+            <span class="kl-video-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="kl-video-card" href="events/klovers-2018-vol1/" data-ga="archive_detail_click">
+            <span class="kl-video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="kl-video-text"><b>K-LOVERS FES 2018</b><i data-i18n="klovers.video2018Desc">アーティストからのコメント動画 3本</i></span>
+            <span class="kl-video-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+
       <div class="arch-grid" id="kloversGrid"><!-- rendered by site.js --></div>
     </div>
   </section>
@@ -175,7 +193,7 @@ var b=q==="ko"?"kr":"jp";
 <script src="assets/js/analytics.js?v=20261201a"></script>
 <script src="assets/js/theme.js?v=20261216b"></script>
 <script src="assets/js/data.js?v=20261224b"></script>
-<script src="assets/js/i18n-extra.js?v=20261223a"></script>
-<script src="assets/js/site.js?v=20261224c"></script>
+<script src="assets/js/i18n-extra.js?v=20261224a"></script>
+<script src="assets/js/site.js?v=20261224d"></script>
 </body>
 </html>
