@@ -2707,3 +2707,9 @@ html[data-theme="dark"] .kl-video-card:hover{box-shadow:0 12px 26px rgba(0,0,0,.
   .drink-rev-cell{padding:10px 11px}
   .drink-rev-sign{font-size:12.5px}
 }
+
+/* ============================================================
+   2026-12-24 EHJM event detail page (PLUSWIN-produced, not DMJK)
+   — hall / rental links under the show notes
+   ============================================================ */
+.evp-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px}

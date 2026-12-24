@@ -1211,6 +1211,7 @@ const EVENTS = [
   },
   {
     id: "ehjm",
+    page: "events/ehjm/",   // event detail page (/events/ehjm/) — PLUSWIN-produced show (not DMJK)
     standDays: [{ d: "2027-02-13", v: "PLUSWIN HALL OSAKA", t: ["18:00"] }, { d: "2027-02-14", v: "PLUSWIN HALL OSAKA", t: ["17:00"] }],
     poster: "assets/img/event-ehjm.jpg",
     title: "2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜",
@@ -1234,20 +1235,20 @@ const EVENTS = [
       ko: "E.HYUK × JUNGMO, EHJM의 발렌타인 라이브. 기타·베이스·드럼·보컬 4인조 풀밴드로 펼치는 락 라이브, 오사카 이틀간.",
       en: "EHJM (E.HYUK × JUNGMO) bring a Valentine rock live to Osaka for two nights, with a four-piece full band: guitar, bass, drums and vocals."
     },
-    priceLabel: { ja: "自由席 ¥11,000（税込）", ko: "자유석 ¥11,000 (세금 포함)", en: "Unreserved ¥11,000 (tax incl.)" },
+    priceLabel: { ja: "自由席 ¥11,000（税込・1ドリンク別 ¥700）", ko: "자유석 ¥11,000 (세금 포함·1드링크 별도 ¥700)", en: "Unreserved ¥11,000 (tax incl., 1 drink ¥700 extra)" },
     priceFrom: "¥11,000",
     venues: [HALL_OSAKA],
     dates: [
       { ja: "2027.02.13 (土) 18:00・02.14 (日) 17:00 — PLUSWIN HALL OSAKA", ko: "2027.02.13 (토) 18:00·02.14 (일) 17:00 — PLUSWIN HALL OSAKA", en: "13 Feb 2027 (Sat) 18:00, 14 Feb (Sun) 17:00 — PLUSWIN HALL OSAKA" }
     ],
     sessions: [
-      { name: { ja: "02.13 (土)", ko: "02.13 (토)", en: "13 Feb (Sat)" }, open: "17:30", start: "18:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "税込・1ドリンク別", ko: "세금 포함·1드링크 별도", en: "Tax incl., 1 drink extra" } },
-      { name: { ja: "02.14 (日)", ko: "02.14 (일)", en: "14 Feb (Sun)" }, open: "16:30", start: "17:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "税込・1ドリンク別", ko: "세금 포함·1드링크 별도", en: "Tax incl., 1 drink extra" } }
+      { name: { ja: "02.13 (土)", ko: "02.13 (토)", en: "13 Feb (Sat)" }, open: "17:30", start: "18:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "税込・1ドリンク別 ¥700", ko: "세금 포함·1드링크 별도 ¥700", en: "Tax incl., 1 drink ¥700 extra" } },
+      { name: { ja: "02.14 (日)", ko: "02.14 (일)", en: "14 Feb (Sun)" }, open: "16:30", start: "17:00", price: "¥11,000", seat: { ja: "整理番号付き自由席", ko: "정리번호 있는 자유석", en: "Free seating, numbered" }, note: { ja: "税込・1ドリンク別 ¥700", ko: "세금 포함·1드링크 별도 ¥700", en: "Tax incl., 1 drink ¥700 extra" } }
     ],
     notes: [
       { ja: "チケット発売：2026.12.21 (月) 18:00〜（LivePocket・先着）。チケットページから公演日をお選びください。", ko: "티켓 발매: 2026.12.21 (월) 18:00~ (LivePocket·선착순). 티켓 페이지에서 공연일을 선택해 주세요.", en: "Tickets on sale from 21 Dec 2026 (Mon) 18:00 (LivePocket, first come). Choose your date on the ticket page." },
       { ja: "ギター・ベース・ドラム・ボーカルの4人編成フルバンドでお届けします。", ko: "기타·베이스·드럼·보컬 4인조 풀밴드 편성으로 공연합니다.", en: "Performed with a four-piece full band: guitar, bass, drums and vocals." },
-      { ja: "入場時、別途1ドリンク代が必要です。", ko: "입장 시 별도 1드링크비가 필요합니다.", en: "A separate 1-drink fee is required at entry." }
+      { ja: "入場時、別途1ドリンク代 ¥700（現金のみ）が必要です。", ko: "입장 시 별도 1드링크비 ¥700(현금만 가능)이 필요합니다.", en: "A separate ¥700 1-drink fee is required at entry (cash only)." }
     ],
     onSaleNote: { ja: "発売中（LivePocket・先着）", ko: "판매 중 (LivePocket·선착순)", en: "On sale now (LivePocket, first come)" },
     ticketNote: { ja: "12/21 (月) 18:00 販売開始（LivePocket・先着）", ko: "12/21 (월) 18:00 판매 시작 (LivePocket·선착순)", en: "On sale 21 Dec (Mon) 18:00 (LivePocket, first come)" }
