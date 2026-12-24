@@ -45,7 +45,7 @@ if(q==="kr")q="ko";
 if(q!=="ko"&&q!=="en"&&q!=="ja"){try{if(localStorage.getItem("pluswin.lang.chosen")==="1")q=localStorage.getItem("pluswin.lang")||""}catch(e){}}
 var b=q==="ko"?"kr":"jp";
 ["400","700"].forEach(function(w){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="assets/fonts/"+b+"-"+w+".woff2";document.head.appendChild(l);});})();</script>
-<link rel="stylesheet" href="styles.css?v=20261224e">
+<link rel="stylesheet" href="styles.css?v=20261224f">
 </head>
 <body data-page="stand">
 <div class="grain" aria-hidden="true"></div>
@@ -145,13 +145,14 @@ var b=q==="ko"?"kr":"jp";
           <p class="eyebrow">APPLICATION</p>
           <h2 data-i18n="stand.formTitle">祝花・差し入れ 申請</h2>
           <p data-i18n="stand.formSub">注意事項をご確認のうえ、必要事項をご記入ください。</p>
+          <p class="form-antispam" data-i18n="stand.antispam">※ 営業・セールス・勧誘目的での送信はご遠慮ください。本フォームはスタンド花・楽屋花のご申請専用です。</p>
         </div>
 
         <noscript><p class="form-note">JavaScriptが無効な環境では、送信後に受付結果の画面（JSON）が表示されます。その場合は <a href="mailto:contact@pluswin.jp">contact@pluswin.jp</a> へ直接メールでお申し込みください。</p></noscript>
         <form id="standForm" method="POST" action="https://script.google.com/macros/s/AKfycbyMo3iymX4kmf8_NSc44t8HKnFEEO60MFJCpA0qTf2I9lH2WmE3HGLT-1kgi8t5mFFa/exec" target="_blank" rel="noopener" accept-charset="UTF-8">
           <input type="hidden" name="_form" value="stand">
           <input type="hidden" name="_subject" value="[PLUSWIN] 祝花・差し入れ申請">
-          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="text" id="standWebsite" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true">
           <div class="form-grid">
             <div class="field field-wide">
               <label data-i18n="stand.fType">お申し込みの種別</label>
@@ -215,6 +216,12 @@ var b=q==="ko"?"kr":"jp";
             <label class="check">
               <input type="checkbox" name="プライバシーポリシー同意 / Privacy consent" value="同意" required>
               <span class="consent-t"><span data-i18n="privacy.agreePre"></span><a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacy.policyName">プライバシーポリシー</a><span data-i18n="privacy.agreePost">に同意する（必須）</span></span>
+            </label>
+          </div>
+          <div class="field field-consent field-consent-confirm">
+            <label class="check">
+              <input type="checkbox" id="standNonSales" name="非営業目的の確認 / Non-sales confirmation" value="確認済み" required data-nonsales>
+              <span class="consent-t" data-i18n="stand.confirmNonSales">営業・セールス目的ではないこと（スタンド花・楽屋花のご申請）を確認しました</span>
             </label>
           </div>
           <div class="form-foot">
@@ -292,8 +299,8 @@ var b=q==="ko"?"kr":"jp";
 <script src="assets/js/analytics.js?v=20261201a"></script>
 <script src="assets/js/theme.js?v=20261216b"></script>
 <script src="assets/js/data.js?v=20261224c"></script>
-<script src="assets/js/i18n-extra.js?v=20261224b"></script>
-<script src="assets/js/site.js?v=20261224d"></script>
+<script src="assets/js/i18n-extra.js?v=20261224c"></script>
+<script src="assets/js/site.js?v=20261224e"></script>
 <script src="assets/js/fields.js?v=20261216a"></script>
 </body>
 </html>

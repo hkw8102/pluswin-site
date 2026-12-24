@@ -2052,6 +2052,13 @@ html[data-theme="dark"] .to-top-btn{box-shadow:0 8px 22px rgba(0,0,0,.6)}
 .field-consent a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
 .field-consent a:hover{color:var(--accent)}
 
+/* anti-spam notice + "not a sales enquiry" confirmation (rental, quote, stand) */
+.form-antispam{margin:12px 0 0;padding:10px 12px;border-left:2px solid var(--accent);background:var(--accent-soft);font-size:13px;line-height:1.65;color:var(--dim)}
+:where(html:not([data-theme="dark"])) .form-antispam{color:#33333b}
+.field-consent-confirm{margin-top:10px;padding-top:0;border-top:0}
+.est-antispam{margin:0;padding:9px 11px;border-left:2px solid var(--accent);background:var(--accent-soft);font-size:12.5px;line-height:1.6;color:var(--dim)}
+:where(html:not([data-theme="dark"])) .est-antispam{color:#33333b}
+
 /* Korean: break lines between words, not inside a word (e.g. "서포/트") */
 html[lang="ko"] body{font-family:var(--sans-ko);word-break:keep-all;overflow-wrap:break-word}
 

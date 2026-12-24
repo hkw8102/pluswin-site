@@ -27,7 +27,7 @@
       back: "料金表へ戻る", eyebrow: "ESTIMATE SHEET", title: "見積書・利用申込書",
       lead: "PLUSWIN HALL OSAKA のご利用料金を選ぶだけで、税別の見積りと「ご利用申込書」（A4・1枚）をその場で作成できます。金額はすべて税別の目安で、最終金額は日程・内容を確認のうえご案内します。",
       backBtn: "レンタル料金表を見る", availBtn: "レンタル相談へ",
-      mailSend: "見積内容をメールで送る", consentLink: "プライバシーポリシー", consentTail: "に同意する（必須）", mailHint: "ご担当者名とメールアドレス（下の「お申込者」欄）を入力して送ると、見積内容がプラスウインに届き、同じ内容の控えがお客様のメールにも届きます。", mailNeed: "「お申込者」欄のご担当者名とメールアドレスを入力してください。", mailConsent: "プライバシーポリシーへの同意にチェックしてください。", mailSent: "送信しました。新しいタブが開かない場合は、ポップアップの許可をご確認ください。担当者より2〜3営業日以内にご連絡します。", mailSending: "送信中…", mailFail: "送信できませんでした。お手数ですが hallrental@pluswin.jp までメールでお送りください。", savePdf: "見積書・申込書をPDF保存 (A4)", print: "印刷", reset: "リセット",
+      mailSend: "見積内容をメールで送る", consentLink: "プライバシーポリシー", consentTail: "に同意する（必須）", mailHint: "ご担当者名とメールアドレス（下の「お申込者」欄）を入力して送ると、見積内容がプラスウインに届き、同じ内容の控えがお客様のメールにも届きます。", mailNeed: "「お申込者」欄のご担当者名とメールアドレスを入力してください。", mailConsent: "プライバシーポリシーへの同意にチェックしてください。", mailSent: "送信しました。新しいタブが開かない場合は、ポップアップの許可をご確認ください。担当者より2〜3営業日以内にご連絡します。", mailSending: "送信中…", mailFail: "送信できませんでした。お手数ですが hallrental@pluswin.jp までメールでお送りください。", antispamNotice: "※ 営業・セールス・勧誘・取材目的での送信はご遠慮ください。本フォームはホールレンタル・見学のご相談専用です。", confirmNonSales: "営業・セールス目的ではないこと（レンタル・見学のご相談）を確認しました", needNonSales: "「営業・セールス目的ではないこと」の確認にチェックしてください。", savePdf: "見積書・申込書をPDF保存 (A4)", print: "印刷", reset: "リセット",
       toolsHint: "「PDF保存」を押すと、A4・1ページのPDFがそのまま保存されます。印刷するときは「印刷」を押してください。",
       pdfBusy: "PDFを作成しています…",
       pdfDone: "PDFを作成しました。保存されないときは、下の「PDFを開く」から開いて「共有 → ファイルに保存」で保存できます。",
@@ -73,7 +73,7 @@
       back: "요금표로 돌아가기", eyebrow: "ESTIMATE SHEET", title: "견적서·이용신청서",
       lead: "PLUSWIN HALL OSAKA의 이용 요금을 고르기만 하면 세금 별도 견적과 「이용신청서」(A4 1장)를 바로 만들 수 있습니다. 금액은 모두 세금 별도의 참고 금액이며, 최종 금액은 일정과 내용을 확인한 뒤 안내해 드립니다.",
       backBtn: "대관 요금표 보기", availBtn: "대관 문의로",
-      mailSend: "견적 내용을 메일로 보내기", consentLink: "개인정보 처리방침", consentTail: "에 동의합니다 (필수)", mailHint: "아래 「신청자」 칸에 담당자 이름과 메일 주소를 입력하고 보내면, 견적 내용이 플러스윈에 전달되고 같은 내용의 사본이 고객님 메일로도 발송됩니다.", mailNeed: "「신청자」 칸의 담당자 이름과 메일 주소를 입력해 주세요.", mailConsent: "개인정보 처리방침 동의에 체크해 주세요.", mailSent: "전송했습니다. 새 탭이 열리지 않으면 팝업 허용을 확인해 주세요. 담당자가 2~3영업일 이내에 연락드립니다.", mailSending: "보내는 중…", mailFail: "보내지 못했습니다. 번거로우시더라도 hallrental@pluswin.jp 로 메일을 보내 주세요.", savePdf: "PDF 파일 저장 (A4)", print: "인쇄", reset: "초기화",
+      mailSend: "견적 내용을 메일로 보내기", consentLink: "개인정보 처리방침", consentTail: "에 동의합니다 (필수)", mailHint: "아래 「신청자」 칸에 담당자 이름과 메일 주소를 입력하고 보내면, 견적 내용이 플러스윈에 전달되고 같은 내용의 사본이 고객님 메일로도 발송됩니다.", mailNeed: "「신청자」 칸의 담당자 이름과 메일 주소를 입력해 주세요.", mailConsent: "개인정보 처리방침 동의에 체크해 주세요.", mailSent: "전송했습니다. 새 탭이 열리지 않으면 팝업 허용을 확인해 주세요. 담당자가 2~3영업일 이내에 연락드립니다.", mailSending: "보내는 중…", mailFail: "보내지 못했습니다. 번거로우시더라도 hallrental@pluswin.jp 로 메일을 보내 주세요.", antispamNotice: "※ 영업·세일즈·권유·취재 목적의 발송은 삼가 주세요. 이 폼은 공연장 대관·답사 문의 전용입니다.", confirmNonSales: "영업·세일즈 목적이 아닌 대관·답사 문의임을 확인했습니다", needNonSales: "‘영업·세일즈 목적이 아님’ 확인에 체크해 주세요.", savePdf: "PDF 파일 저장 (A4)", print: "인쇄", reset: "초기화",
       toolsHint: "「PDF 파일 저장」을 누르면 A4 1장 PDF가 바로 저장됩니다. 인쇄할 때는 「인쇄」를 누르세요.",
       pdfBusy: "PDF 만드는 중…",
       pdfDone: "PDF를 만들었습니다. 저장이 안 되면 아래 「PDF 열기」를 눌러 「공유 → 파일에 저장」으로 저장하세요.",
@@ -119,7 +119,7 @@
       back: "Back to rate card", eyebrow: "ESTIMATE SHEET", title: "Quote & Application",
       lead: "Pick the PLUSWIN HALL OSAKA rates you need and this page builds a tax-excluded quote and the official one-page A4 application sheet. All prices are tax-excluded estimates; we confirm the final amount once we have checked your date and plans.",
       backBtn: "See the rate card", availBtn: "Rental enquiry",
-      mailSend: "Email this quote", consentLink: "Privacy Policy", consentTail: " — I agree (required)", mailHint: "Enter the contact name and email in the Applicant section below, then send: the quote reaches PLUSWIN and a copy goes to your email.", mailNeed: "Please enter the contact name and email in the Applicant section.", mailConsent: "Please tick the box to agree to the Privacy Policy.", mailSent: "Sent. If no new tab opened, please allow pop-ups. We will reply within 2–3 business days.", mailSending: "Sending…", mailFail: "We could not send it. Please email hallrental@pluswin.jp instead.", savePdf: "Save as PDF (A4)", print: "Print", reset: "Reset",
+      mailSend: "Email this quote", consentLink: "Privacy Policy", consentTail: " — I agree (required)", mailHint: "Enter the contact name and email in the Applicant section below, then send: the quote reaches PLUSWIN and a copy goes to your email.", mailNeed: "Please enter the contact name and email in the Applicant section.", mailConsent: "Please tick the box to agree to the Privacy Policy.", mailSent: "Sent. If no new tab opened, please allow pop-ups. We will reply within 2–3 business days.", mailSending: "Sending…", mailFail: "We could not send it. Please email hallrental@pluswin.jp instead.", antispamNotice: "Please refrain from sales, solicitation, or unsolicited press inquiries. This form is strictly for hall rental & site visit enquiries.", confirmNonSales: "I confirm this is a rental/site visit enquiry and not a sales solicitation.", needNonSales: "Please tick the confirmation that this is not a sales or solicitation enquiry.", savePdf: "Save as PDF (A4)", print: "Print", reset: "Reset",
       toolsHint: "“Save as PDF” writes the one-page A4 PDF straight away. Use “Print” for the print dialog.",
       pdfBusy: "Making the PDF…",
       pdfDone: "The PDF is ready. If it did not download, open it with “Open PDF” below and use Share → Save to Files.",
@@ -710,6 +710,14 @@
   function sendQuoteMail() {
     var L = Q[currentLang()];
     render();
+    var base = location.pathname.replace(/[^\/]*$/, "");
+    var lang = document.documentElement.getAttribute("data-lang") || new URLSearchParams(location.search).get("lang") || "ja";
+    /* hidden trap: a bot that filled the off-screen field is shown the normal
+       success page, but nothing is sent to the endpoint */
+    if (val("f-website")) {
+      location.href = base + "assets/sent.html?from=estimate&lang=" + lang;
+      return;
+    }
     var email = val("f-email"), person = val("f-person");
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!person || !emailOk) {
@@ -719,8 +727,13 @@
       return;
     }
     if (!checked("f-consent")) { mailNote(L.mailConsent, false); return; }
+    if (!checked("f-nonsales")) {
+      mailNote(L.needNonSales, false);
+      var ns = $("f-nonsales");
+      if (ns) { ns.focus(); ns.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      return;
+    }
     var summary = quoteSummary();
-    var base = location.pathname.replace(/[^\/]*$/, "");
     if (window.PLUSWIN_FORM_ENDPOINT && window.PLUSWIN_POST) {
       var btn = $("btnMail");
       if (btn) btn.disabled = true;
@@ -732,9 +745,9 @@
         "お名前 / Name": person,
         email: email,
         "見積内容 / Quote": summary,
+        "非営業目的の確認 / Non-sales confirmation": "確認済み",
         "プライバシーポリシー同意 / Privacy consent": "同意"
       }).then(function () {
-        var lang = document.documentElement.getAttribute("data-lang") || new URLSearchParams(location.search).get("lang");
         location.href = base + "assets/sent.html?from=estimate" + (lang ? "&lang=" + lang : "");
       }).catch(function () {
         if (btn) btn.disabled = false;
@@ -790,7 +803,7 @@
         if (pdfNote) pdfNote.hidden = true;
         ["f-date", "f-rehearsal", "f-open2", "f-start2", "f-end2", "f-title", "f-artist", "f-cap",
          "f-adv", "f-door", "f-o1n", "f-o1a", "f-o2n", "f-o2a", "f-o3n", "f-o3a",
-         "f-company", "f-person", "f-addr", "f-tel", "f-mobile", "f-email"].forEach(function (id) {
+         "f-company", "f-person", "f-addr", "f-tel", "f-mobile", "f-email", "f-website"].forEach(function (id) {
           if ($(id)) $(id).value = "";
         });
         if ($("f-in")) $("f-in").value = "10:00";
@@ -801,7 +814,7 @@
         if ($("f-qty")) $("f-qty").value = "1";
         if ($("f-micq")) $("f-micq").value = "1";
         if ($("f-extq")) $("f-extq").value = "1";
-        ["f-mic", "f-ext", "f-drum", "f-trash", "f-led", "f-piano"].forEach(function (id) {
+        ["f-mic", "f-ext", "f-drum", "f-trash", "f-led", "f-piano", "f-nonsales"].forEach(function (id) {
           if ($(id)) $(id).checked = false;
         });
         if ($("f-rate")) $("f-rate").value = "auto";

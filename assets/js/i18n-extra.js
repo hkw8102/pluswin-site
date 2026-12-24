@@ -1294,3 +1294,30 @@ Object.assign(T.en, {
   "drinkCard.closing": "PLUSWIN HALL OSAKA and PLUSWIN HALL VILLEBOA will continue to do our utmost to provide an even better experience for our guests. We sincerely appreciate your understanding and cooperation, and look forward to your continued patronage.",
   "drinkCard.sign2": "PLUSWIN HALL VILLEBOA"
 });
+
+/* 2026-12-24: anti-spam notice + required "not a sales enquiry" confirmation
+   for every form that sends mail (hall rental, quote/estimate, stand flowers) */
+Object.assign(T.ja, {
+  "form.antispamRental": "※ 営業・セールス・勧誘・取材目的での送信はご遠慮ください。本フォームはホールレンタル・見学のご相談専用です。",
+  "form.confirmNonSales": "営業・セールス目的ではないこと（レンタル・見学のご相談）を確認しました",
+  "form.needNonSales": "「営業・セールス目的ではないこと」の確認にチェックしてください。",
+  "stand.antispam": "※ 営業・セールス・勧誘目的での送信はご遠慮ください。本フォームはスタンド花・楽屋花のご申請専用です。",
+  "stand.confirmNonSales": "営業・セールス目的ではないこと（スタンド花・楽屋花のご申請）を確認しました",
+  "stand.needNonSales": "「営業・セールス目的ではないこと」の確認にチェックしてください。"
+});
+Object.assign(T.ko, {
+  "form.antispamRental": "※ 영업·세일즈·권유·취재 목적의 발송은 삼가 주세요. 이 폼은 공연장 대관·답사 문의 전용입니다.",
+  "form.confirmNonSales": "영업·세일즈 목적이 아닌 대관·답사 문의임을 확인했습니다",
+  "form.needNonSales": "‘영업·세일즈 목적이 아님’ 확인에 체크해 주세요.",
+  "stand.antispam": "※ 영업·세일즈·권유 목적의 발송은 삼가 주세요. 이 폼은 축하화·대기실 꽃 신청 전용입니다.",
+  "stand.confirmNonSales": "영업·세일즈 목적이 아닌 축하화·대기실 꽃 신청임을 확인했습니다",
+  "stand.needNonSales": "‘영업·세일즈 목적이 아님’ 확인에 체크해 주세요."
+});
+Object.assign(T.en, {
+  "form.antispamRental": "Please refrain from sales, solicitation, or unsolicited press inquiries. This form is strictly for hall rental & site visit enquiries.",
+  "form.confirmNonSales": "I confirm this is a rental/site visit enquiry and not a sales solicitation.",
+  "form.needNonSales": "Please tick the confirmation that this is not a sales or solicitation enquiry.",
+  "stand.antispam": "Please refrain from sales or solicitation inquiries. This form is strictly for stand-flower & dressing-room flower applications.",
+  "stand.confirmNonSales": "I confirm this is a flower application and not a sales solicitation.",
+  "stand.needNonSales": "Please tick the confirmation that this is not a sales or solicitation enquiry."
+});

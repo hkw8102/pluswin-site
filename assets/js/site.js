@@ -1613,6 +1613,21 @@ function bindMailForm(form, opts) {
   const btn = form.querySelector('button[type="submit"]');
   const label = btn ? btn.querySelector("span") : null;
 
+  /* anti-spam: the off-screen trap field (_honey) must stay empty, and the
+     visitor must tick the "not a sales enquiry" box before anything is sent */
+  const honey = form.querySelector('input[name="_honey"]');
+  const nonSales = form.querySelector("input[data-nonsales]");
+  const needNonSalesKey = opts.needNonSalesKey || "form.needNonSales";
+  const syncNonSales = () => {
+    if (!nonSales) return;
+    nonSales.setCustomValidity(nonSales.checked ? "" : t(needNonSalesKey));
+  };
+  if (nonSales) {
+    syncNonSales();
+    nonSales.addEventListener("change", syncNonSales);
+    document.addEventListener("pw:lang", syncNonSales);
+  }
+
   const subjectNow = () => {
     const fd = new FormData(form);
     const key = opts.subjectField;
@@ -1622,6 +1637,17 @@ function bindMailForm(form, opts) {
 
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
+    /* a bot that filled the hidden trap gets the normal success page and the
+       endpoint is never called */
+    if (honey && String(honey.value || "").trim()) {
+      window.location.href = sentPageUrl(document.body.getAttribute("data-page") || "hall");
+      return;
+    }
+    if (nonSales && !nonSales.checked) {
+      showFormMsg(msg, "err", t(needNonSalesKey), null, mail);
+      nonSales.focus();
+      return;
+    }
     const subject = subjectNow();
     const data = { _form: opts.formKey, _subject: subject };
     new FormData(form).forEach((v, k) => {
@@ -1665,6 +1691,7 @@ function bindStandForm() {
     msgId: "standMsg",
     formKey: "stand",
     submitKey: "stand.submit",
+    needNonSalesKey: "stand.needNonSales",
     mail: MAIL_CONTACT,
     subjectField: "公演名・出演者名 / Show",
     subject: (perf) => `[PLUSWIN] 祝花・差し入れ申請 — ${perf || "(no title)"}`
