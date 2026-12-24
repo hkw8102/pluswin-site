@@ -273,7 +273,7 @@ Object.assign(T.en, {
    ============================================================ */
 
 Object.assign(T.ja, {
-  "drink.notice": "入場時、別途1ドリンク代 ¥600（現金のみ）が必要です ・ 会場内コインロッカーなし",
+  "drink.notice": "入場時 1ドリンク ¥600（現金のみ） → 2027年1月1日以降の公演より ¥700 に改定 ・ 会場内コインロッカーなし",
   "drink.more": "くわしく",
 
   "faq.eyebrow": "FAQ",
@@ -411,7 +411,7 @@ Object.assign(T.ja, {
 });
 
 Object.assign(T.ko, {
-  "drink.notice": "입장 시 별도 1드링크비 ¥600(현금만 가능)이 필요합니다 · 공연장 내 코인로커 없음",
+  "drink.notice": "입장 시 1드링크 ¥600(현금만 가능) → 2027년 1월 1일 이후 공연부터 ¥700으로 개정 · 공연장 내 코인로커 없음",
   "drink.more": "자세히",
 
   "faq.eyebrow": "FAQ",
@@ -549,7 +549,7 @@ Object.assign(T.ko, {
 });
 
 Object.assign(T.en, {
-  "drink.notice": "A separate ¥600 one-drink fee (cash only) is required at entry · No coin lockers inside",
+  "drink.notice": "One drink at entry ¥600 (cash only) → ¥700 for shows on or after January 1, 2027 · No coin lockers inside",
   "drink.more": "Details",
 
   "faq.eyebrow": "FAQ",
@@ -1248,4 +1248,49 @@ Object.assign(T.en, {
   "klovers.videoHead": "Video archive",
   "klovers.video2025Desc": "15 artist greeting videos",
   "klovers.video2018Desc": "3 artist greeting videos"
+});
+
+/* 2026-12-24: drink charge revision notice (¥600 → ¥700 from shows on or after 2027-01-01)
+   — full notice card at the top of hall.html#faq, one-line summary in the index drink band */
+Object.assign(T.ja, {
+  "drinkCard.title": "ドリンク料金改定のお知らせ",
+  "drinkCard.venues": "PLUSWIN HALL OSAKA・PLUSWIN HALL ビレボア",
+  "drinkCard.lead": "平素より、PLUSWIN HALL OSAKA・PLUSWIN HALL ビレボアをご利用いただき、誠にありがとうございます。",
+  "drinkCard.reason": "昨今の物価高騰により、仕入れ価格および輸送費が継続的に上昇しております。このような状況を踏まえ、ご入場時のドリンク料金を下記のとおり改定させていただくことになりましたので、お知らせいたします。",
+  "drinkCard.priceLabel": "入場時ドリンク料金",
+  "drinkCard.beforeLabel": "改定前",
+  "drinkCard.afterLabel": "改定後",
+  "drinkCard.taxIncl": "（税込）",
+  "drinkCard.cash": "現金のみの取扱いとなります。",
+  "drinkCard.effective": "本改定は、2027年1月1日（金）以降に開催される公演より適用いたします。",
+  "drinkCard.closing": "PLUSWIN HALL OSAKA・PLUSWIN HALL ビレボアでは、今後とも皆様にご満足いただけるサービスを提供できるよう努めてまいります。何卒ご理解とご協力を賜りますよう、また、今後とも変わらぬご愛顧を賜りますようお願い申し上げます。",
+  "drinkCard.sign2": "PLUSWIN HALL ビレボア"
+});
+Object.assign(T.ko, {
+  "drinkCard.title": "드링크 요금 개정 안내",
+  "drinkCard.venues": "PLUSWIN HALL OSAKA · PLUSWIN HALL VILLEBOA",
+  "drinkCard.lead": "평소 PLUSWIN HALL OSAKA와 PLUSWIN HALL VILLEBOA를 이용해 주셔서 진심으로 감사드립니다.",
+  "drinkCard.reason": "최근 물가 상승으로 매입 가격과 운송비가 계속 오르고 있는 점을 고려하여, 입장 시 드링크 요금을 아래와 같이 개정하게 되었음을 안내드립니다.",
+  "drinkCard.priceLabel": "입장 시 드링크 요금",
+  "drinkCard.beforeLabel": "개정 전",
+  "drinkCard.afterLabel": "개정 후",
+  "drinkCard.taxIncl": " (세금 포함)",
+  "drinkCard.cash": "현금으로만 결제할 수 있습니다.",
+  "drinkCard.effective": "이번 개정은 2027년 1월 1일(금) 이후 개최되는 공연부터 적용됩니다.",
+  "drinkCard.closing": "PLUSWIN HALL OSAKA와 PLUSWIN HALL VILLEBOA는 앞으로도 찾아 주시는 여러분께 더 나은 서비스를 제공할 수 있도록 최선을 다하겠습니다. 너그러운 이해와 협조, 그리고 변함없는 성원을 부탁드립니다.",
+  "drinkCard.sign2": "PLUSWIN HALL VILLEBOA"
+});
+Object.assign(T.en, {
+  "drinkCard.title": "Notice of Drink Charge Revision",
+  "drinkCard.venues": "PLUSWIN HALL OSAKA · PLUSWIN HALL VILLEBOA",
+  "drinkCard.lead": "Thank you for your continued support of PLUSWIN HALL OSAKA and PLUSWIN HALL VILLEBOA.",
+  "drinkCard.reason": "Due to recent price rises and the continued increase in purchasing and transport costs, we have decided to revise the drink charge collected at entry as follows.",
+  "drinkCard.priceLabel": "Drink charge at entry",
+  "drinkCard.beforeLabel": "Before revision",
+  "drinkCard.afterLabel": "After revision",
+  "drinkCard.taxIncl": " (tax included)",
+  "drinkCard.cash": "Cash only.",
+  "drinkCard.effective": "The revision applies to shows held on or after Friday, January 1, 2027.",
+  "drinkCard.closing": "PLUSWIN HALL OSAKA and PLUSWIN HALL VILLEBOA will continue to do our utmost to provide an even better experience for our guests. We sincerely appreciate your understanding and cooperation, and look forward to your continued patronage.",
+  "drinkCard.sign2": "PLUSWIN HALL VILLEBOA"
 });

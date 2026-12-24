@@ -195,7 +195,7 @@ const T = {
     "rental.rateTax": "表示金額はすべて税別です。オペレーター技術費は、1日2公演または1公演が3時間を超える場合 1.5倍になります。",
     "rental.term1": "使用時間には設営・リハーサル・本番・撤収の時間まで含みます。楽屋の使用可能時間もこれに準じます。",
     "rental.term2": "客席の椅子は設置済みの状態です。椅子の数を変更・撤去する場合は、退館時に原状復帰をお願いします。",
-    "rental.term3": "ご入場時にはドリンク代（600円・現金のみ）が別途必要です。",
+    "rental.term3": "ご入場時にはドリンク代が別途必要です（2026年12月31日までの公演は ¥600、2027年1月1日以降の公演は ¥700・いずれも税込・現金のみ）。",
     "rental.term4": "受付・設営などの人員は主催者様でご手配ください。ドリンクスタッフは弊社で担当します。",
     "rental.term5": "舞台背面LEDを演出に使う場合は、映像オペレーターを主催者様でご手配ください。",
     "rental.term6": "オペレーターはお任せの場合のみ承ります。稽古への参加や凝った演出への対応はできかねます。",
@@ -472,7 +472,7 @@ const T = {
     "rental.rateTax": "표시 금액은 모두 세금 별도입니다. 오퍼레이터 기술료는 하루 2회 공연 또는 1회 공연이 3시간을 넘을 때 1.5배가 됩니다.",
     "rental.term1": "사용 시간에는 설치·리허설·본 공연·철수 시간이 모두 포함됩니다. 대기실 사용 가능 시간도 이에 준합니다.",
     "rental.term2": "객석 의자는 설치된 상태로 제공됩니다. 의자 수를 바꾸거나 철거할 때는 퇴실 시 원상 복구해 주세요.",
-    "rental.term3": "입장 시 음료비(600엔·현금만 가능)가 별도로 필요합니다.",
+    "rental.term3": "입장 시 드링크비가 별도로 필요합니다(2026년 12월 31일까지의 공연은 ¥600, 2027년 1월 1일 이후 공연은 ¥700·모두 세금 포함·현금만 가능).",
     "rental.term4": "접수·설치 등 인력은 주최자 측에서 준비해 주세요. 음료 스태프는 당사가 담당합니다.",
     "rental.term5": "무대 뒤 LED를 연출에 사용할 때는 영상 오퍼레이터를 주최자 측에서 준비해 주세요.",
     "rental.term6": "오퍼레이터는 맡겨 주시는 경우에만 진행합니다. 연습 참여나 복잡한 연출 대응은 어렵습니다.",
@@ -749,7 +749,7 @@ const T = {
     "rental.rateTax": "All rates exclude consumption tax. The operator fee is ×1.5 for two shows in a day, or a show longer than three hours.",
     "rental.term1": "Hire time includes setup, rehearsal, the show itself and load-out. Dressing-room hours follow the same rule.",
     "rental.term2": "Seats are supplied set up. If you change or remove seats, please restore the room before leaving.",
-    "rental.term3": "A drink charge (¥600, cash only) applies to each guest on entry.",
+    "rental.term3": "A drink charge applies to each guest on entry (¥600 for shows up to December 31, 2026; ¥700 for shows from January 1, 2027 — tax included, cash only).",
     "rental.term4": "Please provide your own reception and setup staff; our team handles drink staff.",
     "rental.term5": "If you use the stage-rear LED for visuals, please bring your own video operator.",
     "rental.term6": "Our operators work on a leave-it-to-us basis only; they cannot join rehearsals or handle complex staging.",
@@ -1006,7 +1006,7 @@ const EVENTS = [
       { ja: "整理番号付き自由席・先着販売。お一人様4枚まで。", ko: "정리번호 있는 자유석·선착순 판매. 1인 4매까지.", en: "Free seating (numbered), first come. Up to 4 tickets per person." },
       { ja: "開場は開演の30分前です。", ko: "입장은 공연 시작 30분 전부터입니다.", en: "Doors open 30 minutes before the show." },
       { ja: "3歳未満は入場不可。", ko: "만 3세 미만 입장 불가.", en: "Children under 3 not admitted." },
-      { ja: "入場時、別途1ドリンク代 ¥600 が必要です。", ko: "입장 시 별도 1드링크비 ¥600이 필요합니다.", en: "Separate ¥600 1-drink fee required at entry" }
+      { ja: "入場時、別途1ドリンク代が必要です（2026年12月31日までの公演は ¥600、2027年1月1日以降の公演は ¥700・現金のみ）。", ko: "입장 시 별도 1드링크비가 필요합니다(2026년 12월 31일까지의 공연은 ¥600, 2027년 1월 1일 이후 공연은 ¥700·현금만 가능).", en: "A ¥600 1-drink fee applies to shows up to December 31, 2026; ¥700 for shows from January 1, 2027 (cash only)." }
     ],
     ticketNote: { ja: "12月公演 発売中／1・2月公演 12.14 (月) 18:00 発売（LivePocket）", ko: "12월 공연 판매 중 / 1·2월 공연 12.14 (월) 18:00 발매 (LivePocket)", en: "Dec on sale / Jan & Feb on sale 14 Dec (Mon) 18:00 (LivePocket)" },
     // at 12.14 18:00 JST the Jan/Feb lines switch to "on sale" by themselves

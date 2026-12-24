@@ -2658,3 +2658,45 @@ html[data-theme="dark"] .kl-video-card:hover{box-shadow:0 12px 26px rgba(0,0,0,.
   .kl-video-card{padding:12px 13px;gap:11px}
   .kl-video-play{width:34px;height:34px}
 }
+
+/* ============================================================
+   2026-12-24: drink charge revision notice — hall.html #drink-notice
+   (top of #faq; ¥600 → ¥700 for shows on or after 2027-01-01)
+   Uses theme tokens only, so light and dark both follow the skin.
+   ============================================================ */
+.drink-rev{
+  position:relative;margin:0 0 30px;padding:26px 28px 24px;
+  border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;
+  background:var(--card);color:var(--txt);
+}
+.drink-rev-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.drink-rev-badge{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;line-height:1.4;color:var(--accent-ink);padding:3px 8px;border:1px solid var(--line-2);border-radius:2px}
+.drink-rev-date{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--dim-2)}
+.drink-rev-title{flex:1 1 100%;margin:2px 0 0;font-size:clamp(19px,2.2vw,24px);font-weight:800;line-height:1.4;letter-spacing:.01em;color:var(--txt)}
+.drink-rev-venues{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
+.drink-rev-p{margin:0 0 10px;font-size:14.5px;line-height:1.9;color:var(--dim);overflow-wrap:anywhere}
+.drink-rev-price{margin:16px 0 14px;padding:16px 18px 14px;border:1px solid var(--line);border-radius:3px;background:var(--card-2)}
+.drink-rev-plabel{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--dim-2)}
+.drink-rev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.drink-rev-cell{min-width:0;padding:12px 14px;border:1px solid var(--line-2);border-radius:3px;background:var(--card)}
+.drink-rev-cell dt{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
+.drink-rev-cell dd{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 4px;margin:0}
+.drink-rev-cell dd b{font-family:var(--mono);font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--txt)}
+.drink-rev-cell dd span{font-size:12px;color:var(--dim)}
+.drink-rev-cell.is-old dd b{color:var(--dim)}
+.drink-rev-cell.is-old dd span{color:var(--dim-2)}
+.drink-rev-cell.is-new{border-color:var(--accent);background:var(--accent-soft)}
+.drink-rev-cell.is-new dt{color:var(--accent-ink)}
+.drink-rev-cash{margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--dim)}
+.drink-rev-effective{margin:0 0 10px;padding:10px 14px;border-left:2px solid var(--accent);background:var(--accent-soft);font-size:14.5px;font-weight:700;line-height:1.7;color:var(--txt);overflow-wrap:anywhere}
+.drink-rev-closing{margin-bottom:14px}
+.drink-rev-sign{margin:0;font-size:13.5px;font-weight:700;line-height:1.7;text-align:right;color:var(--txt)}
+@media (max-width:640px){
+  .drink-rev{padding:18px 16px;margin-bottom:24px}
+  .drink-rev-title{font-size:19px}
+  .drink-rev-p{font-size:14px;line-height:1.85}
+  .drink-rev-effective{font-size:13.5px;padding:9px 12px}
+  .drink-rev-price{padding:14px 12px 12px}
+  .drink-rev-cell{padding:10px 11px}
+  .drink-rev-sign{font-size:12.5px}
+}

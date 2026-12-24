@@ -10,9 +10,9 @@ const FAQ_ITEMS = [
   {
     q: { ja: "ドリンク代はかかりますか？", ko: "드링크비가 있나요?", en: "Is there a drink fee?" },
     a: {
-      ja: "入場時に、チケット代とは別に1ドリンク代 ¥600（現金のみ）が必要です。",
-      ko: "입장할 때 티켓 값과는 별도로 1드링크비 ¥600(현금만 가능)이 필요합니다.",
-      en: "A ¥600 one-drink fee (cash only) is required at entry, separate from the ticket price."
+      ja: "入場時に、チケット代とは別に1ドリンク代が必要です。2026年12月31日までの公演は ¥600、2027年1月1日以降の公演は ¥700（いずれも税込・現金のみ）です。",
+      ko: "입장할 때 티켓 값과는 별도로 1드링크비가 필요합니다. 2026년 12월 31일까지의 공연은 ¥600, 2027년 1월 1일 이후 공연은 ¥700(모두 세금 포함·현금만 가능)입니다.",
+      en: "A one-drink fee is required at entry, separate from the ticket price: ¥600 for shows up to December 31, 2026, and ¥700 for shows from January 1, 2027 (tax included, cash only)."
     }
   },
   {

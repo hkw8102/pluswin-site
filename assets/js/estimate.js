@@ -45,7 +45,8 @@
       g2k: "SHOW", g2: "公演内容",
       showTitle: "タイトル", titlePh: "公演タイトル", artist: "出演者", artistPh: "出演者名",
       cap: "集客予定（名）", adv: "入場料 前売（円）", door: "入場料 当日（円）", drink: "ドリンク代",
-      drinkSep: "別（入場時に600円）", drinkInc: "込（券売数×600円を精算時）",
+      drinkSep: "別（入場時に{fee}）", drinkInc: "込（券売数×{fee}を精算時）",
+      drinkHint: "ドリンク代は税込・現金のみです。2027年1月1日以降に開催される公演は ¥700 になります（2026年12月31日までの公演は ¥600）。",
       g3k: "RENTAL & OPTIONS", g3: "ご利用料金",
       plan: "時間", plan12: "12時間パック 10:00〜22:00", planAm: "10:00〜16:00（6時間）", planPm: "16:00〜22:00（6時間）",
       qty: "数量", planHint: "平日 12時間 ¥150,000 ／ 土日祝 12時間 ¥280,000",
@@ -90,7 +91,8 @@
       g2k: "SHOW", g2: "공연 내용",
       showTitle: "타이틀", titlePh: "공연 타이틀", artist: "출연자", artistPh: "출연자 이름",
       cap: "예상 관객(명)", adv: "입장료 예매(엔)", door: "입장료 당일(엔)", drink: "드링크비",
-      drinkSep: "별도 (입장 시 600엔)", drinkInc: "포함 (판매 수×600엔 정산 시)",
+      drinkSep: "별도 (입장 시 {fee})", drinkInc: "포함 (판매 수×{fee} 정산 시)",
+      drinkHint: "드링크비는 세금 포함·현금만 가능합니다. 2027년 1월 1일 이후 개최되는 공연은 ¥700입니다(2026년 12월 31일까지의 공연은 ¥600).",
       g3k: "RENTAL", g3: "이용 요금",
       plan: "시간", plan12: "12시간 패키지 10:00〜22:00", planAm: "10:00〜16:00 (6시간)", planPm: "16:00〜22:00 (6시간)",
       qty: "수량", planHint: "평일 12시간 ¥150,000 ／ 토·일·공휴일 12시간 ¥280,000",
@@ -135,7 +137,8 @@
       g2k: "SHOW", g2: "The show",
       showTitle: "Title", titlePh: "Show title", artist: "Artist", artistPh: "Artist name",
       cap: "Expected audience", adv: "Advance ticket (¥)", door: "Door ticket (¥)", drink: "Drink fee",
-      drinkSep: "Separate (¥600 at entry)", drinkInc: "Included (¥600 × tickets, settled after)",
+      drinkSep: "Separate ({fee} at entry)", drinkInc: "Included ({fee} × tickets, settled after)",
+      drinkHint: "Drink fees include tax and are cash only. Shows held on or after January 1, 2027 are ¥700 (¥600 for shows up to December 31, 2026).",
       g3k: "RENTAL", g3: "Rental & options",
       plan: "Hours", plan12: "12-hour pack 10:00–22:00", planAm: "10:00–16:00 (6 h)", planPm: "16:00–22:00 (6 h)",
       qty: "Quantity", planHint: "Weekday 12 h ¥150,000 ／ Weekend & holidays 12 h ¥280,000",
@@ -288,9 +291,20 @@
     var drink = val("f-drink") === "inc" ? "込" : "別";
     var drinkEl = $("s-drinkcell");
     if (drinkEl) {
+      /* drink fee: ¥600 up to 2026-12-31, ¥700 for shows on or after 2027-01-01 (tax included, cash only) */
+      var drinkDate = val("f-date");
+      var drinkFee = drinkDate && drinkDate >= "2027-01-01" ? 700 : 600;
+      var feeTxt = currentLang() === "en" ? "¥" + drinkFee : drinkFee + (currentLang() === "ko" ? "엔" : "円");
+      ["sep", "inc"].forEach(function (k) {
+        var op = document.querySelector('#f-drink option[value="' + k + '"]');
+        if (op) op.textContent = String(d[k === "sep" ? "drinkSep" : "drinkInc"] || "").replace("{fee}", feeTxt);
+      });
+      var drinkSub = drinkDate
+        ? "《込》の場合、券売数×" + drinkFee + "円を精算時に頂きます。<br>《別》の場合、入場時に入場者が" + drinkFee + "円徴収します。"
+        : "《込》の場合、券売数×600円（2027年1月1日以降の公演は×700円）を精算時に頂きます。<br>《別》の場合、入場時に600円（2027年1月1日以降の公演は700円）を徴収します。";
       drinkEl.innerHTML =
         '<span class="strong">《' + drink + '》</span>' +
-        '<span class="sub">《込》の場合、券売数×600円を精算時に頂きます。<br>《別》の場合、入場時に入場者が600円徴収します。</span>';
+        '<span class="sub">' + drinkSub + '</span>';
     }
 
     /* sheet: rental row */
