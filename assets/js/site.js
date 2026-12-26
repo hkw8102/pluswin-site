@@ -196,11 +196,25 @@ const ACTIVE_EVENTS = SCHEDULE.active;
    and the flower/gift support box, and only these appear in the flower form */
 const DMJK_EVENTS = ACTIVE_EVENTS.filter((e) => e.dmjk);
 
-/* past archive = the hand-kept list, plus every show whose last date has passed */
-const ARCHIVE = PAST.concat(
-  SCHEDULE.finished
-    .map(toArchiveItem)
-    .filter((p) => !PAST.some((q) => q.key === p.key || (q.sort === p.sort && q.title === p.title)))
+/* past archive = the hand-kept list, plus every show whose last date has passed.
+   One tour can be split in two: its earlier part already in PAST (e.g. DAEHAN
+   November, key "daehan-2026") and its later part still in EVENTS. An event with
+   `archiveMerge: "<PAST key>"` becomes ONE card once it has ended: it takes that
+   card's place and key (so old #p-<key> links still land on it) and shows
+   `archiveMergeDate` for the whole run. Until then the earlier card stays as it is. */
+const FINISHED_ITEMS = SCHEDULE.finished.map((e) => {
+  const it = toArchiveItem(e);
+  if (e.archiveMerge) {
+    it.key = e.archiveMerge;
+    it.mergedFrom = "auto-" + e.id;
+    if (e.archiveMergeDate) it.date = e.archiveMergeDate;
+  }
+  return it;
+});
+const MERGED_KEYS = FINISHED_ITEMS.filter((p) => p.mergedFrom).map((p) => p.key);
+const ARCHIVE = PAST.filter((q) => MERGED_KEYS.indexOf(q.key) === -1).concat(
+  FINISHED_ITEMS
+    .filter((p) => p.mergedFrom || !PAST.some((q) => q.key === p.key || (q.sort === p.sort && q.title === p.title)))
 );
 
 /* ---------- static translation pass ---------- */
@@ -259,11 +273,12 @@ function applyStatic() {
   renderArchiveFilters();
 }
 
-/* ---------- internal links carry the selected language ----------
-   The chosen language lives in the address (?lang=ko / ?lang=en; Japanese is
-   the clean default), so a reload, a bookmark or a shared link opens in that
-   language. Every page link carries the same ?lang= (and localStorage still
-   remembers the choice), and ?lang=ja / no parameter means Japanese. */
+/* ---------- internal links keep the selected language ----------
+   The chosen language is kept in localStorage, so links and the address bar
+   stay clean (no ?lang=) — the owner's choice (2026-12-16, again 2026-12-27).
+   Only when the browser cannot store anything (some private modes) do links
+   carry ?lang= so the next page opens in the same language. Old links and
+   hreflang addresses with ?lang= still open in that language (initialLang). */
 const LANG_STORE_OK = (() => {
   try { localStorage.setItem("pluswin.t", "1"); localStorage.removeItem("pluswin.t"); return true; }
   catch (e) { return false; }
@@ -273,10 +288,10 @@ function langHref(href) {
   if (!href || /^(mailto:|tel:|https?:|javascript:|#)/i.test(href)) return null;
   if (!/^[a-z0-9_-]+\.html([?#]|$)/i.test(href) && !/^events\/[a-z0-9_-]+\/([?#]|$)/i.test(href) && !/^\.?\/?(index\.html)?([?#]|$)/i.test(href)) return null;
   if (/[?&]lang=/.test(href)) {
-    if (lang === "ja") return href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1");
+    if (lang === "ja" || LANG_STORE_OK) return href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1");
     return href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang);
   }
-  if (lang === "ja") return null;
+  if (lang === "ja" || LANG_STORE_OK) return null;
   const hashAt = href.indexOf("#");
   const hash = hashAt === -1 ? "" : href.slice(hashAt);
   let path = hashAt === -1 ? href : href.slice(0, hashAt);
@@ -439,8 +454,21 @@ const PRESS_SOURCE_EN = {
   "まいにちKポ": "Mainichi K-Po",
   "PRESSNOW プレスリリース": "PRESSNOW Press Release"
 };
+/* and for the Korean page */
+const PRESS_SOURCE_KO = {
+  "ぷれりり プレスリリース": "푸레리리 보도자료",
+  "ツナググ プレスリリース": "쓰나구구 보도자료",
+  "財経新聞 プレスリリース": "재경신문 보도자료",
+  "財経新聞": "재경신문",
+  "アジアンハナ": "아시안하나",
+  "韓ペン（Kanpen）": "칸펜(Kanpen)",
+  "サードニュース": "서드뉴스",
+  "まいにちKポ": "마이니치 K포",
+  "PRESSNOW プレスリリース": "PRESSNOW 보도자료"
+};
 function pressSource(p) {
   if (lang === "en" && PRESS_SOURCE_EN[p.source]) return PRESS_SOURCE_EN[p.source];
+  if (lang === "ko" && PRESS_SOURCE_KO[p.source]) return PRESS_SOURCE_KO[p.source];
   return p.source;
 }
 
@@ -827,7 +855,7 @@ function archiveDetailHref(card) {
   const dl = card && card.querySelector(".arch-detail-link");
   if (!dl) return "";
   const h = dl.getAttribute("href") || "";
-  if (!h || lang === "ja") return h;
+  if (!h || lang === "ja" || LANG_STORE_OK) return h;
   return h + (h.indexOf("?") === -1 ? "?" : "&") + "lang=" + lang;
 }
 
@@ -920,13 +948,16 @@ function renderArchive() {
     const posterHref = pg || detail;
     const detailTxt = ARCH_DETAIL_TXT[lang] || ARCH_DETAIL_TXT.ja;
     const isDetail = !!detail && !pg;
-    const posterLabel = isDetail ? p.artist + " — " + p.title + " · " + detailTxt.open : p.artist + " — " + p.title;
+    /* `titleL: { ko, en }` gives a Korean/English title where the data's title
+       is descriptive Japanese (e.g. "東京公演"); official show names stay as they are */
+    const ttl = (p.titleL && p.titleL[lang]) || p.title;
+    const posterLabel = isDetail ? p.artist + " — " + ttl + " · " + detailTxt.open : p.artist + " — " + ttl;
     const poster = p.poster
       ? (posterHref
-        ? `<a class="arch-poster is-link" href="${esc(posterHref)}" data-poster="${vurl(p.poster)}"${isDetail ? ` data-ga="archive_detail_click" title="${esc(detailTxt.open)}"` : ""} aria-label="${esc(posterLabel)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</a>`
-        : `<div class="arch-poster" data-poster="${vurl(p.poster)}">${posterPic(p.poster, p.artist + " — " + p.title, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</div>`)
+        ? `<a class="arch-poster is-link" href="${esc(posterHref)}" data-poster="${vurl(p.poster)}"${isDetail ? ` data-ga="archive_detail_click" title="${esc(detailTxt.open)}"` : ""} aria-label="${esc(posterLabel)}">${posterPic(p.poster, p.artist + " — " + ttl, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</a>`
+        : `<div class="arch-poster" data-poster="${vurl(p.poster)}">${posterPic(p.poster, p.artist + " — " + ttl, `loading="${i < 8 ? "eager" : "lazy"}" decoding="async"`)}</div>`)
       : `<div class="arch-poster"><span class="arch-typo-inner"><span class="arch-typo-mark" aria-hidden="true"></span><span class="arch-typo-name">${esc(p.artist)}</span><span class="arch-typo-year">${esc(p.year)}</span></span></div>`;
-    const archTitle = pg ? `<a class="arch-title-link" href="${esc(pg)}">${esc(p.title)}</a>` : esc(p.title);
+    const archTitle = pg ? `<a class="arch-title-link" href="${esc(pg)}">${esc(ttl)}</a>` : esc(ttl);
     const detailBadge = archiveDetailBadge(p);
     return `
       <article class="arch-card${p.poster ? "" : " is-typo"}" id="p-${esc(p.key)}">
@@ -944,8 +975,7 @@ function renderArchive() {
   grid.querySelectorAll(".arch-poster[data-poster] img").forEach(setPosterBackdrop);
   counts.forEach((c) => { if (c) c.textContent = String(all.length); });
   markZoomPosters();
-  /* the year filter re-renders the grid, so the links are re-localized here:
-     pressing a year button keeps ?lang=ko / ?lang=en on the poster and badge */
+  /* the year filter re-renders the grid, so the links are re-localized here */
   localizeLinks();
 }
 
@@ -1300,8 +1330,10 @@ function standDaysOf(e) {
   const list = e.standDays ||
     (e.showDates ? e.showDates.map((d) => ({ d: d, v: "PLUSWIN HALL OSAKA" }))
       : e.startDate && e.startDate === e.endDate ? [{ d: e.startDate, v: (e.venues[0] || {}).name }] : []);
+  /* flowers and gifts are by advance application only: a show that is on
+     today (Japan time) can no longer be chosen, only days from tomorrow on */
   const today = tokyoToday();
-  return list.filter((x) => x.d >= today);
+  return list.filter((x) => x.d > today);
 }
 
 function standDayLabel(x) {
@@ -1457,7 +1489,9 @@ function renderStandPicker() {
   show.parentNode.querySelector("label").innerHTML = `<span>${txt.show}</span> <i>*</i>`;
   day.setAttribute("aria-label", txt.day);
   show.innerHTML = `<option value="">${txt.none}</option>` +
-    DMJK_EVENTS.map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join("") +
+    /* a show whose last day is today or earlier has no day left to apply for */
+    DMJK_EVENTS.filter((e) => !(e.standDays || e.showDates) || standDaysOf(e).length > 0)
+      .map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join("") +
     `<option value="other">${txt.other}</option>`;
   if (keepShow && Array.from(show.options).some((o) => o.value === keepShow)) show.value = keepShow;
   if (first && chosen()) show.dispatchEvent(new Event("change"));
@@ -1473,9 +1507,10 @@ function updateUrl() {
   if (window.location.protocol === "file:") return;
   try {
     const url = new URL(window.location.href);
-    /* the language stays in the address: ?lang=ko / ?lang=en, and Japanese
-       is the clean default without a parameter (an old ?lang=ja is dropped) */
-    if (lang && lang !== "ja") url.searchParams.set("lang", lang);
+    /* the chosen language is kept in localStorage, so the address stays
+       clean (no ?lang=). Only when the browser cannot store anything (some
+       private modes) does the address keep ?lang=ko / ?lang=en. */
+    if (lang && lang !== "ja" && !LANG_STORE_OK) url.searchParams.set("lang", lang);
     else url.searchParams.delete("lang");
     url.searchParams.delete("theme");
     const q = url.searchParams.toString();

@@ -95,6 +95,19 @@
      even when nobody has edited the HTML by hand yet (same rule as site.js):
      the status turns to 終了, the ticket buttons and sales note are hidden and
      the "this show has ended" note with the archive link takes their place */
+  /* the hero poster's alt text is written in Japanese ("— 公演ポスター");
+     give it the page language */
+  function localizePosterAlt() {
+    var img = $(".evp-poster img");
+    if (!img) return;
+    var base = img.getAttribute("data-alt-base");
+    if (!base) {
+      base = (img.getAttribute("alt") || "").replace(/\s*—\s*公演ポスター\s*$/, "");
+      img.setAttribute("data-alt-base", base);
+    }
+    var word = { ja: "公演ポスター", ko: "공연 포스터", en: "show poster" }[lang] || "公演ポスター";
+    img.setAttribute("alt", base + " — " + word);
+  }
   function guardEndedHero() {
     var e = currentEvent();
     if (!e || !isPastShow(e)) return;
@@ -125,7 +138,10 @@
     var rawQ = new URLSearchParams(window.location.search).get("lang");
     var alias = { kr: "ko", jp: "ja" };
     var q = rawQ ? (alias[rawQ.toLowerCase()] || rawQ.toLowerCase()) : "";
-    if (q && LANGS.indexOf(q) !== -1) return q;
+    if (q && LANGS.indexOf(q) !== -1) {
+      try { localStorage.setItem(LANG_KEY, q); localStorage.setItem(LANG_KEY + ".chosen", "1"); } catch (e) { /* private mode */ }
+      return q;
+    }
     if (!rawQ) {
       try {
         if (localStorage.getItem(LANG_KEY + ".chosen") === "1") {
@@ -136,11 +152,17 @@
     }
     return "ja";
   }
+  /* can this browser keep the chosen language? (not in some private modes) */
+  var STORE_OK = (function () {
+    try { localStorage.setItem("pluswin.t", "1"); localStorage.removeItem("pluswin.t"); return true; }
+    catch (e) { return false; }
+  })();
   function updateUrl() {
     if (window.location.protocol === "file:") return;
     try {
       var url = new URL(window.location.href);
-      if (lang && lang !== "ja") url.searchParams.set("lang", lang);
+      /* the language is kept in localStorage: keep the address clean */
+      if (lang && lang !== "ja" && !STORE_OK) url.searchParams.set("lang", lang);
       else url.searchParams.delete("lang");
       url.searchParams.delete("theme");
       var q = url.searchParams.toString();
@@ -153,10 +175,10 @@
       if (!href || /^(mailto:|tel:|https?:|javascript:|#)/i.test(href)) return;
       if (!/^\.\.\//.test(href)) return;
       if (/[?&]lang=/.test(href)) {
-        a.setAttribute("href", lang === "ja" ? href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1") : href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang));
+        a.setAttribute("href", (lang === "ja" || STORE_OK) ? href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1") : href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang));
         return;
       }
-      if (lang === "ja") return;
+      if (lang === "ja" || STORE_OK) return;
       var hashAt = href.indexOf("#");
       var hash = hashAt === -1 ? "" : href.slice(hashAt);
       var path = hashAt === -1 ? href : href.slice(0, hashAt);
@@ -235,7 +257,7 @@
           }).join("") + "</ul>" +
         "</div>" +
       "</div>" +
-      '<p class="evp-d-foot">' + (canShowTicket(e) && e.ticketNote ? esc(e.ticketNote[lang]) + " ・ " : "") + esc(e.priceLabel[lang]) + "</p>";
+      '<p class="evp-d-foot">' + (canShowTicket(e) && e.ticketNote ? esc(e.ticketNote[lang]) + (lang === "ja" ? " ・ " : " · ") : "") + esc(e.priceLabel[lang]) + "</p>";
   }
 
   /* ---------- DMJK common guidelines + flower/gift hint ---------- */
@@ -253,7 +275,7 @@
     var link = $("#evpStandLink");
     var e = currentEvent();
     if (!link || !e || !e.dmjk) return;
-    link.setAttribute("href", "../../stand.html?event=" + encodeURIComponent(e.id) + (lang !== "ja" ? "&lang=" + lang : ""));
+    link.setAttribute("href", "../../stand.html?event=" + encodeURIComponent(e.id) + (lang !== "ja" && !STORE_OK ? "&lang=" + lang : ""));
   }
 
   /* ---------- press list for this artist (from PRESS in data.js) ---------- */
@@ -268,8 +290,20 @@
     "まいにちKポ": "Mainichi K-Po",
     "PRESSNOW プレスリリース": "PRESSNOW Press Release"
   };
+  var PRESS_SOURCE_KO = {
+    "ぷれりり プレスリリース": "푸레리리 보도자료",
+    "ツナググ プレスリリース": "쓰나구구 보도자료",
+    "財経新聞 プレスリリース": "재경신문 보도자료",
+    "財経新聞": "재경신문",
+    "アジアンハナ": "아시안하나",
+    "韓ペン（Kanpen）": "칸펜(Kanpen)",
+    "サードニュース": "서드뉴스",
+    "まいにちKポ": "마이니치 K포",
+    "PRESSNOW プレスリリース": "PRESSNOW 보도자료"
+  };
   function pressSource(p) {
     if (lang === "en" && PRESS_SOURCE_EN[p.source]) return PRESS_SOURCE_EN[p.source];
+    if (lang === "ko" && PRESS_SOURCE_KO[p.source]) return PRESS_SOURCE_KO[p.source];
     return p.source;
   }
   function renderPress() {
@@ -304,6 +338,7 @@
     renderGuides();
     renderStandHint();
     renderPress();
+    localizePosterAlt();
   }
 
   function setLang(next) {
