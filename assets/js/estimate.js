@@ -300,7 +300,7 @@
         if (op) op.textContent = String(d[k === "sep" ? "drinkSep" : "drinkInc"] || "").replace("{fee}", feeTxt);
       });
       var drinkSub = drinkDate
-        ? "《込》の場合、券売数×" + drinkFee + "円を精算時に頂きます。<br>《別》の場合、入場時に入場者が" + drinkFee + "円徴収します。"
+        ? "《込》の場合、券売数×" + drinkFee + "円を精算時に頂きます。<br>《別》の場合、入場時に" + drinkFee + "円を徴収します。"
         : "《込》の場合、券売数×600円（2027年1月1日以降の公演は×700円）を精算時に頂きます。<br>《別》の場合、入場時に600円（2027年1月1日以降の公演は700円）を徴収します。";
       drinkEl.innerHTML =
         '<span class="strong">《' + drink + '》</span>' +
@@ -801,6 +801,8 @@
         if (!window.confirm(Q[currentLang()].resetConfirm)) return;
         var pdfNote = $("pdfNote");
         if (pdfNote) pdfNote.hidden = true;
+        var mailNoteEl = $("mailNote");
+        if (mailNoteEl) { mailNoteEl.hidden = true; mailNoteEl.textContent = ""; }
         ["f-date", "f-rehearsal", "f-open2", "f-start2", "f-end2", "f-title", "f-artist", "f-cap",
          "f-adv", "f-door", "f-o1n", "f-o1a", "f-o2n", "f-o2a", "f-o3n", "f-o3a",
          "f-company", "f-person", "f-addr", "f-tel", "f-mobile", "f-email", "f-website"].forEach(function (id) {
@@ -814,7 +816,7 @@
         if ($("f-qty")) $("f-qty").value = "1";
         if ($("f-micq")) $("f-micq").value = "1";
         if ($("f-extq")) $("f-extq").value = "1";
-        ["f-mic", "f-ext", "f-drum", "f-trash", "f-led", "f-piano", "f-nonsales"].forEach(function (id) {
+        ["f-mic", "f-ext", "f-drum", "f-trash", "f-led", "f-piano", "f-consent", "f-nonsales"].forEach(function (id) {
           if ($(id)) $(id).checked = false;
         });
         if ($("f-rate")) $("f-rate").value = "auto";

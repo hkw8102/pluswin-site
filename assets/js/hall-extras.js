@@ -152,6 +152,7 @@ function bindFaqMore() {
   btn.addEventListener("click", () => {
     faqOpenAll = !faqOpenAll;
     renderFaq();
+    if (typeof localizeLinks === "function") localizeLinks();
     if (!faqOpenAll) {
       const head = document.getElementById("faq");
       if (head) head.scrollIntoView({ behavior: "smooth", block: "start" });
