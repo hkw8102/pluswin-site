@@ -404,17 +404,8 @@ const PRESS_TAB_ALL = "all";
 let pressTab = PRESS_TAB_ALL;
 const PRESS_MIGRATE_DAYS = 7;
 
-/* YYYY-MM-DD in Asia/Tokyo (the site's own calendar day) */
-function tokyoToday(now) {
-  const d = now || new Date();
-  try {
-    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
-    const g = (t) => (parts.find((x) => x.type === t) || {}).value || "";
-    return g("year") + "-" + g("month") + "-" + g("day");
-  } catch (e) {
-    return new Date(d.getTime() + 9 * 3600000).toISOString().slice(0, 10);
-  }
-}
+/* the calendar day in Japan comes from tokyoToday() at the top of this file
+   (one definition only, so the ?today= preview works for the press lists too) */
 
 /* last day a home article still shows: showEnd + PRESS_MIGRATE_DAYS */
 function pressCutoff(showEnd) {
