@@ -90,6 +90,36 @@
     return list.filter(function (e) { return e.id === pageId; })[0] || null;
   }
 
+
+  /* a page whose show is over never keeps "on sale" or a buy button at the top,
+     even when nobody has edited the HTML by hand yet (same rule as site.js):
+     the status turns to 終了, the ticket buttons and sales note are hidden and
+     the "this show has ended" note with the archive link takes their place */
+  function guardEndedHero() {
+    var e = currentEvent();
+    if (!e || !isPastShow(e)) return;
+    var st = $(".evp-kicker .ev-status");
+    if (st && !st.classList.contains("is-ended")) {
+      st.classList.add("is-ended");
+      st.innerHTML = '<span class="l-ja" lang="ja">終了</span><span class="l-ko" lang="ko">종료</span><span class="l-en" lang="en">Ended</span>';
+    }
+    $$(".evp-cta a").forEach(function (a) {
+      var h = a.getAttribute("href") || "";
+      if (/eplus|livepocket|ticket|t\.pia|l-tike/i.test(h)) a.style.display = "none";
+    });
+    var note = $(".evp-ticketnote");
+    if (note) note.style.display = "none";
+    var info = $(".evp-hero-info");
+    if (info && !$(".evp-ended-note", info)) {
+      var box = document.createElement("div");
+      box.className = "evp-ended-note";
+      box.innerHTML = '<b><span class="l-ja" lang="ja">終了しました</span><span class="l-ko" lang="ko">종료되었습니다</span><span class="l-en" lang="en">This show has ended</span></b>' +
+        '<p><span class="l-ja" lang="ja">本公演は終了しました。ご来場ありがとうございました。</span><span class="l-ko" lang="ko">이 공연은 종료되었습니다. 와 주셔서 감사합니다.</span><span class="l-en" lang="en">This show has ended. Thank you for coming.</span></p>' +
+        '<p><a class="link-arrow" href="../../archive.html#p-auto-' + esc(e.id) + '"><span class="l-ja" lang="ja">過去公演アーカイブを見る</span><span class="l-ko" lang="ko">과거 공연 아카이브 보기</span><span class="l-en" lang="en">View the past-show archive</span></a></p>';
+      info.appendChild(box);
+    }
+  }
+
   /* ---------- language ---------- */
   function initialLang() {
     var rawQ = new URLSearchParams(window.location.search).get("lang");
@@ -323,6 +353,7 @@
     lang = initialLang();
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
     applySales();
+    guardEndedHero();
     renderPage();
     localizeLinks();
     bind();
