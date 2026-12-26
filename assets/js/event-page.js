@@ -151,7 +151,7 @@
     $$("a[href]").forEach(function (a) {
       var href = a.getAttribute("href");
       if (!href || /^(mailto:|tel:|https?:|javascript:|#)/i.test(href)) return;
-      if (!/^\.\.\/\.\.\//.test(href)) return;
+      if (!/^\.\.\//.test(href)) return;
       if (/[?&]lang=/.test(href)) {
         a.setAttribute("href", lang === "ja" ? href.replace(/([?&])lang=[a-z]{2}&?/, "$1").replace(/[?&](#|$)/, "$1") : href.replace(/([?&])lang=[a-z]{2}/, "$1lang=" + lang));
         return;

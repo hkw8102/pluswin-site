@@ -79,24 +79,26 @@ const pageKey = () => (document.body && document.body.dataset.page) || "home";
    next day (Japan time, no DST) it leaves the grid on its own and drops to the
    top of the past archive with the other archive entries. Nothing has to be
    edited by hand when a run finishes — only `endDate` on the event matters. */
-function tokyoToday() {
+function tokyoToday(now) {
   // ?today=YYYY-MM-DD previews the site as it will look on another day
   // (e.g. ?today=2026-12-21 shows KEN already moved to the archive).
   // Visitors without the parameter always get the real date in Japan.
-  try {
-    const q = new URLSearchParams(window.location.search).get("today");
-    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
-  } catch (err) { /* ignore */ }
-  const now = new Date();
+  if (!now) {
+    try {
+      const q = new URLSearchParams(window.location.search).get("today");
+      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    } catch (err) { /* ignore */ }
+  }
+  const d = now || new Date();
   try {
     const parts = new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit"
-    }).formatToParts(now);
+    }).formatToParts(d);
     const pick = (type) => (parts.find((p) => p.type === type) || {}).value;
-    const y = pick("year"), m = pick("month"), d = pick("day");
-    if (y && m && d) return `${y}-${m}-${d}`;
+    const y = pick("year"), m = pick("month"), day = pick("day");
+    if (y && m && day) return `${y}-${m}-${day}`;
   } catch (err) { /* fall through to the fixed offset */ }
-  const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  const jst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
   return jst.toISOString().slice(0, 10);
 }
 
@@ -403,9 +405,6 @@ function renderPillars() {
 const PRESS_TAB_ALL = "all";
 let pressTab = PRESS_TAB_ALL;
 const PRESS_MIGRATE_DAYS = 7;
-
-/* the calendar day in Japan comes from tokyoToday() at the top of this file
-   (one definition only, so the ?today= preview works for the press lists too) */
 
 /* last day a home article still shows: showEnd + PRESS_MIGRATE_DAYS */
 function pressCutoff(showEnd) {
@@ -784,7 +783,7 @@ function renderEventJsonLd() {
       image: e.poster ? origin + e.poster.replace(/^\.?\//, "") : "",
       description: (e.sub && e.sub.ja) || "",
       performer: { "@type": "MusicGroup", name: e.artist || e.title },
-      organizer: { "@type": "Organization", "@id": origin + "#org" }
+      organizer: { "@type": "Organization", "@id": origin + "#org", name: "プラスウイン株式会社（PLUSWIN）", url: origin }
     };
     if (ticket) ev.offers = { "@type": "Offer", url: ticket, price: priceOf(e), priceCurrency: "JPY", availability: "https://schema.org/InStock", validFrom: e.saleStart || validFromDefault };
     return ev;
@@ -1513,7 +1512,7 @@ function setLang(next) {
   renderPage();
   if (state.openId) {
     /* re-render the open detail in the new language, keeping the reader's place */
-    const sc = $("#drawerContent");
+    const sc = $("#drawerRoot .drawer-scroll");
     const y = sc ? sc.scrollTop : 0;
     if (state.openId.startsWith("artist:")) openArtist(state.openId.slice(7));
     else openDrawer(state.openId);
