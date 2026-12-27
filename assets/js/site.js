@@ -195,6 +195,9 @@ const ACTIVE_EVENTS = SCHEDULE.active;
 /* shows run by DMJK (디엠제이케이): only these carry the common guide accordion
    and the flower/gift support box, and only these appear in the flower form */
 const DMJK_EVENTS = ACTIVE_EVENTS.filter((e) => e.dmjk);
+/* shows that can be picked in the flower/gift form: DMJK shows, plus any show
+   whose page invites applications (`stand: true`, e.g. EHJM 2027) */
+const STAND_EVENTS = ACTIVE_EVENTS.filter((e) => e.dmjk || e.stand);
 
 /* past archive = the hand-kept list, plus every show whose last date has passed.
    One tour can be split in two: its earlier part already in PAST (e.g. DAEHAN
@@ -1357,7 +1360,7 @@ function renderStandPicker() {
     el.value = value;
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };
-  const chosen = () => DMJK_EVENTS.find((e) => e.id === show.value);
+  const chosen = () => STAND_EVENTS.find((e) => e.id === show.value);
   /* The venue list offers the real venues: those of the chosen show, or, for a
      show typed by hand, every venue on the schedule plus "another venue". What
      is sent stays as before ("hall", or "other" with the venue name), so the
@@ -1377,7 +1380,7 @@ function renderStandPicker() {
     const e = chosen();
     let names = e ? venuesOf([e]) : [];
     const listed = names.length > 0;
-    if (!listed) names = venuesOf(DMJK_EVENTS).sort((a, b) => (b === HALL) - (a === HALL));
+    if (!listed) names = venuesOf(STAND_EVENTS).sort((a, b) => (b === HALL) - (a === HALL));
     if (!listed && !names.includes(HALL)) names.unshift(HALL);
     venue.required = listed;
     venue.innerHTML = (listed && names.length > 1 ? `<option value="">${STAND_TXT[lang].venue}</option>` : "") +
@@ -1490,7 +1493,7 @@ function renderStandPicker() {
   day.setAttribute("aria-label", txt.day);
   show.innerHTML = `<option value="">${txt.none}</option>` +
     /* a show whose last day is today or earlier has no day left to apply for */
-    DMJK_EVENTS.filter((e) => !(e.standDays || e.showDates) || standDaysOf(e).length > 0)
+    STAND_EVENTS.filter((e) => !(e.standDays || e.showDates) || standDaysOf(e).length > 0)
       .map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join("") +
     `<option value="other">${txt.other}</option>`;
   if (keepShow && Array.from(show.options).some((o) => o.value === keepShow)) show.value = keepShow;

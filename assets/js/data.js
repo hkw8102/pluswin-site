@@ -1216,6 +1216,7 @@ const EVENTS = [
   {
     id: "ehjm",
     page: "events/ehjm/",   // event detail page (/events/ehjm/) — PLUSWIN-produced show (not DMJK)
+    stand: true,            // its page invites flower/gift applications, so it is listed in the stand form
     standDays: [{ d: "2027-02-13", v: "PLUSWIN HALL OSAKA", t: ["18:00"] }, { d: "2027-02-14", v: "PLUSWIN HALL OSAKA", t: ["17:00"] }],
     poster: "assets/img/event-ehjm.jpg",
     title: "2027 EHJM VALENTINE LIVE IN OSAKA 〜Sweet & Bitter〜",
