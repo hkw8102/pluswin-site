@@ -122,6 +122,7 @@
     });
     var note = $(".evp-ticketnote");
     if (note) note.style.display = "none";
+    $$(".stand-hint").forEach(function (el) { el.style.display = "none"; });
     var info = $(".evp-hero-info");
     if (info && !$(".evp-ended-note", info)) {
       var box = document.createElement("div");
