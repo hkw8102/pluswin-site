@@ -58,6 +58,10 @@
   }
   function tokyoToday() {
     try {
+      var q = new URLSearchParams(window.location.search).get("today");
+      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    } catch (e) { /* ignore */ }
+    try {
       var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
       if (/^\d{4}-\d{2}-\d{2}$/.test(f)) return f;
     } catch (e) { /* ignore */ }
@@ -275,7 +279,7 @@
   function renderStandHint() {
     var link = $("#evpStandLink");
     var e = currentEvent();
-    if (!link || !e || !e.dmjk) return;
+    if (!link || !e || !(e.dmjk || e.stand)) return;
     link.setAttribute("href", "../../stand.html?event=" + encodeURIComponent(e.id) + (lang !== "ja" && !STORE_OK ? "&lang=" + lang : ""));
   }
 
@@ -289,7 +293,8 @@
     "韓ペン（Kanpen）": "Kanpen",
     "サードニュース": "Third News",
     "まいにちKポ": "Mainichi K-Po",
-    "PRESSNOW プレスリリース": "PRESSNOW Press Release"
+    "PRESSNOW プレスリリース": "PRESSNOW Press Release",
+    "Wow!Korea（Infoseek）": "Wow!Korea (Infoseek)"
   };
   var PRESS_SOURCE_KO = {
     "ぷれりり プレスリリース": "푸레리리 보도자료",
@@ -300,7 +305,8 @@
     "韓ペン（Kanpen）": "칸펜(Kanpen)",
     "サードニュース": "서드뉴스",
     "まいにちKポ": "마이니치 K포",
-    "PRESSNOW プレスリリース": "PRESSNOW 보도자료"
+    "PRESSNOW プレスリリース": "PRESSNOW 보도자료",
+    "Wow!Korea（Infoseek）": "Wow!Korea (Infoseek)"
   };
   function pressSource(p) {
     if (lang === "en" && PRESS_SOURCE_EN[p.source]) return PRESS_SOURCE_EN[p.source];

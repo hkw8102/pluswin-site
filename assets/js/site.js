@@ -455,7 +455,8 @@ const PRESS_SOURCE_EN = {
   "韓ペン（Kanpen）": "Kanpen",
   "サードニュース": "Third News",
   "まいにちKポ": "Mainichi K-Po",
-  "PRESSNOW プレスリリース": "PRESSNOW Press Release"
+  "PRESSNOW プレスリリース": "PRESSNOW Press Release",
+  "Wow!Korea（Infoseek）": "Wow!Korea (Infoseek)"
 };
 /* and for the Korean page */
 const PRESS_SOURCE_KO = {
@@ -467,7 +468,8 @@ const PRESS_SOURCE_KO = {
   "韓ペン（Kanpen）": "칸펜(Kanpen)",
   "サードニュース": "서드뉴스",
   "まいにちKポ": "마이니치 K포",
-  "PRESSNOW プレスリリース": "PRESSNOW 보도자료"
+  "PRESSNOW プレスリリース": "PRESSNOW 보도자료",
+  "Wow!Korea（Infoseek）": "Wow!Korea (Infoseek)"
 };
 function pressSource(p) {
   if (lang === "en" && PRESS_SOURCE_EN[p.source]) return PRESS_SOURCE_EN[p.source];

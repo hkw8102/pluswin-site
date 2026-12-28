@@ -1401,7 +1401,7 @@ const PRESS = [
     },
     desc: {
       ja: "無料プレスリリース配信サイト「ツナググ」に、プラスウイン株式会社のリリースとして掲載。2027年2月13日(土)・14日(日)に PLUSWIN HALL OSAKA で開催します。",
-      ko: "무료 보도자료 배포 사이트 「ツナググ」에 플러스윈 주식회사의 릴리스로 게재. 2027년 2월 13일(토)·14일(일) PLUSWIN HALL OSAKA에서 개최합니다.",
+      ko: "무료 보도자료 배포 사이트 「쓰나구구」에 플러스윈 주식회사의 릴리스로 게재. 2027년 2월 13일(토)·14일(일) PLUSWIN HALL OSAKA에서 개최합니다.",
       en: "Posted on free press-release site Tsunagugu as a PLUSWIN release. The shows take place at PLUSWIN HALL OSAKA on 13–14 February 2027."
     }
   },
@@ -1458,7 +1458,7 @@ const PRESS = [
     },
     desc: {
       ja: "無料プレスリリース配信サイト「ぷれりり」に、プラスウイン株式会社のリリースとして掲載。チケットは12月21日18時より先着販売。",
-      ko: "무료 보도자료 배포 사이트 「ぷれりり」에 플러스윈 주식회사의 릴리스로 게재. 티켓은 12월 21일 18시부터 선착순 판매.",
+      ko: "무료 보도자료 배포 사이트 「푸레리리」에 플러스윈 주식회사의 릴리스로 게재. 티켓은 12월 21일 18시부터 선착순 판매.",
       en: "Posted on free press-release site Prerele as a PLUSWIN release. Tickets go on sale first-come from 18:00 on 21 December."
     }
   },
@@ -1557,7 +1557,7 @@ const PRESS = [
     },
     desc: {
       ja: "無料プレスリリース配信サイト「ぷれりり」に、プラスウイン株式会社のリリースとして掲載。",
-      ko: "무료 보도자료 배포 사이트 「ぷれりり」에 플러스윈 주식회사의 릴리스로 게재.",
+      ko: "무료 보도자료 배포 사이트 「푸레리리」에 플러스윈 주식회사의 릴리스로 게재.",
       en: "Posted on free press-release site Prerele as a PLUSWIN release."
     }
   },
@@ -1595,7 +1595,7 @@ const PRESS = [
     },
     desc: {
       ja: "アジアンエンタメ情報サイト「アジアンハナ」に、大阪4公演の終了と東京公演の案内が掲載。",
-      ko: "아시안 엔터테인먼트 정보 사이트 「アジアンハナ」에 오사카 4공연 종료와 도쿄 공연 안내가 게재.",
+      ko: "아시안 엔터테인먼트 정보 사이트 「아시안하나」에 오사카 4공연 종료와 도쿄 공연 안내가 게재.",
       en: "Asian entertainment site Asian Hana covered the Osaka shows and the Tokyo dates."
     }
   },
@@ -1614,7 +1614,7 @@ const PRESS = [
     },
     desc: {
       ja: "K-POP情報サイト「まいにちKポ」に「2026 KEN MEET & GREET IN JAPAN」の開催案内が掲載。",
-      ko: "K-POP 정보 사이트 「まいにちKポ」에 「2026 KEN MEET & GREET IN JAPAN」 개최 안내가 게재.",
+      ko: "K-POP 정보 사이트 「마이니치 K포」에 「2026 KEN MEET & GREET IN JAPAN」 개최 안내가 게재.",
       en: "K-POP news site Mainichi K-Pop introduced '2026 KEN MEET & GREET IN JAPAN'."
     }
   },
@@ -1633,7 +1633,7 @@ const PRESS = [
     },
     desc: {
       ja: "韓流メディア「韓ペン」に、大阪公演のレポートと東京公演の案内が掲載。",
-      ko: "한류 미디어 「韓ペン」에 오사카 공연 리포트와 도쿄 공연 안내가 게재.",
+      ko: "한류 미디어 「칸펜(Kanpen)」에 오사카 공연 리포트와 도쿄 공연 안내가 게재.",
       en: "Hallyu media Kanpen published a recap of the Osaka shows and details for Tokyo."
     }
   },
@@ -1692,7 +1692,7 @@ const PRESS = [
     },
     desc: {
       ja: "アジアンエンタメ情報サイト「アジアンハナ」に、日本初の単独ファンミーティング開催決定の記事が掲載。",
-      ko: "아시안 엔터테인먼트 정보 사이트 「アジアンハナ」에 일본 첫 단독 팬미팅 개최 결정 기사가 게재.",
+      ko: "아시안 엔터테인먼트 정보 사이트 「아시안하나」에 일본 첫 단독 팬미팅 개최 결정 기사가 게재.",
       en: "Asian entertainment site Asian Hana announced his first solo fan meeting in Japan."
     }
   },
@@ -1789,7 +1789,7 @@ const PRESS = [
     },
     desc: {
       ja: "ニュースサイト「サードニュース」に、2nd Single『逢いたい』のリリースと10周年イベントの記事が掲載。",
-      ko: "뉴스 사이트 「サードニュース」에 2nd Single 『逢いたい』 발매와 10주년 이벤트 기사가 게재.",
+      ko: "뉴스 사이트 「서드뉴스」에 2nd Single 『逢いたい』 발매와 10주년 이벤트 기사가 게재.",
       en: "News site Third News covered the single release and the 10th-anniversary events."
     }
   },
@@ -1848,7 +1848,7 @@ const PRESS = [
     },
     desc: {
       ja: "アジアンエンタメ情報サイト「アジアンハナ」に、日本初ファンミーティング開催決定の記事が掲載。",
-      ko: "아시안 엔터테인먼트 정보 사이트 「アジアンハナ」에 일본 첫 팬미팅 개최 결정 기사가 게재.",
+      ko: "아시안 엔터테인먼트 정보 사이트 「아시안하나」에 일본 첫 팬미팅 개최 결정 기사가 게재.",
       en: "Asian entertainment site Asian Hana announced his first fan meeting in Japan."
     }
   },
@@ -1867,7 +1867,7 @@ const PRESS = [
     },
     desc: {
       ja: "無料プレスリリース配信サイト「ぷれりり」に、プラスウイン株式会社のリリースとして掲載。",
-      ko: "무료 보도자료 배포 사이트 「ぷれりり」에 플러스윈 주식회사의 릴리스로 게재.",
+      ko: "무료 보도자료 배포 사이트 「푸레리리」에 플러스윈 주식회사의 릴리스로 게재.",
       en: "Posted on free press-release site Prerele as a PLUSWIN release."
     }
   },
@@ -1926,7 +1926,7 @@ const PRESS = [
     },
     desc: {
       ja: "アジアンエンタメ情報サイト「アジアンハナ」に、大阪公演（1月16日・17日 PLUSWIN HALL OSAKA）の記事が掲載。",
-      ko: "아시안 엔터테인먼트 정보 사이트 「アジアンハナ」에 오사카 공연(1월 16일·17일 PLUSWIN HALL OSAKA) 기사가 게재.",
+      ko: "아시안 엔터테인먼트 정보 사이트 「아시안하나」에 오사카 공연(1월 16일·17일 PLUSWIN HALL OSAKA) 기사가 게재.",
       en: "Asian entertainment site Asian Hana covered the Osaka shows at PLUSWIN HALL OSAKA."
     }
   },
@@ -1964,7 +1964,7 @@ const PRESS = [
     },
     desc: {
       ja: "韓流メディア「韓ペン」に、公演概要とチケット情報が掲載。",
-      ko: "한류 미디어 「韓ペン」에 공연 개요와 티켓 정보가 게재.",
+      ko: "한류 미디어 「칸펜(Kanpen)」에 공연 개요와 티켓 정보가 게재.",
       en: "Hallyu media Kanpen listed the show details and ticket information."
     }
   },
