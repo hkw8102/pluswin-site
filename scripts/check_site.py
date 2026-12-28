@@ -158,6 +158,17 @@ def main():
             txt = re.sub(r"/\*.*?\*/", "", open(p, encoding="utf-8").read(), flags=re.S)
             if txt.count("{") != txt.count("}"):
                 err(f"CSS brace mismatch in {cf}: open={txt.count('{')} close={txt.count('}')}")
+    # 2b. Undefined CSS variables across styles.css + estimate.css
+    all_css = ""
+    for cf in ("styles.css", "assets/css/estimate.css"):
+        p = os.path.join(ROOT, cf)
+        if os.path.isfile(p):
+            all_css += "\n" + open(p, encoding="utf-8").read()
+    inline_vars = {"--arch-ratio", "--evc-cols", "--poster", "--sr", "--sx", "--sy"}
+    used_v = set(re.findall(r"var\((--[a-zA-Z0-9_-]+)", all_css))
+    def_v = set(re.findall(r"(--[a-zA-Z0-9_-]+)\s*:", all_css))
+    for uv in sorted(used_v - def_v - inline_vars):
+        err(f"Undefined CSS variable: {uv}")
 
     # 3-5, 7. HTML scan
     html_files = sorted([

@@ -2090,7 +2090,7 @@ picture{display:contents}
 .sns-line{fill:none}
 
 /* hall rate card → quote builder (estimate.html) */
-.rental-quote{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg2,transparent)}
+.rental-quote{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2,transparent)}
 .rental-quote .rq-text{flex:1 1 320px;min-width:0}
 .rental-quote .rq-title{font-weight:700;font-size:15px;margin:0 0 6px}
 .rental-quote .rq-lead{margin:0;font-size:14.5px;line-height:1.7;color:var(--dim)}
