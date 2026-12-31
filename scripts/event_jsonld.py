@@ -167,6 +167,18 @@ VENUES = {
         },
         "source": "official namba-hatch.com/access.html + 湊町リバープレイス (oud.co.jp)",
     },
+    "TOKYO CULTURE CULTURE": {
+        "name": "TOKYO CULTURE CULTURE",
+        "address": {
+            "@type": "PostalAddress",
+            "postalCode": "150-0002",
+            "addressRegion": "東京都",
+            "addressLocality": "渋谷区",
+            "streetAddress": "渋谷1-23-16 cocoti SHIBUYA 4F",
+            "addressCountry": "JP",
+        },
+        "source": "official tokyocultureculture.com/access (〒150-0002 東京都渋谷区渋谷1-23-16 cocoti SHIBUYA 4階)",
+    },
 }
 
 # Labels in PAST that name only a city / district (venue not recorded on the site).

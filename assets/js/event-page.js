@@ -138,6 +138,21 @@
     }
   }
 
+  /* the hero badge follows the same sale clock as the details block: a show
+     with `saleStart` flips from 販売予定 to 販売中 at that moment without
+     anyone editing the HTML (an ended show is handled by guardEndedHero) */
+  function syncHeroStatus() {
+    var e = currentEvent();
+    if (!e || isPastShow(e)) return;
+    var st = $(".evp-kicker .ev-status");
+    if (!st) return;
+    var soon = e.status === "soon";
+    st.classList.toggle("is-soon", soon);
+    st.innerHTML = soon
+      ? '<span class="l-ja" lang="ja">販売予定</span><span class="l-ko" lang="ko">판매 예정</span><span class="l-en" lang="en">On sale soon</span>'
+      : '<span class="l-ja" lang="ja">販売中</span><span class="l-ko" lang="ko">판매 중</span><span class="l-en" lang="en">On sale</span>';
+  }
+
   /* ---------- language ---------- */
   function initialLang() {
     var rawQ = new URLSearchParams(window.location.search).get("lang");
@@ -396,6 +411,7 @@
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
     applySales();
     guardEndedHero();
+    syncHeroStatus();
     renderPage();
     localizeLinks();
     bind();
