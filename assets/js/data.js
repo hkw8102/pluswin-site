@@ -1282,9 +1282,9 @@ const EVENTS = [
     ticketGlobal: "https://eplus.tickets/bae-Jinyoung/",   // e+ page for buyers outside Japan
     venueShort: { ja: "PLUSWIN HALL OSAKA / TOKYO CULTURE CULTURE", ko: "PLUSWIN HALL OSAKA / TOKYO CULTURE CULTURE", en: "PLUSWIN HALL OSAKA / TOKYO CULTURE CULTURE" },
     sub: {
-      ja: "Wanna One・CIX出身のベ・ジニョン（BAE JINYOUNG）が、2027年に日本で開くファンミーティング。大阪・東京の2都市で、各日1部・2部の全4公演。",
-      ko: "워너원·CIX 출신 배진영(BAE JINYOUNG)이 2027년 일본에서 여는 팬미팅. 오사카·도쿄 2개 도시에서 각 날 1부·2부, 총 4회 공연.",
-      en: "BAE JINYOUNG (ex-Wanna One, CIX) brings his Japan fanmeeting into 2027 — four shows across two cities, Osaka and Tokyo."
+      ja: "Wanna One出身のベ・ジニョン（BAE JINYOUNG）が、2027年に日本で開くファンミーティング。大阪・東京の2都市で、各日1部・2部の全4公演。",
+      ko: "워너원 출신 배진영(BAE JINYOUNG)이 2027년 일본에서 여는 팬미팅. 오사카·도쿄 2개 도시에서 각 날 1부·2부, 총 4회 공연.",
+      en: "BAE JINYOUNG (ex-Wanna One) brings his Japan fanmeeting into 2027 — four shows across two cities, Osaka and Tokyo."
     },
     priceLabel: { ja: "全席指定 ¥13,000（税込）", ko: "전석 지정 ¥13,000 (세금 포함)", en: "Reserved ¥13,000 (tax incl.)" },
     priceFrom: "¥13,000",
