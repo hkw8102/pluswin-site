@@ -569,6 +569,25 @@ function bindPressTabs(nav) {
   });
 }
 
+/* the phone tab strip scrolls sideways with its scrollbar hidden. Keep a
+   .is-scroll-more class while there are tabs further right, so styles.css can
+   fade the right edge as a scroll hint (2027-01-02 QA fix). */
+function updatePressScrollHint(nav) {
+  if (!nav) return;
+  const update = () => {
+    nav.classList.toggle("is-scroll-more", nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4);
+  };
+  if (!nav._scrollHintBound) {
+    nav._scrollHintBound = true;
+    nav.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+  }
+  update();
+  requestAnimationFrame(update);
+  window.setTimeout(update, 350);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+}
+
 function renderPress() {
   const wrap = $("#pressList");
   const nav = $("#pressNav");
@@ -586,6 +605,7 @@ function renderPress() {
       ...groups.map((g) => tab(g.slug, g.name, g.items.length))
     ].join("");
     bindPressTabs(nav);
+    updatePressScrollHint(nav);
   }
   renderPressList();
 }
@@ -718,6 +738,7 @@ function renderArchivePress() {
       ...years.map((y) => tab(y, y, counts[y]))
     ].join("");
     bindArchivePressTabs(nav);
+    updatePressScrollHint(nav);
   }
   renderArchivePressList();
 }

@@ -105,7 +105,9 @@ html.pdf-is-busy,html.pdf-is-busy body{overflow:hidden}
 .est-grid.g-plan{grid-template-columns:minmax(0,1.6fr) minmax(0,.4fr)}
 .est-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .est-grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:520px){.est-grid.g3,.est-grid.g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* 2027-01-02 QA cleanup: a max-width:520px 2-column rule sat here, but the
+   later max-width:640px rule (phones: one field per row) always overrode it.
+   The dead rule is removed; phones stay one field per row. */
 
 .est-field{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
 .est-field > span{font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--dim)}
@@ -142,6 +144,9 @@ html.pdf-is-busy,html.pdf-is-busy body{overflow:hidden}
 }
 .est-field input[type="date"]{min-height:35px}
 .est-hint{font-size:10.5px;line-height:1.5;color:var(--dim-2);margin:2px 0 0}
+/* helper text under a field label (e.g. payment-method note under the select):
+   not bold like .est-field > span, wraps naturally on narrow phones */
+.est-field > .est-hint{display:block;font-size:10.5px;font-weight:400;letter-spacing:0;color:var(--dim-2);line-height:1.5}
 
 .est-check{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.45;color:var(--txt);cursor:pointer}
 .est-check input{margin:2px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:none}

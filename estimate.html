@@ -42,8 +42,8 @@ if(q==="kr")q="ko";
 if(q!=="ko"&&q!=="en"&&q!=="ja"){try{if(localStorage.getItem("pluswin.lang.chosen")==="1")q=localStorage.getItem("pluswin.lang")||""}catch(e){}}
 var b=q==="ko"?"kr":"jp";
 ["400","700"].forEach(function(w){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="assets/fonts/"+b+"-"+w+".woff2";document.head.appendChild(l);});})();</script>
-<link rel="stylesheet" href="styles.css?v=20261226a">
-<link rel="stylesheet" href="assets/css/estimate.css?v=20261216a">
+<link rel="stylesheet" href="styles.css?v=20270102a">
+<link rel="stylesheet" href="assets/css/estimate.css?v=20270102a">
 </head>
 <body data-page="estimate">
 <div class="grain" aria-hidden="true"></div>
@@ -290,9 +290,10 @@ var b=q==="ko"?"kr":"jp";
             <label class="est-field" style="grid-column:1/-1"><span data-q="email">e-mail</span><input id="f-email" type="email"></label>
             <label class="est-field"><span data-q="pay">ご精算方法</span>
               <select id="f-pay">
-                <option value="1" data-q="pay1">1. 事前お振込み（請求書をお出しします）</option>
+                <option value="1" data-q="pay1">1. 事前お振込み</option>
                 <option value="2" data-q="pay2">2. 当日現金精算</option>
               </select>
+              <span class="est-hint" data-q="payNote">※ 1. 事前お振込みの場合は、請求書をお出しします。</span>
             </label>
             <label class="est-field"><span data-q="issued">申込日</span><input id="f-issued" type="date"></label>
           </div>
@@ -625,8 +626,8 @@ var b=q==="ko"?"kr":"jp";
 <script src="assets/js/theme.js?v=20261216b"></script>
 <script src="assets/js/data.js?v=20261231b"></script>
 <script src="assets/js/i18n-extra.js?v=20261224c"></script>
-<script src="assets/js/site.js?v=20261228b"></script>
-<script src="assets/js/estimate.js?v=20261226b"></script>
+<script src="assets/js/site.js?v=20270102a"></script>
+<script src="assets/js/estimate.js?v=20270102a"></script>
 <script src="assets/js/fields.js?v=20261216a"></script>
 </body>
 </html>

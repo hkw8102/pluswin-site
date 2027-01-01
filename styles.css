@@ -723,15 +723,18 @@ section[id]{scroll-margin-top:78px}
 .reveal.is-in{opacity:1;transform:none}
 
 /* ============ RESPONSIVE ============ */
+/* 2027-01-02 QA fix: below 1280px the header switches to the full-screen menu
+   (the menu carries the Quote + Rental buttons), so 1001–1279px is no longer a
+   gap where both header CTAs are hidden and no menu is available.
+   The NEXT chip sits absolutely on the right; between 1001 and 1279px it would
+   overlap the hero subtitle (EN/KR long titles), so it stays hidden until 1280px. */
 @media (max-width:1279px){
-  .nav{gap:18px}
-  .nav a{font-size:14px}
   .header-cta{display:none}
+  .next-chip{display:none}
 }
 @media (max-width:1000px){
   .sec-head{grid-template-columns:48px 1fr;gap:20px}
   .sec-head .sec-desc{grid-column:2;margin-top:12px}
-  .next-chip{display:none}
   .venue-feature{grid-template-columns:1fr}
   .venue-media{min-height:300px}
   .rental-grid,.about-grid{grid-template-columns:1fr}
@@ -739,9 +742,10 @@ section[id]{scroll-margin-top:78px}
   .footer-top{grid-template-columns:1fr;gap:32px}
   .past-list{grid-template-columns:1fr}
 }
-/* the menu turns into the full-screen menu behind the menu button at 1000px, not 860px:
-   between 861 and 1000px the links no longer fit on one line (2026-12-18) */
-@media (max-width:1000px){
+/* the menu turns into the full-screen menu behind the menu button below 1280px
+   (2027-01-02 QA fix: it used to start at 1000px, leaving 1001–1279px with no
+   header CTAs and no menu — the same breakpoint now drives the CTAs and the menu) */
+@media (max-width:1279px){
   .menu-toggle{display:block}
   .nav{
     position:fixed;inset:0;z-index:45;background:rgba(8,8,10,.97);
@@ -751,8 +755,10 @@ section[id]{scroll-margin-top:78px}
   }
   .nav.is-open{opacity:1;visibility:visible}
   .header-inner .brand,.header-inner .header-right{position:relative;z-index:46}
-  .nav.is-open{padding-top:104px}
-  .nav a{font-size:22px;font-weight:700;color:var(--txt);padding:12px 0;letter-spacing:-.01em}
+  /* 2027-01-02: one screenful on 360×800 / 390×844 even with the theme switch:
+     tighter top/bottom padding and link spacing than the 2026-12 build */
+  .nav.is-open{padding-top:96px;padding-bottom:28px}
+  .nav a{font-size:22px;font-weight:700;color:var(--txt);padding:10px 0;letter-spacing:-.01em}
   .nav a::after{display:none}
   .header-right{margin-left:auto}
 }
@@ -837,6 +843,9 @@ section[id]{scroll-margin-top:78px}
 .hero-compact .hero-inner{padding-bottom:52px}
 .hero-compact .hero-title{font-size:clamp(1.9rem,3.9vw,3.5rem);max-width:15.5em}
 .hero-compact .hero-sub{max-width:40em;margin-top:22px;line-height:1.8}
+/* safety cap: even a very long next-event title wraps inside the card and never
+   reaches the hero subtitle column on desktop (2027-01-02 QA fix) */
+.next-chip{max-width:500px}
 .hero-compact .hero-actions{margin-top:28px}
 .hero-compact .stat{padding:17px 0 19px}
 
@@ -1415,8 +1424,11 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 .fp-svg .fpd-lbl{fill:#8b93a6}
 .fp-svg .fpd-lbl--strong{fill:#dbe3f0;font-weight:700}
 .fp-svg .fpd-lbl--cyan{fill:#5ec4e8;font-weight:700}
-.fp-svg .fpd-num{fill:#6f7789}
-.fp-svg .fpd-row{fill:#59637a}
+/* 2027-01-02 QA fix: dark-mode floor-plan text raised to WCAG AA (>=4.5:1)
+   against its dark backgrounds (#07080b void / #0b0c10 shell / #101520 zone /
+   #1d2432 seat / #232c3d alternate seat). Light-theme overrides stay untouched. */
+.fp-svg .fpd-num{fill:#8b95a8}
+.fp-svg .fpd-row{fill:#8b95a8}
 .fp-svg .fpd-stage{fill:#5ec4e8;font-weight:800;letter-spacing:.18em}
 .fp-svg .fpd-stage-dim{fill:#8fd6ee}
 .fp-svg .fpd-exit{fill:#2a1a1a;stroke:#ff4b2b;stroke-width:1.2}
@@ -1429,11 +1441,11 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 .mp-plate{fill:#10151f;stroke:#39445c;stroke-width:0.8}
 .fp-svg .fpd-chip{fill:#0b0c10;opacity:.92}
 .fp-svg .fpd-zone{fill:#101520}
-.fp-svg .fpd-aisle-sub{fill:#6f7789;font-weight:600;letter-spacing:.02em}
-.fp-svg .fpd-seat-t{fill:#7b8598;font-weight:600}
-.fp-svg .fpd-col{fill:#59637a;font-weight:700;letter-spacing:.02em}
+.fp-svg .fpd-aisle-sub{fill:#8b95a8;font-weight:600;letter-spacing:.02em}
+.fp-svg .fpd-seat-t{fill:#a5b0c2;font-weight:600}
+.fp-svg .fpd-col{fill:#8b95a8;font-weight:700;letter-spacing:.02em}
 .fp-svg .fpd-void{fill:#07080b;stroke:#232a39;stroke-width:1}
-.fp-svg .fpd-void-t{fill:#333b4d;font-weight:600}
+.fp-svg .fpd-void-t{fill:#7b8598;font-weight:600}
 .fp-svg .fpd-locker{fill:#10242c;stroke:#2f7f97;stroke-width:1}
 .fp-svg .fpd-stair{stroke:#1f2634;stroke-width:1}
 
@@ -1505,8 +1517,8 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 .nav-theme-btn{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;letter-spacing:.06em;padding:9px 15px;border:1px solid var(--line-2);border-radius:100px;color:var(--dim);transition:all .22s var(--ease)}
 .nav-theme-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .nav-theme-btn[aria-pressed="true"]{background:var(--txt);color:#0d0d10;border-color:var(--txt)}
-@media (max-width:1000px){
-  .nav-theme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:1279px){
+  .nav-theme{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
   .nav-theme-lab{flex:0 0 100%;margin-bottom:2px}
   .nav.is-open{overflow-y:auto}
 }
@@ -1554,7 +1566,7 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 :where(html:not([data-theme="dark"])) .site-header .lang button[aria-pressed="true"],
 :where(html:not([data-theme="dark"])) .site-header .theme-sw button[aria-pressed="true"],
 :where(html:not([data-theme="dark"])) .site-header .nav-theme-btn[aria-pressed="true"]{background:#17171c;color:#fff}
-@media (max-width:1000px){
+@media (max-width:1279px){
   :where(html:not([data-theme="dark"])) .site-header .nav{background:#faf8f4!important;box-shadow:0 24px 50px -34px rgba(0,0,0,.55)}
 }
 :where(html:not([data-theme="dark"])) .hero{--txt:#f3f2ef;--dim:#c9c9d1;--dim-2:#a9a9b5;--line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.24)}
@@ -1714,7 +1726,7 @@ html[data-theme="dark"] .evc-status.is-inline.is-soon{color:#ffc46b;background:r
 :where(html:not([data-theme="dark"])) .avail-picked.is-on{border-color:rgba(201,48,15,.35);background:rgba(201,48,15,.07);color:#33333b}
 /* ==== SHARED — full-screen mobile menu sits outside the header filter
    backdrop-filter containing block (2026-11-27) ==== */
-@media (max-width:1000px){.nav{background:#0d0d10}}
+@media (max-width:1279px){.nav{background:#0d0d10}}
 /* ==== SHARED — lightbox and plan zoom stay dark in both skins ==== */
 .galbox,.fpzoom{--txt:#f3f2ef;--dim:#c4c4cd;--dim-2:#a9a9b5;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.2)}
 :where(html:not([data-theme="dark"])) .drawer-close{color:#f3f2ef;background:rgba(8,8,10,.62)}
@@ -2257,7 +2269,7 @@ body[data-page="hall"] section[id]{scroll-margin-top:150px}
 /* floor plan section opens with the same eyebrow + title as the others */
 .fp-head{margin-bottom:18px}
 /* mobile menu: fully opaque, and its links fade out faster than the panel so nothing lingers */
-@media (max-width:1000px){
+@media (max-width:1279px){
   .nav{background:#0d0d10!important;backdrop-filter:none;-webkit-backdrop-filter:none}
   .nav a,.nav .nav-theme{transition:opacity .12s,color .25s}
   .nav:not(.is-open) a,.nav:not(.is-open) .nav-theme{opacity:0}
@@ -2370,8 +2382,8 @@ html[data-theme="dark"] .am-role{color:var(--accent)}
 /* mobile menu: the header "rental" button is hidden below 1180px,
    so the menu carries its own link (shown only when the menu is the overlay) */
 .nav .nav-rental{display:none}
-@media (max-width:1000px){
-  .nav .nav-rental{display:inline-flex;align-items:center;margin-top:10px;padding:12px 22px;font-size:17px;
+@media (max-width:1279px){
+  .nav .nav-rental{display:inline-flex;align-items:center;margin-top:6px;padding:10px 20px;font-size:17px;
     border:1px solid var(--accent);border-radius:999px;color:var(--accent)}
 }
 /* dark theme: the header is opaque from the top too (as in light theme),
@@ -2408,7 +2420,9 @@ section[id]{scroll-margin-top:80px}
 .lang button,.dr-lang button{transition:color .2s var(--ease)}
 
 /* === 2026-12-18 audit fixes: header estimate CTA, stand nav spacing, tax-included rate labels === */
-.nav{gap:18px}
+/* 2027-01-02: the desktop nav gap only applies from 1280px; below that the
+   full-screen menu sets its own compact gap (gap:6px in the 1279px block) */
+@media (min-width:1280px){.nav{gap:18px}}
 .header-inner{gap:20px}
 .header-est{padding:9px 14px;font-size:13.5px;border-color:var(--line-2);color:var(--dim)}
 .header-est:hover{border-color:var(--accent);color:var(--accent)}
@@ -2420,8 +2434,8 @@ section[id]{scroll-margin-top:80px}
 @media (max-width:1279px){
   .header-est{display:none}
 }
-@media (max-width:1000px){
-  .nav .nav-estimate{display:inline-flex;align-items:center;margin-top:10px;padding:12px 22px;font-size:17px;border:1px solid var(--line-2);border-radius:999px;color:var(--txt)}
+@media (max-width:1279px){
+  .nav .nav-estimate{display:inline-flex;align-items:center;margin-top:6px;padding:10px 20px;font-size:17px;border:1px solid var(--line-2);border-radius:999px;color:var(--txt)}
   /* the menu got one more item: when it is taller than the screen, start it at the top
      instead of centring it (centring pushed the first link under the header) */
   .nav.is-open{justify-content:flex-start;justify-content:safe center}
@@ -2468,6 +2482,9 @@ section[id]{scroll-margin-top:80px}
   .press-nav-lab{padding:0}
   .press-nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;width:100%;max-width:100%;padding:5px 2px 7px}
   .press-nav::-webkit-scrollbar{display:none}
+  /* 2027-01-02 QA fix: the scrollbar is hidden, so a right-edge fade shows there
+     are more artist tabs to the right (site.js toggles the class while more remain) */
+  .press-nav.is-scroll-more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
   .press-chip{flex:0 0 auto}
   .press-list{grid-template-columns:1fr}
   .press-link{padding:13px 6px 14px}
